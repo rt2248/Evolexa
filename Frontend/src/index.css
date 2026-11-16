@@ -483,89 +483,161 @@
               0 1px 3px 0 rgba(15, 23, 42, 0.08);
 }
 
-/* 3D Box Surface Elevation for Dashboard Cards */
-.card-3d {
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
-              inset 0 -1px 0 0 rgba(0, 0, 0, 0.35),
-              0 1px 2px 0 rgba(0, 0, 0, 0.35) !important;
+/* Subtle 3D Dimensional Border Treatment for Dashboard Cards & Outer Containers */
+.card-3d,
+.dashboard-panel,
+.dashboard-workspace-deck,
+.dashboard-well {
+  border-width: 1px;
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.07);
+  border-top-color: rgba(255, 255, 255, 0.13);
+  border-bottom-color: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+              0 2px 6px -1px rgba(0, 0, 0, 0.45);
+}
+
+.dashboard-panel-focal {
+  border-width: 1px;
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.09);
+  border-top-color: rgba(255, 255, 255, 0.16);
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+              0 6px 16px -4px rgba(0, 0, 0, 0.55);
 }
 
 .card-3d-hover:hover {
+  border-top-color: rgba(34, 211, 238, 0.45);
+  border-left-color: rgba(34, 211, 238, 0.25);
+  border-right-color: rgba(34, 211, 238, 0.25);
+  border-bottom-color: rgba(34, 211, 238, 0.15);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
-              inset 0 -1px 0 0 rgba(0, 0, 0, 0.4),
-              0 4px 10px -2px rgba(0, 0, 0, 0.5),
-              0 2px 4px -2px rgba(0, 0, 0, 0.35) !important;
+              0 4px 12px -2px rgba(0, 0, 0, 0.5),
+              0 0 12px -3px rgba(34, 211, 238, 0.15);
 }
 
-[data-theme='light'] .card-3d,
-.light .card-3d {
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
-              inset 0 -1px 0 0 rgba(15, 23, 42, 0.04),
-              0 1px 3px 0 rgba(15, 23, 42, 0.06),
-              0 1px 2px -1px rgba(15, 23, 42, 0.04) !important;
+/* Scoped under dashboard window to ensure precedence over generic utilities while preserving container interiors */
+.dashboard-window .card-3d,
+.dashboard-window .dashboard-panel,
+.dashboard-window .dashboard-workspace-deck,
+.dashboard-window .dashboard-well {
+  border-width: 1px;
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.07);
+  border-top-color: rgba(255, 255, 255, 0.13);
+  border-bottom-color: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+              0 2px 6px -1px rgba(0, 0, 0, 0.45);
 }
 
-[data-theme='light'] .card-3d-hover:hover,
-.light .card-3d-hover:hover {
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.98),
-              inset 0 -1px 0 0 rgba(15, 23, 42, 0.06),
-              0 4px 12px -2px rgba(15, 23, 42, 0.08),
-              0 2px 4px -2px rgba(15, 23, 42, 0.05) !important;
+.dashboard-window .dashboard-panel-focal {
+  border-width: 1px;
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.09);
+  border-top-color: rgba(255, 255, 255, 0.16);
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+              0 6px 16px -4px rgba(0, 0, 0, 0.55);
 }
 
-/* Dashboard Reference-Inspired Surface Layering & Depth (Hard Rule 14) */
+/* Preserve deliberate directional accent borders (status indicators, stage lines) */
+.dashboard-window .card-3d[class*='border-l-'],
+.dashboard-window .dashboard-panel[class*='border-l-'],
+.dashboard-window .dashboard-panel-focal[class*='border-l-'] {
+  border-left-width: revert;
+  border-left-color: revert;
+}
+
+.dashboard-window .card-3d[class*='border-t-'],
+.dashboard-window .dashboard-well[class*='border-t-'] {
+  border-top-width: revert;
+  border-top-color: revert;
+}
+
+/* Dashboard Reference-Inspired Surface Layering - Preserving Interior Backgrounds */
 .dashboard-workspace-deck {
   background-color: hsl(var(--surface-secondary) / 0.72);
-  border: 1px solid hsl(var(--border-subtle) / 0.78);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
 }
 
 .dashboard-well {
   background-color: hsl(var(--surface-secondary) / 0.82);
-  border: 1px solid hsl(var(--border-subtle) / 0.85);
 }
 
 .dashboard-panel {
   background-color: hsl(var(--surface-elevated));
-  border: 1px solid hsl(var(--border-primary) / 0.65);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
-              0 6px 18px -6px rgba(0, 0, 0, 0.52);
 }
 
 .dashboard-panel-focal {
   background-color: hsl(var(--surface-elevated));
-  border: 1px solid hsl(var(--border-primary) / 0.78);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
-              0 10px 26px -8px rgba(0, 0, 0, 0.62);
+}
+
+/* Light Theme 3D Dimensional Border Treatment */
+[data-theme='light'] .card-3d,
+.light .card-3d,
+[data-theme='light'] .dashboard-panel,
+.light .dashboard-panel,
+[data-theme='light'] .dashboard-workspace-deck,
+.light .dashboard-workspace-deck,
+[data-theme='light'] .dashboard-well,
+.light .dashboard-well,
+[data-theme='light'] .dashboard-window .card-3d,
+.light .dashboard-window .card-3d,
+[data-theme='light'] .dashboard-window .dashboard-panel,
+.light .dashboard-window .dashboard-panel,
+[data-theme='light'] .dashboard-window .dashboard-workspace-deck,
+.light .dashboard-window .dashboard-workspace-deck,
+[data-theme='light'] .dashboard-window .dashboard-well,
+.light .dashboard-window .dashboard-well {
+  border-width: 1px;
+  border-style: solid;
+  border-color: rgba(15, 23, 42, 0.10);
+  border-top-color: rgba(15, 23, 42, 0.08);
+  border-bottom-color: rgba(15, 23, 42, 0.14);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+              0 1px 3px 0 rgba(15, 23, 42, 0.06),
+              0 1px 2px -1px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme='light'] .dashboard-panel-focal,
+.light .dashboard-panel-focal,
+[data-theme='light'] .dashboard-window .dashboard-panel-focal,
+.light .dashboard-window .dashboard-panel-focal {
+  border-width: 1px;
+  border-style: solid;
+  border-color: rgba(15, 23, 42, 0.13);
+  border-top-color: rgba(15, 23, 42, 0.10);
+  border-bottom-color: rgba(15, 23, 42, 0.18);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.98),
+              0 2px 6px 0 rgba(15, 23, 42, 0.07),
+              0 8px 20px -8px rgba(15, 23, 42, 0.09);
+}
+
+[data-theme='light'] .card-3d-hover:hover,
+.light .card-3d-hover:hover,
+[data-theme='light'] .dashboard-window .card-3d-hover:hover,
+.light .dashboard-window .card-3d-hover:hover {
+  border-color: rgba(14, 116, 144, 0.45);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.98),
+              0 4px 12px -2px rgba(15, 23, 42, 0.1),
+              0 2px 4px -2px rgba(15, 23, 42, 0.06);
 }
 
 [data-theme='light'] .dashboard-workspace-deck,
 .light .dashboard-workspace-deck {
   background-color: hsl(var(--surface-secondary) / 0.85);
-  border-color: hsl(var(--border-subtle) / 0.72);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.75);
 }
 
 [data-theme='light'] .dashboard-well,
 .light .dashboard-well {
   background-color: hsl(var(--surface-secondary) / 0.9);
-  border-color: hsl(var(--border-subtle) / 0.85);
 }
 
 [data-theme='light'] .dashboard-panel,
-.light .dashboard-panel {
-  background-color: hsl(var(--surface-primary));
-  border-color: hsl(var(--border-subtle) / 0.9);
-  box-shadow: 0 1px 3px 0 rgba(11, 29, 45, 0.06),
-              0 8px 20px -8px rgba(11, 29, 45, 0.08);
-}
-
+.light .dashboard-panel,
 [data-theme='light'] .dashboard-panel-focal,
 .light .dashboard-panel-focal {
   background-color: hsl(var(--surface-primary));
-  border-color: hsl(var(--border-primary) / 0.72);
-  box-shadow: 0 2px 6px 0 rgba(11, 29, 45, 0.07),
-              0 12px 28px -8px rgba(11, 29, 45, 0.11);
 }
 
 /* ==========================================================================

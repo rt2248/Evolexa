@@ -9,7 +9,7 @@ const ThemePreferenceCard = ({ className }) => {
     <section
       aria-label="Appearance & Theme Preferences"
       className={cn(
-        "bg-surface border border-border-primary rounded-xl p-6 sm:p-7 shadow-sm flex flex-col justify-between gap-5",
+        "bg-surface border border-border-primary rounded-xl p-6 sm:p-7 card-3d flex flex-col justify-between gap-5",
         className
       )}
     >

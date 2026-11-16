@@ -39,7 +39,7 @@ export default function AccountSecurityTab({
       {/* 1. Security Overview Banner */}
       <section
         aria-label="Security Overview"
-        className="bg-surface border border-border-primary rounded-xl p-6 sm:p-7 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        className="bg-surface border border-border-primary rounded-xl p-6 sm:p-7 card-3d flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <div className="flex items-center gap-3.5">
           <div className="w-10 h-10 rounded-lg bg-surface-secondary border border-border-subtle flex items-center justify-center shrink-0 text-cyan">
@@ -79,7 +79,7 @@ export default function AccountSecurityTab({
       {/* 2. Account Credentials & Master Records Ledger (Clean divided layout without nested boxed cards) */}
       <section
         aria-label="Account Credentials"
-        className="bg-surface border border-border-primary rounded-xl p-6 sm:p-8 shadow-sm flex flex-col gap-6"
+        className="bg-surface border border-border-primary rounded-xl p-6 sm:p-8 card-3d flex flex-col gap-6"
       >
         <div className="pb-3 border-b border-border-subtle">
           <h3 className="text-xl sm:text-2xl font-bold font-display text-ink tracking-tight">
@@ -183,7 +183,7 @@ export default function AccountSecurityTab({
       {/* 3. Credentials & 2FA Controls */}
       <section
         aria-label="Security Controls"
-        className="bg-surface border border-border-primary rounded-xl p-6 sm:p-8 shadow-sm flex flex-col gap-6"
+        className="bg-surface border border-border-primary rounded-xl p-6 sm:p-8 card-3d flex flex-col gap-6"
       >
         <div className="pb-3 border-b border-border-subtle">
           <h3 className="text-xl sm:text-2xl font-bold font-display text-ink tracking-tight">
@@ -262,7 +262,7 @@ export default function AccountSecurityTab({
       {/* 5. Active Session Control */}
       <section
         aria-label="Active Authentication Session"
-        className="bg-surface border border-border-primary rounded-xl p-6 sm:p-7 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        className="bg-surface border border-border-primary rounded-xl p-6 sm:p-7 card-3d flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-lg bg-surface-secondary border border-border-subtle flex items-center justify-center shrink-0 text-muted">

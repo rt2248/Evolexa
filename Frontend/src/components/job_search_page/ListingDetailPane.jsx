@@ -121,6 +121,13 @@ export default function ListingDetailPane({ listing, onBack, className }) {
                                         #{m}
                                     </span>
                                 ))}
+                                {(!matchExplanation.matchedSkills?.length &&
+                                  !matchExplanation.transferableMatches?.length &&
+                                  !matchExplanation.missingSkills?.length) && (
+                                    <span className="text-muted text-xs italic">
+                                        No specific skill requirements evaluated for this role.
+                                    </span>
+                                )}
                             </div>
                         </div>
 

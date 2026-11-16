@@ -37,7 +37,7 @@ const DeveloperSnapshotCard = ({ profileData, onNavigateToEdit }) => {
   return (
     <section
       aria-label="Professional Information"
-      className="bg-surface border border-border-primary rounded-xl p-6 sm:p-8 shadow-sm flex flex-col gap-8"
+      className="bg-surface border border-border-primary rounded-xl p-6 sm:p-8 card-3d flex flex-col gap-8"
     >
       {/* 1. Profile Visibility Strip */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-lg bg-surface-secondary/40 border border-border-subtle">

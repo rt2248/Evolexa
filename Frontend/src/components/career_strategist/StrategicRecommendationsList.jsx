@@ -55,7 +55,7 @@ function RecommendationCard({ recommendation, index }) {
   return (
     <div
       className={cn(
-        "rounded-lg bg-surface border border-border-primary p-5 sm:p-6 transition-colors duration-200",
+        "rounded-lg bg-surface border border-border-primary p-5 sm:p-6 transition-colors duration-200 card-3d",
         prio.borderClass
       )}
     >

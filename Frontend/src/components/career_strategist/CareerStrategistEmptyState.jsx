@@ -48,7 +48,7 @@ export default function CareerStrategistEmptyState({
   return (
     <div
       className={cn(
-        "rounded-xl bg-surface border border-border-primary p-6 sm:p-10 text-center max-w-3xl mx-auto space-y-6",
+        "rounded-xl bg-surface border border-border-primary p-6 sm:p-10 text-center max-w-3xl mx-auto space-y-6 card-3d",
         className
       )}
     >

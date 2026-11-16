@@ -435,7 +435,7 @@ const EditProfileTab = ({
       )}
 
       {/* Top Professional Identity Summary Panel */}
-      <section className="bg-surface border border-border-primary p-6 sm:p-7 rounded-xl shadow-sm">
+      <section className="bg-surface border border-border-primary p-6 sm:p-7 rounded-xl card-3d">
         <div className="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-4 text-center sm:text-left">
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 min-w-0">
             <UserAvatar
@@ -516,7 +516,7 @@ const EditProfileTab = ({
       </section>
 
       {/* 1. Avatar Section */}
-      <section id="edit-section-avatar" className="bg-surface border border-border-primary p-6 sm:p-8 rounded-xl shadow-sm flex flex-col gap-5 scroll-mt-20">
+      <section id="edit-section-avatar" className="bg-surface border border-border-primary p-6 sm:p-8 rounded-xl card-3d flex flex-col gap-5 scroll-mt-20">
         <div className="pb-3 border-b border-border-subtle">
           <h3 className="text-xl sm:text-2xl font-bold font-display text-ink tracking-tight">Profile Photo</h3>
           <p className="text-xs sm:text-sm text-muted font-sans mt-0.5">
@@ -578,7 +578,7 @@ const EditProfileTab = ({
       </section>
 
       {/* 2. Identity Information */}
-      <section id="edit-section-personal" className="bg-surface border border-border-primary p-6 sm:p-8 rounded-xl shadow-sm flex flex-col gap-5 scroll-mt-20">
+      <section id="edit-section-personal" className="bg-surface border border-border-primary p-6 sm:p-8 rounded-xl card-3d flex flex-col gap-5 scroll-mt-20">
         <div className="pb-3 border-b border-border-subtle">
           <h3 className="text-xl sm:text-2xl font-bold font-display text-ink tracking-tight">Personal Information</h3>
           <p className="text-xs sm:text-sm text-muted font-sans mt-0.5">
@@ -610,7 +610,7 @@ const EditProfileTab = ({
       </section>
 
       {/* 3. Professional Profile */}
-      <section id="edit-section-profile" className="bg-surface border border-border-primary p-6 sm:p-8 rounded-xl shadow-sm flex flex-col gap-5 scroll-mt-20">
+      <section id="edit-section-profile" className="bg-surface border border-border-primary p-6 sm:p-8 rounded-xl card-3d flex flex-col gap-5 scroll-mt-20">
         <div className="pb-3 border-b border-border-subtle">
           <h3 className="text-xl sm:text-2xl font-bold font-display text-ink tracking-tight">Professional Profile</h3>
           <p className="text-xs sm:text-sm text-muted font-sans mt-0.5">
@@ -666,7 +666,7 @@ const EditProfileTab = ({
       </section>
 
       {/* 4. Technical Skills */}
-      <section id="edit-section-skills" className="bg-surface border border-border-primary p-6 sm:p-8 rounded-xl shadow-sm flex flex-col gap-5 scroll-mt-20">
+      <section id="edit-section-skills" className="bg-surface border border-border-primary p-6 sm:p-8 rounded-xl card-3d flex flex-col gap-5 scroll-mt-20">
         <div className="pb-3 border-b border-border-subtle">
           <h3 className="text-xl sm:text-2xl font-bold font-display text-ink tracking-tight">Technical Skills</h3>
           <p className="text-xs sm:text-sm text-muted font-sans mt-0.5">

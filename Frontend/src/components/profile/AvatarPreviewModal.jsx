@@ -82,7 +82,7 @@ export default function AvatarPreviewModal({
             src={src}
             alt={alt}
             onError={() => setImgError(true)}
-            className="max-w-[min(88vw,480px)] max-h-[75vh] w-auto h-auto object-contain rounded-lg select-none"
+            className="w-[min(88vw,70vh,480px)] h-[min(88vw,70vh,480px)] aspect-square object-cover rounded-full select-none"
           />
         ) : (
           <div

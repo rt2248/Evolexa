@@ -208,7 +208,7 @@ export default function ResumeSection({
       id="overview-section-resume"
       aria-label="Resume Document Management"
       className={cn(
-        "bg-surface border border-border-primary rounded-xl p-6 sm:p-8 shadow-sm flex flex-col gap-6",
+        "bg-surface border border-border-primary rounded-xl p-6 sm:p-8 card-3d flex flex-col gap-6",
         className
       )}
     >

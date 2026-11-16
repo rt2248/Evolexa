@@ -144,7 +144,7 @@ const Applications = () => {
 
           {/* Empty State */}
           {!isLoading && !error && jobs.length === 0 && (
-            <div className="flex flex-col items-center justify-center p-12 text-center bg-surface/50 border border-border-primary rounded-2xl">
+            <div className="flex flex-col items-center justify-center p-12 text-center bg-surface/50 border border-border-primary rounded-2xl card-3d">
               <p className="text-ink font-display text-xl font-semibold mb-1">No Applications Yet</p>
               <p className="text-muted text-sm sm:text-base max-w-sm">
                 Start tracking your job search by adding applications to your pipeline.
@@ -154,7 +154,7 @@ const Applications = () => {
 
           {/* No Filter Results State */}
           {!isLoading && !error && jobs.length > 0 && filteredJobs.length === 0 && (
-            <div className="flex flex-col items-center justify-center p-12 text-center bg-surface/50 border border-border-primary rounded-2xl">
+            <div className="flex flex-col items-center justify-center p-12 text-center bg-surface/50 border border-border-primary rounded-2xl card-3d">
               <p className="text-ink font-display text-lg font-semibold mb-1">No Matching Applications</p>
               <p className="text-muted text-sm sm:text-base mb-4">
                 No applications match your current search or filter criteria.
