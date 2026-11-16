@@ -198,7 +198,7 @@ export default function EvidenceGroundingCard({
       : "subtle";
 
   return (
-    <Card className={cn("overflow-hidden border-border-primary", className)}>
+    <Card className={cn("overflow-hidden border-border-primary card-3d", className)}>
       <CardHeader className="mb-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <CardTitle className="text-base sm:text-lg">

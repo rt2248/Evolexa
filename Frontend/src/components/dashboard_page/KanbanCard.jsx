@@ -35,8 +35,8 @@ function KanbanCard({ job, onClick, onDragStart, isDragging }) {
             onDragEnd={handleDragEnd}
             onClick={handleClick}
             className={cn(
-                "group relative dashboard-panel hover:border-cyan/60",
-                "rounded-lg px-3.5 py-4 transition-all duration-150 hover:-translate-y-0.5 cursor-grab active:cursor-grabbing select-none",
+                "group relative bg-surface-elevated border border-border-subtle/80 hover:border-cyan/60",
+                "rounded-lg px-3.5 py-4 transition-all duration-150 card-3d card-3d-hover hover:-translate-y-0.5 cursor-grab active:cursor-grabbing select-none",
                 isDragging && "opacity-40 scale-95 border-dashed border-cyan ring-2 ring-cyan/20"
             )}
         >

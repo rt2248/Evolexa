@@ -1,0 +1,94 @@
+[
+  {
+    "page": "Dashboard",
+    "data": {
+      "totalCards": 37,
+      "metricCardsCount": 4,
+      "metricBorderTop": "1px solid rgba(148, 163, 184, 0.24)",
+      "metricBorderBottom": "1px solid rgba(100, 116, 139, 0.48)",
+      "metricShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px",
+      "nbaShadow": "rgba(255, 255, 255, 0.98) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.08) 0px 2px 4px 0px, rgba(15, 23, 42, 0.1) 0px 8px 18px -4px",
+      "deadlinesShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px",
+      "journeyBorderTop": "1px solid rgba(148, 163, 184, 0.24)",
+      "journeyShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px",
+      "deckShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px",
+      "columnCount": 7,
+      "columnShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px"
+    }
+  },
+  {
+    "page": "Applications",
+    "data": {
+      "totalCards": 21,
+      "toolbarBorderTop": "1px solid rgba(148, 163, 184, 0.24)",
+      "toolbarShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px",
+      "jobCardBorderTop": "1px solid rgba(148, 163, 184, 0.24)",
+      "jobCardBorderBottom": "1px solid rgba(100, 116, 139, 0.48)",
+      "jobCardShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px"
+    }
+  },
+  {
+    "page": "Job Search",
+    "data": {
+      "totalCards": 53,
+      "filterBarShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px",
+      "tabsBorderTop": "1px solid rgba(148, 163, 184, 0.24)",
+      "tabsShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px",
+      "detailPaneShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px",
+      "listingShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px"
+    }
+  },
+  {
+    "page": "Career Strategist",
+    "data": {
+      "totalCards": 1,
+      "cardBorderTop": "1px solid rgba(148, 163, 184, 0.24)",
+      "cardBorderBottom": "1px solid rgba(100, 116, 139, 0.48)",
+      "cardShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px"
+    }
+  },
+  {
+    "page": "Insights",
+    "data": {
+      "totalCards": 16,
+      "focalBorderTop": "1px solid rgba(148, 163, 184, 0.28)",
+      "focalShadow": "rgba(255, 255, 255, 0.98) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.08) 0px 2px 4px 0px, rgba(15, 23, 42, 0.1) 0px 8px 18px -4px",
+      "metricShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px",
+      "deckShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px"
+    }
+  },
+  {
+    "page": "Profile",
+    "overview": {
+      "tab": "Overview",
+      "cardCount": 20,
+      "identityCardBorderTop": "1px solid rgba(148, 163, 184, 0.24)",
+      "identityCardShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px"
+    },
+    "edit": {
+      "tab": "Edit Profile",
+      "totalCard3dSections": 20,
+      "expHasCard3d": true,
+      "expBorderTop": "1px solid rgba(148, 163, 184, 0.24)",
+      "expShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px",
+      "linksHasCard3d": true,
+      "linksShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px",
+      "privacyHasCard3d": true,
+      "privacyShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px"
+    },
+    "security": {
+      "tab": "Security",
+      "cardCount": 20,
+      "sampleShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px"
+    }
+  },
+  {
+    "page": "Network",
+    "data": {
+      "hasCard": true,
+      "cardBorderTop": "1px solid rgba(148, 163, 184, 0.24)",
+      "cardBorderBottom": "1px solid rgba(100, 116, 139, 0.48)",
+      "cardShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px"
+    }
+  }
+]

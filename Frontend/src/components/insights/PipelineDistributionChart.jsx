@@ -338,7 +338,7 @@ export default function PipelineDistributionChart({
   return (
     <div
       className={cn(
-        "dashboard-panel rounded-xl p-5 sm:p-6 transition-all flex flex-col",
+        "dashboard-panel rounded-xl p-5 sm:p-6 transition-all flex flex-col card-3d",
         className
       )}
       role="region"

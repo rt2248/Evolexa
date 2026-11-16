@@ -33,7 +33,7 @@ export default function PipelineDiagnosticsCard({
   const isInconsistentData = pipelineHealth === "inconsistent_data";
 
   return (
-    <Card className={cn("overflow-hidden border-border-primary", className)}>
+    <Card className={cn("overflow-hidden border-border-primary card-3d", className)}>
       <CardHeader className="mb-4">
         <CardTitle className="text-base sm:text-lg">
           Pipeline Telemetry Diagnostics

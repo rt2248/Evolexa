@@ -56,7 +56,7 @@ export default function UpcomingDeadlinesCard({
       role="region"
       aria-labelledby="upcoming-deadlines-title"
       className={cn(
-        "px-5 py-6 sm:px-6 sm:py-7 rounded-xl dashboard-panel flex flex-col justify-between transition-all",
+        "px-5 py-6 sm:px-6 sm:py-7 rounded-xl dashboard-panel flex flex-col justify-between transition-all card-3d",
         className
       )}
     >

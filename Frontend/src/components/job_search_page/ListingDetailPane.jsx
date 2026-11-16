@@ -18,7 +18,7 @@ export default function ListingDetailPane({ listing, onBack, className }) {
 
     if (!listing) {
         return (
-            <div className={cn("h-full flex flex-col items-center justify-center p-8 text-center bg-surface-secondary/40 border border-border-primary rounded-xl", className)}>
+            <div className={cn("h-full flex flex-col items-center justify-center p-8 text-center bg-surface-secondary/40 border border-border-primary rounded-xl card-3d", className)}>
                 <div className="w-12 h-12 rounded-xl bg-surface-elevated border border-border-subtle flex items-center justify-center text-muted mb-4 font-mono text-lg font-bold">
                     EX
                 </div>

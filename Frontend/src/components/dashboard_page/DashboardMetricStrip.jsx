@@ -106,7 +106,7 @@ export default function DashboardMetricStrip({
       className={cn("grid grid-cols-2 lg:grid-cols-4 gap-x-3.5 gap-y-4", className)}
     >
       {/* 1. Total Applications */}
-      <div className="dashboard-panel rounded-xl px-4 py-5 sm:px-5 sm:py-6 flex flex-col justify-between gap-4 transition-colors hover:border-cyan/40">
+      <div className="dashboard-panel rounded-xl px-4 py-5 sm:px-5 sm:py-6 flex flex-col justify-between gap-4 transition-colors hover:border-cyan/40 card-3d">
         <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
           <span className="text-[13px] sm:text-[15px] font-sans font-semibold text-ink-secondary">
             Total Applications
@@ -153,7 +153,7 @@ export default function DashboardMetricStrip({
       </div>
 
       {/* 2. Submitted Applications */}
-      <div className="dashboard-panel rounded-xl px-4 py-5 sm:px-5 sm:py-6 flex flex-col justify-between gap-4 transition-colors hover:border-cyan/40">
+      <div className="dashboard-panel rounded-xl px-4 py-5 sm:px-5 sm:py-6 flex flex-col justify-between gap-4 transition-colors hover:border-cyan/40 card-3d">
         <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
           <span className="text-[13px] sm:text-[15px] font-sans font-semibold text-ink-secondary">
             Submitted
@@ -194,7 +194,7 @@ export default function DashboardMetricStrip({
       </div>
 
       {/* 3. In Pipeline & Interviews */}
-      <div className="dashboard-panel rounded-xl px-4 py-5 sm:px-5 sm:py-6 flex flex-col justify-between gap-4 transition-colors hover:border-cyan/40">
+      <div className="dashboard-panel rounded-xl px-4 py-5 sm:px-5 sm:py-6 flex flex-col justify-between gap-4 transition-colors hover:border-cyan/40 card-3d">
         <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
           <span className="text-[13px] sm:text-[15px] font-sans font-semibold text-ink-secondary">
             In Pipeline
@@ -252,7 +252,7 @@ export default function DashboardMetricStrip({
       </div>
 
       {/* 4. Offers & Accepted */}
-      <div className="dashboard-panel rounded-xl px-4 py-5 sm:px-5 sm:py-6 flex flex-col justify-between gap-4 transition-colors hover:border-cyan/40">
+      <div className="dashboard-panel rounded-xl px-4 py-5 sm:px-5 sm:py-6 flex flex-col justify-between gap-4 transition-colors hover:border-cyan/40 card-3d">
         <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
           <span className="text-[13px] sm:text-[15px] font-sans font-semibold text-ink-secondary">
             Offers &amp; Accepted

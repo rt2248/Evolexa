@@ -328,7 +328,7 @@ export default function Insights() {
             className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8"
           >
             {/* Rule-Based Recommendations */}
-            <div className="dashboard-panel rounded-xl p-5 sm:p-6 flex flex-col">
+            <div className="dashboard-panel rounded-xl p-5 sm:p-6 flex flex-col card-3d">
               <div className="flex items-center justify-between mb-5 sm:mb-6">
                 <h3 id="recommendations-heading" className="font-display text-ink text-lg sm:text-xl font-semibold leading-tight">
                   Smart Recommendations
@@ -388,7 +388,7 @@ export default function Insights() {
             </div>
 
             {/* Stale Application Alerts */}
-            <div className="dashboard-panel rounded-xl p-5 sm:p-6 flex flex-col">
+            <div className="dashboard-panel rounded-xl p-5 sm:p-6 flex flex-col card-3d">
               <div className="flex items-center justify-between gap-3 mb-2.5">
                 <div className="flex items-center gap-2.5 flex-wrap">
                   <h3 className="font-display text-ink text-lg sm:text-xl font-semibold leading-tight">

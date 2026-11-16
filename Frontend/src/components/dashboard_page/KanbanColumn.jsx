@@ -3,21 +3,9 @@ import { STATUS_META } from "../../constants/jobStatus";
 import KanbanCard from "./KanbanCard";
 import { cn } from "../../utils/cn";
 
-const HEADER_ACCENT_CLASSES = {
-    slate: "border-t-slate-500",
-    indigo: "border-t-cyan",
-    muted: "border-t-cyan",
-    amber: "border-t-amber",
-    violet: "border-t-red",
-    cyan: "border-t-cyan",
-    green: "border-t-green",
-    red: "border-t-red",
-};
-
 function KanbanColumn({ status, jobs = [], onCardClick, onDropCard, draggingCardId, isHighlighted = false }) {
     const [isDragOver, setIsDragOver] = useState(false);
     const meta = STATUS_META[status] || { label: status, color: "muted" };
-    const accentClass = HEADER_ACCENT_CLASSES[meta.color] || "border-t-cyan";
 
     const handleDragOver = (e) => {
         e.preventDefault();
@@ -55,14 +43,13 @@ function KanbanColumn({ status, jobs = [], onCardClick, onDropCard, draggingCard
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
             className={cn(
-                "dashboard-well border-t-[3px] rounded-xl w-[280px] sm:w-80 shrink-0 flex flex-col max-h-full transition-all duration-200",
-                accentClass,
+                "dashboard-well rounded-xl w-[280px] sm:w-80 shrink-0 flex flex-col max-h-full transition-all duration-200 card-3d",
                 isDragOver && "bg-surface-elevated border-cyan/70 ring-2 ring-cyan/30 scale-[1.01]",
                 isHighlighted && "ring-2 ring-cyan border-cyan shadow-md"
             )}
         >
             {/* Column Header */}
-            <div className="flex items-center justify-between px-4 py-3.5 border-b border-border-subtle/80 bg-surface/65 rounded-t-lg">
+            <div className="flex items-center justify-between px-4 py-3.5 border-b border-border-subtle/80 bg-surface/65 rounded-t-xl">
                 <div className="flex items-center gap-2">
                     <span
                         aria-hidden="true"

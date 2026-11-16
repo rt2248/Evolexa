@@ -1,0 +1,170 @@
+[
+  {
+    "route": "/dashboard",
+    "name": "01_dashboard",
+    "lightMetrics": {
+      "mode": "light",
+      "rootBg": null,
+      "cardCount": 35,
+      "sampleCardClass": "dashboard-panel rounded-xl px-4 py-5 sm:px-5 sm:py-6 flex flex-col justify-between gap-4 transition-colors hover:border-cyan/40 card-3d",
+      "sampleCardBorderTop": "1px solid rgba(148, 163, 184, 0.24)",
+      "sampleCardBorderBottom": "1px solid rgba(100, 116, 139, 0.48)",
+      "sampleCardShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px"
+    },
+    "darkMetrics": {
+      "mode": "dark",
+      "rootBg": null,
+      "cardCount": 35,
+      "sampleCardClass": "dashboard-panel rounded-xl px-4 py-5 sm:px-5 sm:py-6 flex flex-col justify-between gap-4 transition-colors hover:border-cyan/40 card-3d",
+      "sampleCardBorderTop": "1px solid rgba(255, 255, 255, 0.13)",
+      "sampleCardBorderBottom": "1px solid rgba(255, 255, 255, 0.04)",
+      "sampleCardShadow": "rgba(255, 255, 255, 0.06) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.45) 0px 2px 6px -1px"
+    },
+    "lightScreenshotPath": "scratch\\border_verification_screenshots\\01_dashboard_light.png",
+    "darkScreenshotPath": "scratch\\border_verification_screenshots\\01_dashboard_dark.png"
+  },
+  {
+    "route": "/applications",
+    "name": "02_applications",
+    "lightMetrics": {
+      "mode": "light",
+      "rootBg": null,
+      "cardCount": 21,
+      "sampleCardClass": "flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-6 bg-surface/60 p-2.5 sm:p-3 rounded-xl border border-border-primary card-3d",
+      "sampleCardBorderTop": "1px solid rgba(148, 163, 184, 0.24)",
+      "sampleCardBorderBottom": "1px solid rgba(100, 116, 139, 0.48)",
+      "sampleCardShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px"
+    },
+    "darkMetrics": {
+      "mode": "dark",
+      "rootBg": null,
+      "cardCount": 21,
+      "sampleCardClass": "flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-6 bg-surface/60 p-2.5 sm:p-3 rounded-xl border border-border-primary card-3d",
+      "sampleCardBorderTop": "1px solid rgba(255, 255, 255, 0.13)",
+      "sampleCardBorderBottom": "1px solid rgba(255, 255, 255, 0.04)",
+      "sampleCardShadow": "rgba(255, 255, 255, 0.06) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.45) 0px 2px 6px -1px"
+    },
+    "lightScreenshotPath": "scratch\\border_verification_screenshots\\02_applications_light.png",
+    "darkScreenshotPath": "scratch\\border_verification_screenshots\\02_applications_dark.png"
+  },
+  {
+    "route": "/jobsearch",
+    "name": "03_jobsearch",
+    "lightMetrics": {
+      "mode": "light",
+      "rootBg": null,
+      "cardCount": 52,
+      "sampleCardClass": "p-4 sm:p-5 mb-4 rounded-xl bg-surface-secondary/70 border border-cyan/30 card-3d",
+      "sampleCardBorderTop": "1px solid rgba(148, 163, 184, 0.24)",
+      "sampleCardBorderBottom": "1px solid rgba(100, 116, 139, 0.48)",
+      "sampleCardShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px"
+    },
+    "darkMetrics": {
+      "mode": "dark",
+      "rootBg": null,
+      "cardCount": 52,
+      "sampleCardClass": "p-4 sm:p-5 mb-4 rounded-xl bg-surface-secondary/70 border border-cyan/30 card-3d",
+      "sampleCardBorderTop": "1px solid rgba(255, 255, 255, 0.13)",
+      "sampleCardBorderBottom": "1px solid rgba(255, 255, 255, 0.04)",
+      "sampleCardShadow": "rgba(255, 255, 255, 0.06) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.45) 0px 2px 6px -1px"
+    },
+    "lightScreenshotPath": "scratch\\border_verification_screenshots\\03_jobsearch_light.png",
+    "darkScreenshotPath": "scratch\\border_verification_screenshots\\03_jobsearch_dark.png"
+  },
+  {
+    "route": "/career-strategist",
+    "name": "04_career_strategist",
+    "lightMetrics": {
+      "mode": "light",
+      "rootBg": null,
+      "cardCount": 1,
+      "sampleCardClass": "rounded-xl bg-surface border border-border-primary p-6 sm:p-10 text-center max-w-3xl mx-auto space-y-6 card-3d",
+      "sampleCardBorderTop": "1px solid rgba(148, 163, 184, 0.24)",
+      "sampleCardBorderBottom": "1px solid rgba(100, 116, 139, 0.48)",
+      "sampleCardShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px"
+    },
+    "darkMetrics": {
+      "mode": "dark",
+      "rootBg": null,
+      "cardCount": 1,
+      "sampleCardClass": "rounded-xl bg-surface border border-border-primary p-6 sm:p-10 text-center max-w-3xl mx-auto space-y-6 card-3d",
+      "sampleCardBorderTop": "1px solid rgba(255, 255, 255, 0.13)",
+      "sampleCardBorderBottom": "1px solid rgba(255, 255, 255, 0.04)",
+      "sampleCardShadow": "rgba(255, 255, 255, 0.06) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.45) 0px 2px 6px -1px"
+    },
+    "lightScreenshotPath": "scratch\\border_verification_screenshots\\04_career_strategist_light.png",
+    "darkScreenshotPath": "scratch\\border_verification_screenshots\\04_career_strategist_dark.png"
+  },
+  {
+    "route": "/insights",
+    "name": "05_insights",
+    "lightMetrics": {
+      "mode": "light",
+      "rootBg": null,
+      "cardCount": 13,
+      "sampleCardClass": "dashboard-panel-focal border-l-[3px] border-l-cyan rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6",
+      "sampleCardBorderTop": "1px solid rgba(148, 163, 184, 0.28)",
+      "sampleCardBorderBottom": "1px solid rgba(100, 116, 139, 0.52)",
+      "sampleCardShadow": "rgba(255, 255, 255, 0.98) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.08) 0px 2px 4px 0px, rgba(15, 23, 42, 0.1) 0px 8px 18px -4px"
+    },
+    "darkMetrics": {
+      "mode": "dark",
+      "rootBg": null,
+      "cardCount": 13,
+      "sampleCardClass": "dashboard-panel-focal border-l-[3px] border-l-cyan rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6",
+      "sampleCardBorderTop": "1px solid rgba(255, 255, 255, 0.16)",
+      "sampleCardBorderBottom": "1px solid rgba(255, 255, 255, 0.05)",
+      "sampleCardShadow": "rgba(255, 255, 255, 0.09) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.55) 0px 6px 16px -4px"
+    },
+    "lightScreenshotPath": "scratch\\border_verification_screenshots\\05_insights_light.png",
+    "darkScreenshotPath": "scratch\\border_verification_screenshots\\05_insights_dark.png"
+  },
+  {
+    "route": "/profile",
+    "name": "06_profile",
+    "lightMetrics": {
+      "mode": "light",
+      "rootBg": null,
+      "cardCount": 17,
+      "sampleCardClass": "bg-surface border border-border-primary rounded-xl p-5 sm:p-6 card-3d flex flex-col gap-4",
+      "sampleCardBorderTop": "1px solid rgba(148, 163, 184, 0.24)",
+      "sampleCardBorderBottom": "1px solid rgba(100, 116, 139, 0.48)",
+      "sampleCardShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px"
+    },
+    "darkMetrics": {
+      "mode": "dark",
+      "rootBg": null,
+      "cardCount": 17,
+      "sampleCardClass": "bg-surface border border-border-primary rounded-xl p-5 sm:p-6 card-3d flex flex-col gap-4",
+      "sampleCardBorderTop": "1px solid rgba(255, 255, 255, 0.13)",
+      "sampleCardBorderBottom": "1px solid rgba(255, 255, 255, 0.04)",
+      "sampleCardShadow": "rgba(255, 255, 255, 0.06) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.45) 0px 2px 6px -1px"
+    },
+    "lightScreenshotPath": "scratch\\border_verification_screenshots\\06_profile_light.png",
+    "darkScreenshotPath": "scratch\\border_verification_screenshots\\06_profile_dark.png"
+  },
+  {
+    "route": "/network",
+    "name": "07_network",
+    "lightMetrics": {
+      "mode": "light",
+      "rootBg": null,
+      "cardCount": 1,
+      "sampleCardClass": "border card-3d transition-all duration-200 bg-surface/80 border-border-primary rounded-2xl p-8 sm:p-12 text-center flex flex-col items-center justify-center max-w-2xl mx-auto shadow-sm my-6 card-3d",
+      "sampleCardBorderTop": "1px solid rgba(148, 163, 184, 0.24)",
+      "sampleCardBorderBottom": "1px solid rgba(100, 116, 139, 0.48)",
+      "sampleCardShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px"
+    },
+    "darkMetrics": {
+      "mode": "dark",
+      "rootBg": null,
+      "cardCount": 1,
+      "sampleCardClass": "border card-3d transition-all duration-200 bg-surface/80 border-border-primary rounded-2xl p-8 sm:p-12 text-center flex flex-col items-center justify-center max-w-2xl mx-auto shadow-sm my-6 card-3d",
+      "sampleCardBorderTop": "1px solid rgba(255, 255, 255, 0.13)",
+      "sampleCardBorderBottom": "1px solid rgba(255, 255, 255, 0.04)",
+      "sampleCardShadow": "rgba(255, 255, 255, 0.06) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.45) 0px 2px 6px -1px"
+    },
+    "lightScreenshotPath": "scratch\\border_verification_screenshots\\07_network_light.png",
+    "darkScreenshotPath": "scratch\\border_verification_screenshots\\07_network_dark.png"
+  }
+]

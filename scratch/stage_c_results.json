@@ -1,0 +1,254 @@
+[
+  {
+    "route": "/dashboard",
+    "name": "01_dashboard",
+    "mode": "dark",
+    "metrics": {
+      "rootBg": "rgb(9, 10, 12)",
+      "windowBg": null,
+      "sidebarBg": "rgb(21, 24, 30)",
+      "sidebarIconFilter": "brightness(0) invert(1)",
+      "headingFont": "\"Bricolage Grotesque\", sans-serif",
+      "bodyFont": "\"Bricolage Grotesque\", sans-serif",
+      "primaryBtnBg": "rgb(253, 223, 73)",
+      "primaryBtnColor": "rgb(9, 10, 12)",
+      "cardCount": 34,
+      "sampleCardShadow": "rgba(255, 255, 255, 0.06) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.45) 0px 2px 6px -1px"
+    },
+    "screenshotPath": "scratch\\stage_c_screenshots\\01_dashboard_dark.png"
+  },
+  {
+    "route": "/dashboard",
+    "name": "01_dashboard",
+    "mode": "light",
+    "metrics": {
+      "rootBg": "rgb(246, 247, 249)",
+      "windowBg": null,
+      "sidebarBg": "rgb(255, 255, 255)",
+      "sidebarIconFilter": "brightness(0)",
+      "headingFont": "\"Bricolage Grotesque\", sans-serif",
+      "bodyFont": "\"Bricolage Grotesque\", sans-serif",
+      "primaryBtnBg": "rgb(148, 106, 0)",
+      "primaryBtnColor": "rgb(255, 255, 255)",
+      "cardCount": 34,
+      "sampleCardShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px"
+    },
+    "screenshotPath": "scratch\\stage_c_screenshots\\01_dashboard_light.png"
+  },
+  {
+    "route": "/applications",
+    "name": "02_applications",
+    "mode": "dark",
+    "metrics": {
+      "rootBg": "rgb(9, 10, 12)",
+      "windowBg": null,
+      "sidebarBg": "rgb(21, 24, 30)",
+      "sidebarIconFilter": "brightness(0) invert(1)",
+      "headingFont": "\"Bricolage Grotesque\", sans-serif",
+      "bodyFont": "\"Bricolage Grotesque\", sans-serif",
+      "primaryBtnBg": null,
+      "primaryBtnColor": null,
+      "cardCount": 21,
+      "sampleCardShadow": "rgba(255, 255, 255, 0.06) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.45) 0px 2px 6px -1px"
+    },
+    "screenshotPath": "scratch\\stage_c_screenshots\\02_applications_dark.png"
+  },
+  {
+    "route": "/applications",
+    "name": "02_applications",
+    "mode": "light",
+    "metrics": {
+      "rootBg": "rgb(246, 247, 249)",
+      "windowBg": null,
+      "sidebarBg": "rgb(255, 255, 255)",
+      "sidebarIconFilter": "brightness(0)",
+      "headingFont": "\"Bricolage Grotesque\", sans-serif",
+      "bodyFont": "\"Bricolage Grotesque\", sans-serif",
+      "primaryBtnBg": null,
+      "primaryBtnColor": null,
+      "cardCount": 21,
+      "sampleCardShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px"
+    },
+    "screenshotPath": "scratch\\stage_c_screenshots\\02_applications_light.png"
+  },
+  {
+    "route": "/jobsearch",
+    "name": "03_jobsearch",
+    "mode": "dark",
+    "metrics": {
+      "rootBg": "rgb(9, 10, 12)",
+      "windowBg": null,
+      "sidebarBg": "rgb(21, 24, 30)",
+      "sidebarIconFilter": "brightness(0) invert(1)",
+      "headingFont": "\"Bricolage Grotesque\", sans-serif",
+      "bodyFont": "\"Bricolage Grotesque\", sans-serif",
+      "primaryBtnBg": "rgb(253, 223, 73)",
+      "primaryBtnColor": "rgb(9, 10, 12)",
+      "cardCount": 52,
+      "sampleCardShadow": "rgba(255, 255, 255, 0.06) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.45) 0px 2px 6px -1px"
+    },
+    "screenshotPath": "scratch\\stage_c_screenshots\\03_jobsearch_dark.png"
+  },
+  {
+    "route": "/jobsearch",
+    "name": "03_jobsearch",
+    "mode": "light",
+    "metrics": {
+      "rootBg": "rgb(246, 247, 249)",
+      "windowBg": null,
+      "sidebarBg": "rgb(255, 255, 255)",
+      "sidebarIconFilter": "brightness(0)",
+      "headingFont": "\"Bricolage Grotesque\", sans-serif",
+      "bodyFont": "\"Bricolage Grotesque\", sans-serif",
+      "primaryBtnBg": "rgb(148, 106, 0)",
+      "primaryBtnColor": "rgb(255, 255, 255)",
+      "cardCount": 52,
+      "sampleCardShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px"
+    },
+    "screenshotPath": "scratch\\stage_c_screenshots\\03_jobsearch_light.png"
+  },
+  {
+    "route": "/career-strategist",
+    "name": "04_career_strategist",
+    "mode": "dark",
+    "metrics": {
+      "rootBg": "rgb(9, 10, 12)",
+      "windowBg": null,
+      "sidebarBg": "rgb(21, 24, 30)",
+      "sidebarIconFilter": "brightness(0) invert(1)",
+      "headingFont": "\"Bricolage Grotesque\", sans-serif",
+      "bodyFont": "\"Bricolage Grotesque\", sans-serif",
+      "primaryBtnBg": "rgb(253, 223, 73)",
+      "primaryBtnColor": "rgb(9, 10, 12)",
+      "cardCount": 1,
+      "sampleCardShadow": "rgba(255, 255, 255, 0.06) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.45) 0px 2px 6px -1px"
+    },
+    "screenshotPath": "scratch\\stage_c_screenshots\\04_career_strategist_dark.png"
+  },
+  {
+    "route": "/career-strategist",
+    "name": "04_career_strategist",
+    "mode": "light",
+    "metrics": {
+      "rootBg": "rgb(246, 247, 249)",
+      "windowBg": null,
+      "sidebarBg": "rgb(255, 255, 255)",
+      "sidebarIconFilter": "brightness(0)",
+      "headingFont": "\"Bricolage Grotesque\", sans-serif",
+      "bodyFont": "\"Bricolage Grotesque\", sans-serif",
+      "primaryBtnBg": "rgb(148, 106, 0)",
+      "primaryBtnColor": "rgb(255, 255, 255)",
+      "cardCount": 1,
+      "sampleCardShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px"
+    },
+    "screenshotPath": "scratch\\stage_c_screenshots\\04_career_strategist_light.png"
+  },
+  {
+    "route": "/insights",
+    "name": "05_insights",
+    "mode": "dark",
+    "metrics": {
+      "rootBg": "rgb(9, 10, 12)",
+      "windowBg": null,
+      "sidebarBg": "rgb(21, 24, 30)",
+      "sidebarIconFilter": "brightness(0) invert(1)",
+      "headingFont": "\"Bricolage Grotesque\", sans-serif",
+      "bodyFont": "\"Bricolage Grotesque\", sans-serif",
+      "primaryBtnBg": "rgb(253, 223, 73)",
+      "primaryBtnColor": "rgb(9, 10, 12)",
+      "cardCount": 12,
+      "sampleCardShadow": "rgba(255, 255, 255, 0.06) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.45) 0px 2px 6px -1px"
+    },
+    "screenshotPath": "scratch\\stage_c_screenshots\\05_insights_dark.png"
+  },
+  {
+    "route": "/insights",
+    "name": "05_insights",
+    "mode": "light",
+    "metrics": {
+      "rootBg": "rgb(246, 247, 249)",
+      "windowBg": null,
+      "sidebarBg": "rgb(253, 253, 253)",
+      "sidebarIconFilter": "brightness(0)",
+      "headingFont": "\"Bricolage Grotesque\", sans-serif",
+      "bodyFont": "\"Bricolage Grotesque\", sans-serif",
+      "primaryBtnBg": "rgb(148, 106, 0)",
+      "primaryBtnColor": "rgb(255, 255, 255)",
+      "cardCount": 12,
+      "sampleCardShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px"
+    },
+    "screenshotPath": "scratch\\stage_c_screenshots\\05_insights_light.png"
+  },
+  {
+    "route": "/profile",
+    "name": "06_profile",
+    "mode": "dark",
+    "metrics": {
+      "rootBg": "rgb(9, 10, 12)",
+      "windowBg": null,
+      "sidebarBg": "rgb(21, 24, 30)",
+      "sidebarIconFilter": "brightness(0) invert(1)",
+      "headingFont": "\"Bricolage Grotesque\", sans-serif",
+      "bodyFont": "\"Bricolage Grotesque\", sans-serif",
+      "primaryBtnBg": "rgb(253, 223, 73)",
+      "primaryBtnColor": "rgb(9, 10, 12)",
+      "cardCount": 17,
+      "sampleCardShadow": "rgba(255, 255, 255, 0.06) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.45) 0px 2px 6px -1px"
+    },
+    "screenshotPath": "scratch\\stage_c_screenshots\\06_profile_dark.png"
+  },
+  {
+    "route": "/profile",
+    "name": "06_profile",
+    "mode": "light",
+    "metrics": {
+      "rootBg": "rgb(246, 247, 249)",
+      "windowBg": null,
+      "sidebarBg": "rgb(255, 255, 255)",
+      "sidebarIconFilter": "brightness(0)",
+      "headingFont": "\"Bricolage Grotesque\", sans-serif",
+      "bodyFont": "\"Bricolage Grotesque\", sans-serif",
+      "primaryBtnBg": "rgb(148, 106, 0)",
+      "primaryBtnColor": "rgb(255, 255, 255)",
+      "cardCount": 17,
+      "sampleCardShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px"
+    },
+    "screenshotPath": "scratch\\stage_c_screenshots\\06_profile_light.png"
+  },
+  {
+    "route": "/network",
+    "name": "07_network",
+    "mode": "dark",
+    "metrics": {
+      "rootBg": "rgb(9, 10, 12)",
+      "windowBg": null,
+      "sidebarBg": "rgb(21, 24, 30)",
+      "sidebarIconFilter": "brightness(0) invert(1)",
+      "headingFont": "\"Bricolage Grotesque\", sans-serif",
+      "bodyFont": "\"Bricolage Grotesque\", sans-serif",
+      "primaryBtnBg": "rgb(253, 223, 73)",
+      "primaryBtnColor": "rgb(9, 10, 12)",
+      "cardCount": 1,
+      "sampleCardShadow": "rgba(255, 255, 255, 0.06) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.45) 0px 2px 6px -1px"
+    },
+    "screenshotPath": "scratch\\stage_c_screenshots\\07_network_dark.png"
+  },
+  {
+    "route": "/network",
+    "name": "07_network",
+    "mode": "light",
+    "metrics": {
+      "rootBg": "rgb(246, 247, 249)",
+      "windowBg": null,
+      "sidebarBg": "rgb(255, 255, 255)",
+      "sidebarIconFilter": "brightness(0)",
+      "headingFont": "\"Bricolage Grotesque\", sans-serif",
+      "bodyFont": "\"Bricolage Grotesque\", sans-serif",
+      "primaryBtnBg": "rgb(148, 106, 0)",
+      "primaryBtnColor": "rgb(255, 255, 255)",
+      "cardCount": 1,
+      "sampleCardShadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(15, 23, 42, 0.06) 0px 1px 2px 0px, rgba(15, 23, 42, 0.08) 0px 3px 8px -1px"
+    },
+    "screenshotPath": "scratch\\stage_c_screenshots\\07_network_light.png"
+  }
+]

@@ -40,7 +40,7 @@ export default function SkillGapCard({
   }
 
   return (
-    <Card className={cn("overflow-hidden border-border-primary", className)}>
+    <Card className={cn("overflow-hidden border-border-primary card-3d", className)}>
       <CardHeader className="mb-4">
         <CardTitle className="text-base sm:text-lg flex flex-wrap items-center justify-between gap-2">
           <span>Skill Alignment &amp; Gap Analysis</span>
