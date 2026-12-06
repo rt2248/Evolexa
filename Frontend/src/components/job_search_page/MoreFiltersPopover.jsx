@@ -32,9 +32,12 @@ function MoreFiltersPopover({ filters, updateFilter, onClose }) {
                 <span className="font-display font-semibold text-ink text-base">Advanced Filters</span>
                 <button
                     onClick={onClose}
-                    className="text-muted hover:text-ink text-sm p-1 rounded-lg hover:bg-surface-overlay"
+                    className="text-ink-secondary hover:text-ink p-1.5 rounded-lg hover:bg-surface-overlay/60 transition-colors cursor-pointer"
+                    aria-label="Close filters"
                 >
-                    ✕
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
                 </button>
             </div>
 

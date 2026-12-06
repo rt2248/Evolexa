@@ -28,8 +28,7 @@ export default function FallbackNoticeBanner({
       role="status"
       aria-live="polite"
       className={cn(
-        "rounded-lg p-4 sm:p-5 border transition-colors duration-200",
-        "bg-amber/10 border-amber/30 text-ink",
+        "rounded-xl p-4 sm:p-5 glass-well border border-amber/35 bg-amber/10 text-ink transition-colors duration-200",
         className
       )}
     >

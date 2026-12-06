@@ -1,0 +1,222 @@
+[
+  {
+    "route": "/",
+    "dark": {
+      "h1Font": "\"Evolexa Bricolage\", sans-serif",
+      "h1Size": "73.6px",
+      "bodyFont": "Andika, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "rootBg": "rgba(0, 0, 0, 0)",
+      "innerBg": "rgb(0, 0, 0)",
+      "scrollWidth": 1440,
+      "clientWidth": 1440
+    },
+    "light": {
+      "h1Font": "\"Evolexa Bricolage\", sans-serif",
+      "rootBg": "rgba(0, 0, 0, 0)"
+    },
+    "mobile": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowX": false
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/login",
+    "dark": {
+      "h1Font": "\"Evolexa Bricolage\", sans-serif",
+      "h1Size": "36px",
+      "bodyFont": "Andika, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "rootBg": "rgba(0, 0, 0, 0)",
+      "innerBg": "rgb(0, 0, 0)",
+      "scrollWidth": 1440,
+      "clientWidth": 1440
+    },
+    "light": {
+      "h1Font": "\"Evolexa Bricolage\", sans-serif",
+      "rootBg": "rgba(0, 0, 0, 0)"
+    },
+    "mobile": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowX": false
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/signup",
+    "dark": {
+      "h1Font": "\"Evolexa Bricolage\", sans-serif",
+      "h1Size": "36px",
+      "bodyFont": "Andika, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "rootBg": "rgba(0, 0, 0, 0)",
+      "innerBg": "rgb(0, 0, 0)",
+      "scrollWidth": 1440,
+      "clientWidth": 1440
+    },
+    "light": {
+      "h1Font": "\"Evolexa Bricolage\", sans-serif",
+      "rootBg": "rgba(0, 0, 0, 0)"
+    },
+    "mobile": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowX": false
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/dashboard",
+    "dark": {
+      "h1Font": "\"Bricolage Grotesque\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "h1Size": "30px",
+      "bodyFont": "Andika, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "rootBg": "rgba(0, 0, 0, 0)",
+      "innerBg": "rgba(0, 0, 0, 0)",
+      "scrollWidth": 1440,
+      "clientWidth": 1440
+    },
+    "light": {
+      "h1Font": "\"Bricolage Grotesque\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "rootBg": "rgba(0, 0, 0, 0)"
+    },
+    "mobile": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowX": false
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/jobsearch",
+    "dark": {
+      "h1Font": "\"Bricolage Grotesque\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "h1Size": "30px",
+      "bodyFont": "Andika, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "rootBg": "rgba(0, 0, 0, 0)",
+      "innerBg": "rgba(0, 0, 0, 0)",
+      "scrollWidth": 1440,
+      "clientWidth": 1440
+    },
+    "light": {
+      "h1Font": "\"Bricolage Grotesque\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "rootBg": "rgba(0, 0, 0, 0)"
+    },
+    "mobile": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowX": false
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/applications",
+    "dark": {
+      "h1Font": "\"Bricolage Grotesque\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "h1Size": "30px",
+      "bodyFont": "Andika, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "rootBg": "rgba(0, 0, 0, 0)",
+      "innerBg": "rgba(0, 0, 0, 0)",
+      "scrollWidth": 1440,
+      "clientWidth": 1440
+    },
+    "light": {
+      "h1Font": "\"Bricolage Grotesque\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "rootBg": "rgba(0, 0, 0, 0)"
+    },
+    "mobile": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowX": false
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/insights",
+    "dark": {
+      "h1Font": "\"Bricolage Grotesque\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "h1Size": "30px",
+      "bodyFont": "Andika, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "rootBg": "rgba(0, 0, 0, 0)",
+      "innerBg": "rgba(0, 0, 0, 0)",
+      "scrollWidth": 1440,
+      "clientWidth": 1440
+    },
+    "light": {
+      "h1Font": "\"Bricolage Grotesque\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "rootBg": "rgba(0, 0, 0, 0)"
+    },
+    "mobile": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowX": false
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/career-strategist",
+    "dark": {
+      "h1Font": "\"Bricolage Grotesque\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "h1Size": "30px",
+      "bodyFont": "Andika, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "rootBg": "rgba(0, 0, 0, 0)",
+      "innerBg": "rgba(0, 0, 0, 0)",
+      "scrollWidth": 1440,
+      "clientWidth": 1440
+    },
+    "light": {
+      "h1Font": "\"Bricolage Grotesque\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "rootBg": "rgba(0, 0, 0, 0)"
+    },
+    "mobile": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowX": false
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/network",
+    "dark": {
+      "h1Font": "\"Bricolage Grotesque\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "h1Size": "30px",
+      "bodyFont": "Andika, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "rootBg": "rgba(0, 0, 0, 0)",
+      "innerBg": "rgba(0, 0, 0, 0)",
+      "scrollWidth": 1440,
+      "clientWidth": 1440
+    },
+    "light": {
+      "h1Font": "\"Bricolage Grotesque\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "rootBg": "rgba(0, 0, 0, 0)"
+    },
+    "mobile": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowX": false
+    },
+    "consoleErrors": []
+  },
+  {
+    "route": "/profile",
+    "dark": {
+      "h1Font": "\"Bricolage Grotesque\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "h1Size": "30px",
+      "bodyFont": "Andika, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "rootBg": "rgba(0, 0, 0, 0)",
+      "innerBg": "rgba(0, 0, 0, 0)",
+      "scrollWidth": 1440,
+      "clientWidth": 1440
+    },
+    "light": {
+      "h1Font": "\"Bricolage Grotesque\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "rootBg": "rgba(0, 0, 0, 0)"
+    },
+    "mobile": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowX": false
+    },
+    "consoleErrors": []
+  }
+]

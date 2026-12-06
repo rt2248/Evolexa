@@ -93,12 +93,12 @@ function DashboardInsightsView({
           <button
             type="button"
             onClick={() => navigate("/career-strategist")}
-            className="inline-flex items-center gap-1.5 text-[13px] font-sans font-semibold text-ink hover:text-cyan transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan/70 rounded-lg px-2.5 py-2 bg-surface border border-border-subtle shadow-xs whitespace-nowrap shrink-0"
+            className="glass-interactive inline-flex items-center gap-1.5 text-[13px] font-sans font-semibold text-ink hover:text-brand transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand/70 rounded-lg px-3 py-2 bg-surface/65 border border-border-primary shadow-xs whitespace-nowrap shrink-0"
             aria-label="Launch AI Career Strategist"
           >
             <svg
               viewBox="0 0 24 24"
-              className="w-3.5 h-3.5 text-cyan shrink-0"
+              className="w-3.5 h-3.5 text-brand shrink-0"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.9"
@@ -112,7 +112,7 @@ function DashboardInsightsView({
           <button
             type="button"
             onClick={() => navigate("/insights")}
-            className="inline-flex items-center gap-1 text-sm font-sans font-semibold text-cyan hover:text-cyan/80 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan/70 rounded whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1 text-sm font-sans font-semibold text-brand hover:text-brand/80 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand/70 rounded whitespace-nowrap shrink-0"
             aria-label="View all insights on dedicated page"
           >
             View All Insights
@@ -124,7 +124,7 @@ function DashboardInsightsView({
       </div>
 
       {/* Grounded Analytical Workspace Deck */}
-      <div className="dashboard-workspace-deck rounded-2xl px-3.5 py-5 sm:px-4 sm:py-6">
+      <div className="glass-primary rounded-3xl px-5 py-6 sm:px-6 sm:py-7">
         {isLoading ? (
           <div className="space-y-8 animate-pulse" aria-busy="true" aria-label="Loading insights preview">
             <div className="h-14 bg-surface/60 rounded-xl" />
@@ -134,9 +134,9 @@ function DashboardInsightsView({
             </div>
           </div>
         ) : (
-          <div className="space-y-8">
+          <div className="space-y-7">
             {/* Integrated 4-Cell Summary Strip (Distinct horizontal ledger without card-spam) */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-3.5 sm:gap-0 sm:divide-x divide-border-subtle pt-0.5 pb-4 border-b border-border-subtle">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-3.5 sm:gap-0 sm:divide-x divide-border-subtle/60 pb-5 border-b border-border-subtle/60">
               <div className="pb-3 sm:pb-0 sm:pr-4 border-b border-border-subtle/50 sm:border-b-0 flex items-baseline justify-between gap-2">
                 <div>
                   <span className="text-sm font-sans font-semibold text-ink-secondary block">Tracked</span>
@@ -178,10 +178,10 @@ function DashboardInsightsView({
               </div>
             </div>
 
-            {/* Asymmetric 12-Col Analytics Split */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-4 gap-y-8 items-start">
+            {/* Asymmetric 12-Col Analytics Split (Open Hairline Split, zero nested box-in-box) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-0 lg:divide-x divide-border-subtle/60 items-start">
               {/* Left (7 Cols): Prominent Submission Activity Timeline */}
-              <div className="lg:col-span-7">
+              <div className="lg:col-span-7 lg:pr-6">
                 <SubmissionActivityChart
                   showHeroTotal
                   comfortable
@@ -190,16 +190,16 @@ function DashboardInsightsView({
                   onRangeChange={onRangeChange}
                   totalSubmittedInPeriod={summary?.submissionActivity?.totalSubmittedInPeriod}
                   isLoading={isRangeLoading}
-                  className="dashboard-panel border-0 px-4 py-5 sm:px-5 sm:py-6"
+                  className="!bg-transparent !border-0 !shadow-none !backdrop-filter-none p-0"
                 />
               </div>
 
-              {/* Right (5 Cols): Conversion Funnel / Radar & Alerts Unified Panel */}
-              <div className="lg:col-span-5 dashboard-panel rounded-xl px-4 py-5 sm:px-5 sm:py-6 flex flex-col gap-5">
+              {/* Right (5 Cols): Conversion Funnel / Radar & Alerts Unified Column */}
+              <div className="lg:col-span-5 lg:pl-6 flex flex-col gap-5 pt-4 lg:pt-0 border-t lg:border-t-0 border-border-subtle/60">
                 <div
                   role="tablist"
                   aria-label="Insights perspective"
-                  className="grid grid-cols-2 p-1 rounded-lg bg-surface-secondary/80 border border-border-subtle shrink-0"
+                  className="grid grid-cols-2 p-1 rounded-xl glass-well shrink-0"
                 >
                   <button
                     type="button"
@@ -209,8 +209,8 @@ function DashboardInsightsView({
                     className={cn(
                       "py-2 px-3 rounded-md text-[13px] sm:text-sm font-sans font-semibold transition-all cursor-pointer text-center select-none",
                       activeRightTab === "funnel"
-                        ? "bg-surface text-ink shadow-xs border border-border-subtle/80 font-bold"
-                        : "text-muted hover:text-ink"
+                        ? "bg-surface-elevated/90 text-brand shadow-xs border border-brand/35 font-bold"
+                        : "text-ink-secondary hover:text-ink"
                     )}
                   >
                     Conversion Funnel
@@ -223,13 +223,13 @@ function DashboardInsightsView({
                     className={cn(
                       "py-2 px-3 rounded-md text-[13px] sm:text-sm font-sans font-semibold transition-all cursor-pointer text-center select-none flex items-center justify-center gap-1.5",
                       activeRightTab === "radar"
-                        ? "bg-surface text-ink shadow-xs border border-border-subtle/80 font-bold"
-                        : "text-muted hover:text-ink"
+                        ? "bg-surface-elevated/90 text-brand shadow-xs border border-brand/35 font-bold"
+                        : "text-ink-secondary hover:text-ink"
                     )}
                   >
                     <span>Radar &amp; Alerts</span>
                     {staleAlerts.staleCount > 0 && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-brand" />
                     )}
                   </button>
                 </div>
@@ -265,9 +265,12 @@ function DashboardInsightsView({
                           <button
                             type="button"
                             onClick={() => navigate("/insights")}
-                            className="text-[13px] font-sans font-semibold text-cyan hover:underline cursor-pointer shrink-0"
+                            className="inline-flex items-center gap-1 text-[13px] font-sans font-semibold text-cyan hover:underline cursor-pointer shrink-0"
                           >
-                            Details →
+                            <span>Details</span>
+                            <svg className="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
+                              <path d="M6 3.5 L10.5 8 L6 12.5" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
                           </button>
                         </div>
                         <p className="text-muted text-sm leading-relaxed line-clamp-2">
@@ -312,7 +315,7 @@ function DashboardInsightsView({
                               {staleAlerts.staleCount}{" "}
                               {staleAlerts.staleCount === 1 ? "application" : "applications"} inactive &gt; 14 days without stage movement:
                             </p>
-                            <div className="divide-y divide-border-subtle/80 rounded-lg bg-surface-secondary/50 border border-border-subtle px-3">
+                            <div className="divide-y divide-border-subtle/70 border-y border-border-subtle/60">
                               {staleAlerts.applications.slice(0, 2).map((app) => (
                                 <div
                                   key={app.id}
@@ -340,9 +343,12 @@ function DashboardInsightsView({
                         <button
                           type="button"
                           onClick={() => navigate("/insights")}
-                          className="text-[13px] sm:text-sm font-sans font-semibold text-cyan hover:underline cursor-pointer"
+                          className="inline-flex items-center gap-1 text-[13px] sm:text-sm font-sans font-semibold text-cyan hover:underline cursor-pointer"
                         >
-                          View pipeline radar →
+                          <span>View pipeline radar</span>
+                          <svg className="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
+                            <path d="M6 3.5 L10.5 8 L6 12.5" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
                         </button>
                       </div>
                     </div>

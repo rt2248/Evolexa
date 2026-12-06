@@ -162,21 +162,21 @@ export default function WorkflowStageSection() {
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                      <div className="p-3 bg-surface-secondary/80 rounded-xl border border-white/[0.06]">
+                      <div className="p-3 glass-well rounded-xl">
                         <span className="text-[13px] font-ui text-ink-muted block">KEYWORD</span>
                         <span className="text-sm font-semibold text-white">Systems Engineer</span>
                       </div>
-                      <div className="p-3 bg-surface-secondary/80 rounded-xl border border-white/[0.06]">
+                      <div className="p-3 glass-well rounded-xl">
                         <span className="text-[13px] font-ui text-ink-muted block">LOCATION</span>
                         <span className="text-sm font-semibold text-white">US (Remote)</span>
                       </div>
-                      <div className="p-3 bg-surface-secondary/80 rounded-xl border border-white/[0.06]">
+                      <div className="p-3 glass-well rounded-xl">
                         <span className="text-[13px] font-ui text-ink-muted block">LOCATION</span>
                         <span className="text-sm font-semibold text-emerald-400">Remote</span>
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-xl surface-metallic-card space-y-2">
+                    <div className="p-4 rounded-xl glass-card space-y-2">
                       <div className="flex items-center justify-between text-[13px] font-ui text-ink-muted">
                         <span className="text-white/80 font-semibold">Meridian Systems · Platform</span>
                         <span className="text-emerald-400">Remote</span>
@@ -196,7 +196,7 @@ export default function WorkflowStageSection() {
                   <div className="space-y-4">
                     <div className="flex items-center justify-between text-[13px] font-ui text-ink-muted pb-3 border-b border-white/[0.06]">
                       <div className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-brand" />
                         <span>APPLICATION STAGES</span>
                       </div>
                       <span className="text-white/50">EXAMPLE VIEW</span>
@@ -204,40 +204,40 @@ export default function WorkflowStageSection() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                       {/* Applied Column */}
-                      <div className="p-3.5 rounded-xl bg-surface-secondary/80 border border-white/[0.06] space-y-2.5">
+                      <div className="p-3.5 rounded-xl glass-well space-y-2.5">
                         <div className="flex items-center justify-between text-[13px] font-ui font-bold text-white">
                           <span>Applied</span>
                           <span className="font-technical px-1.5 py-0.5 rounded bg-white/[0.06] text-[13px] text-white/70">2</span>
                         </div>
-                        <div className="p-2.5 rounded-lg bg-[#0a0d14] border border-white/[0.06] text-[13px] space-y-1">
+                        <div className="p-2.5 rounded-lg glass-card text-[13px] space-y-1">
                           <p className="font-bold text-white">Northstar Labs</p>
                           <p className="text-white/50 text-[13px]">Backend Engineer</p>
                         </div>
-                        <div className="p-2.5 rounded-lg bg-[#0a0d14] border border-white/[0.06] text-[13px] space-y-1">
+                        <div className="p-2.5 rounded-lg glass-card text-[13px] space-y-1">
                           <p className="font-bold text-white">Juniper Health</p>
                           <p className="text-white/50 text-[13px]">Product Engineer</p>
                         </div>
                       </div>
 
                       {/* Interview Column */}
-                      <div className="p-3.5 rounded-xl bg-surface-secondary/80 border border-amber-500/20 space-y-2.5">
+                      <div className="p-3.5 rounded-xl glass-well border-brand/25 space-y-2.5">
                         <div className="flex items-center justify-between text-[13px] font-ui font-bold text-white">
                           <span>Interview</span>
                           <span className="font-technical px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[13px]">1</span>
                         </div>
-                        <div className="p-2.5 rounded-lg bg-[#0a0d14] border border-amber-500/30 text-[13px] space-y-1 shadow-sm">
+                        <div className="p-2.5 rounded-lg glass-card border-brand/35 text-[13px] space-y-1 shadow-sm">
                           <p className="font-bold text-white">Fieldnote</p>
                           <p className="text-amber-300 text-[13px]">Round 2: Architecture</p>
                         </div>
                       </div>
 
                       {/* Offer Column */}
-                      <div className="p-3.5 rounded-xl bg-surface-secondary/80 border border-emerald-500/20 space-y-2.5">
+                      <div className="p-3.5 rounded-xl glass-well border-emerald-500/25 space-y-2.5">
                         <div className="flex items-center justify-between text-[13px] font-ui font-bold text-white">
                           <span>Offer</span>
                           <span className="font-technical px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[13px]">1</span>
                         </div>
-                        <div className="p-2.5 rounded-lg bg-[#0a0d14] border border-emerald-500/30 text-[13px] space-y-1 shadow-sm">
+                        <div className="p-2.5 rounded-lg glass-card border-emerald-500/35 text-[13px] space-y-1 shadow-sm">
                           <p className="font-bold text-white">Meridian Systems</p>
                           <p className="text-emerald-400 text-[13px]">Example offer</p>
                         </div>
@@ -257,12 +257,12 @@ export default function WorkflowStageSection() {
                       <span className="text-emerald-400 font-semibold">LINKED TO PROFILE</span>
                     </div>
 
-                    <div className="p-4 rounded-xl surface-metallic-card space-y-3">
+                    <div className="p-4 rounded-xl glass-card space-y-3">
                       <div className="flex items-center justify-between text-[13px] font-ui">
                         <span className="font-bold text-white">RESUME FOR THIS APPLICATION</span>
                         <span className="text-emerald-400">RESUME FILE</span>
                       </div>
-                      <div className="flex items-center gap-3 p-3 bg-[#0a0d14] rounded-lg border border-white/[0.06]">
+                      <div className="flex items-center gap-3 p-3 glass-well rounded-lg">
                         <div className="w-8 h-8 rounded bg-white/[0.08] text-white font-technical font-bold text-[13px] flex items-center justify-center shrink-0 border border-white/10">
                           PDF
                         </div>
@@ -273,7 +273,7 @@ export default function WorkflowStageSection() {
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-xl surface-metallic-card space-y-2">
+                    <div className="p-4 rounded-xl glass-card space-y-2">
                       <div className="flex items-center justify-between text-[13px] font-ui text-ink-muted">
                         <span className="text-white font-semibold">Sarah Jenkins · Recruiting contact</span>
                         <span className="text-white/40">Fieldnote Corp</span>

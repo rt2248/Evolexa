@@ -5,8 +5,8 @@ const Card = forwardRef(({ className, hoverable = false, ...props }, ref) => (
   <div
     ref={ref}
     className={cn(
-      'bg-surface border border-border-primary rounded-xl p-4 sm:p-6 card-3d transition-all duration-200',
-      hoverable && 'hover:border-border-accent/60 card-3d-hover hover:-translate-y-0.5',
+      'glass-primary rounded-xl p-4 sm:p-6 transition-all duration-200',
+      hoverable && 'glass-interactive hover:-translate-y-0.5',
       className
     )}
     {...props}

@@ -39,10 +39,10 @@ export default function AccountSecurityTab({
       {/* 1. Security Overview Banner */}
       <section
         aria-label="Security Overview"
-        className="bg-surface border border-border-primary rounded-xl p-6 sm:p-7 card-3d flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        className="glass-elevated rounded-3xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <div className="flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-lg bg-surface-secondary border border-border-subtle flex items-center justify-center shrink-0 text-cyan">
+          <div className="w-10 h-10 rounded-lg glass-well flex items-center justify-center shrink-0 text-brand">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.75" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
@@ -52,12 +52,12 @@ export default function AccountSecurityTab({
               <h2 className="text-xl sm:text-2xl font-bold font-display text-ink tracking-tight">
                 Account Security Status
               </h2>
-              <span className="px-2 py-0.5 rounded text-[11px] font-sans font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/40 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              <span className="px-2 py-0.5 rounded text-[11px] font-sans font-semibold bg-green/15 text-green border border-green/35 flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-green" />
                 Protected
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-muted font-sans mt-0.5">
+            <p className="text-xs sm:text-sm text-ink-secondary font-sans mt-0.5">
               Active session authentication, token-version verification, and server authorization enabled.
             </p>
           </div>
@@ -69,7 +69,7 @@ export default function AccountSecurityTab({
           onClick={() => setShowPasswordModal(true)}
           className="shrink-0 text-xs sm:text-sm self-start sm:self-auto gap-1.5 h-9 px-3.5"
         >
-          <svg className="w-3.5 h-3.5 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <svg className="w-3.5 h-3.5 text-ink-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.75" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
           Change Password
@@ -79,13 +79,13 @@ export default function AccountSecurityTab({
       {/* 2. Account Credentials & Master Records Ledger (Clean divided layout without nested boxed cards) */}
       <section
         aria-label="Account Credentials"
-        className="bg-surface border border-border-primary rounded-xl p-6 sm:p-8 card-3d flex flex-col gap-6"
+        className="glass-primary rounded-3xl p-6 sm:p-8 flex flex-col gap-6"
       >
         <div className="pb-3 border-b border-border-subtle">
           <h3 className="text-xl sm:text-2xl font-bold font-display text-ink tracking-tight">
             Account Information
           </h3>
-          <p className="text-xs sm:text-sm text-muted font-sans mt-0.5">
+          <p className="text-xs sm:text-sm text-ink-secondary font-sans mt-0.5">
             Registered authentication identifiers and credential timestamps.
           </p>
         </div>
@@ -183,30 +183,30 @@ export default function AccountSecurityTab({
       {/* 3. Credentials & 2FA Controls */}
       <section
         aria-label="Security Controls"
-        className="bg-surface border border-border-primary rounded-xl p-6 sm:p-8 card-3d flex flex-col gap-6"
+        className="glass-primary rounded-3xl p-6 sm:p-8 flex flex-col gap-6"
       >
         <div className="pb-3 border-b border-border-subtle">
           <h3 className="text-xl sm:text-2xl font-bold font-display text-ink tracking-tight">
             Credentials & Authentication
           </h3>
-          <p className="text-xs sm:text-sm text-muted font-sans mt-0.5">
+          <p className="text-xs sm:text-sm text-ink-secondary font-sans mt-0.5">
             Password management and authentication security features.
           </p>
         </div>
 
         <div className="space-y-4">
           {/* Functional Password Row */}
-          <div className="p-4 rounded-lg bg-surface-secondary/40 border border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="p-4 rounded-xl glass-well flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-lg bg-surface border border-border-subtle flex items-center justify-center shrink-0 text-cyan">
+              <div className="w-9 h-9 rounded-lg bg-surface-secondary/75 border border-border-subtle flex items-center justify-center shrink-0 text-brand">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.75" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                 </svg>
               </div>
               <div>
                 <span className="font-semibold text-sm sm:text-base text-ink block">Account Password</span>
-                <p className="text-xs sm:text-sm text-muted font-sans mt-0.5">
-                  Last updated: <span className="font-mono text-ink-secondary">{passwordChangedText}</span>
+                <p className="text-xs sm:text-sm text-ink-secondary font-sans mt-0.5">
+                  Last updated: <span className="font-mono text-ink">{passwordChangedText}</span>
                 </p>
               </div>
             </div>
@@ -222,9 +222,9 @@ export default function AccountSecurityTab({
           </div>
 
           {/* Two-Factor Authentication Info Row */}
-          <div className="p-4 rounded-lg bg-surface-secondary/25 border border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3 opacity-80">
+          <div className="p-4 rounded-xl glass-well flex flex-col sm:flex-row sm:items-center justify-between gap-3 opacity-85">
             <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-lg bg-surface border border-border-subtle flex items-center justify-center shrink-0 text-muted">
+              <div className="w-9 h-9 rounded-lg bg-surface-secondary/75 border border-border-subtle flex items-center justify-center shrink-0 text-ink-secondary">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.75" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>
@@ -232,16 +232,16 @@ export default function AccountSecurityTab({
               <div>
                 <div className="flex items-center gap-2">
                   <span className="font-semibold text-sm sm:text-base text-ink block">Two-Factor Authentication (2FA)</span>
-                  <span className="px-1.5 py-0.5 rounded text-[10px] font-mono uppercase font-bold bg-surface-elevated text-muted border border-border-subtle">
+                  <span className="px-1.5 py-0.5 rounded text-[10px] font-mono uppercase font-bold bg-surface-elevated text-ink-secondary border border-border-subtle">
                     Planned v2.2
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm text-muted font-sans mt-0.5">
+                <p className="text-xs sm:text-sm text-ink-secondary font-sans mt-0.5">
                   TOTP authenticator app and recovery codes scheduled for an upcoming platform release.
                 </p>
               </div>
             </div>
-            <span className="self-start sm:self-center text-xs font-mono font-medium text-muted bg-surface-secondary px-2.5 py-1 rounded border border-border-subtle">
+            <span className="self-start sm:self-center text-xs font-mono font-medium text-ink-secondary bg-surface-secondary px-2.5 py-1 rounded border border-border-subtle">
               Future Update
             </span>
           </div>
@@ -262,10 +262,10 @@ export default function AccountSecurityTab({
       {/* 5. Active Session Control */}
       <section
         aria-label="Active Authentication Session"
-        className="bg-surface border border-border-primary rounded-xl p-6 sm:p-7 card-3d flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        className="glass-primary rounded-3xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-surface-secondary border border-border-subtle flex items-center justify-center shrink-0 text-muted">
+          <div className="w-9 h-9 rounded-lg glass-well flex items-center justify-center shrink-0 text-ink">
             <svg className="w-4 h-4 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.75" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
             </svg>

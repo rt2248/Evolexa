@@ -181,7 +181,7 @@ export default function NextBestActionCard({
       role="region"
       aria-labelledby="next-best-action-title"
       className={cn(
-        "px-5 py-6 sm:px-6 sm:py-7 rounded-xl dashboard-panel-focal flex flex-col justify-between transition-all",
+        "px-5 py-6 sm:px-6 sm:py-7 rounded-3xl glass-elevated flex flex-col justify-between transition-all",
         actionData.accentRail,
         className
       )}
@@ -241,9 +241,12 @@ export default function NextBestActionCard({
         <button
           type="button"
           onClick={() => navigate("/applications")}
-          className="text-sm font-sans font-semibold text-muted hover:text-ink transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-sm font-sans font-semibold text-brand hover:underline transition-colors cursor-pointer"
         >
-          View all applications →
+          <span>View all applications</span>
+          <svg className="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M6 3.5 L10.5 8 L6 12.5" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </button>
       </div>
     </div>

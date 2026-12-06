@@ -18,14 +18,14 @@ export default function ListingDetailPane({ listing, onBack, className }) {
 
     if (!listing) {
         return (
-            <div className={cn("h-full flex flex-col items-center justify-center p-8 text-center bg-surface-secondary/40 border border-border-primary rounded-xl card-3d", className)}>
-                <div className="w-12 h-12 rounded-xl bg-surface-elevated border border-border-subtle flex items-center justify-center text-muted mb-4 font-mono text-lg font-bold">
+            <div className={cn("h-full flex flex-col items-center justify-center p-8 text-center glass-elevated rounded-3xl", className)}>
+                <div className="w-12 h-12 rounded-xl glass-well flex items-center justify-center text-brand mb-4 font-mono text-lg font-bold">
                     EX
                 </div>
                 <h3 className="font-display text-lg sm:text-xl font-bold text-ink mb-1.5">
                     Select a Job Opportunity
                 </h3>
-                <p className="text-muted text-sm sm:text-base font-sans max-w-sm leading-relaxed">
+                <p className="text-ink-secondary text-sm sm:text-base font-sans max-w-sm leading-relaxed">
                     Choose a listing from the collection to inspect full role requirements, compensation, and compatibility breakdown.
                 </p>
             </div>
@@ -39,7 +39,7 @@ export default function ListingDetailPane({ listing, onBack, className }) {
     const hasMatchData = listing.score !== undefined && listing.score !== null && listing.tier !== "ONBOARDING_BASELINE";
 
     return (
-        <article className={cn("flex flex-col h-full bg-surface-secondary/60 border border-border-primary rounded-xl overflow-hidden card-3d", className)}>
+        <article className={cn("flex flex-col h-full glass-elevated rounded-3xl overflow-hidden", className)}>
             {/* Scrollable Content Region */}
             <div className="flex-1 overflow-y-auto p-5 sm:p-6 lg:p-7 custom-scrollbar space-y-6">
                 
@@ -87,14 +87,14 @@ export default function ListingDetailPane({ listing, onBack, className }) {
 
                 {/* Match Compatibility Breakdown (For You View) */}
                 {hasMatchData && matchExplanation && (
-                    <div className="p-4 sm:p-5 rounded-xl bg-surface-elevated/70 border border-cyan/30 text-sm space-y-4">
+                    <div className="p-4 sm:p-5 rounded-xl glass-elevated border-l-[3px] border-l-cyan text-sm space-y-4">
                         <div className="flex items-center justify-between border-b border-border-subtle pb-2.5">
                             <h2 className="font-display font-bold text-ink text-base tracking-tight flex items-center gap-2">
                                 <span className="w-2 h-2 rounded-full bg-cyan" aria-hidden="true" />
                                 Candidate Compatibility Breakdown
                             </h2>
                             {listing.evidence && (
-                                <span className="text-muted font-mono text-xs">
+                                <span className="text-ink-secondary font-mono text-xs">
                                     Coverage: {Math.round((listing.evidence.applicableCoverage || 0) * 100)}%
                                 </span>
                             )}
@@ -102,18 +102,24 @@ export default function ListingDetailPane({ listing, onBack, className }) {
 
                         {/* Skills Breakdown */}
                         <div>
-                            <p className="text-muted text-xs font-sans font-semibold uppercase tracking-wider mb-2">
+                            <p className="text-ink-secondary text-xs font-sans font-semibold uppercase tracking-wider mb-2">
                                 Skills Alignment
                             </p>
                             <div className="flex flex-wrap gap-2 text-xs font-sans">
                                 {matchExplanation.matchedSkills?.map((s) => (
-                                    <span key={s} className="px-2.5 py-1 rounded-md bg-cyan/15 text-cyan border border-cyan/30 font-medium">
-                                        ✓ #{s}
+                                    <span key={s} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-green/15 text-green border border-green/35 font-medium">
+                                        <svg className="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
+                                        </svg>
+                                        #{s}
                                     </span>
                                 ))}
                                 {matchExplanation.transferableMatches?.map((t) => (
-                                    <span key={t.requiredSkill} className="px-2.5 py-1 rounded-md bg-indigo/15 text-indigo-300 border border-indigo/30 font-medium">
-                                        ⇄ #{t.requiredSkill} <span className="text-muted text-[11px]">(via {t.transferableFrom})</span>
+                                    <span key={t.requiredSkill} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-cyan/15 text-cyan border border-cyan/35 font-medium">
+                                        <svg className="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                                        </svg>
+                                        #{t.requiredSkill} <span className="text-ink-secondary text-[11px]">(via {t.transferableFrom})</span>
                                     </span>
                                 ))}
                                 {matchExplanation.missingSkills?.map((m) => (
@@ -158,9 +164,9 @@ export default function ListingDetailPane({ listing, onBack, className }) {
                 )}
 
                 {/* Key Metrics: Compensation & Posted Date */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-surface-secondary/70 border border-border-subtle text-sm">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl glass-well text-sm">
                     <div>
-                        <p className="text-muted text-xs font-sans font-semibold uppercase tracking-wider">
+                        <p className="text-ink-secondary text-xs font-sans font-semibold uppercase tracking-wider">
                             Compensation
                         </p>
                         <p className="text-cyan font-mono font-bold text-base sm:text-lg mt-1">
@@ -168,7 +174,7 @@ export default function ListingDetailPane({ listing, onBack, className }) {
                         </p>
                     </div>
                     <div>
-                        <p className="text-muted text-xs font-sans font-semibold uppercase tracking-wider">
+                        <p className="text-ink-secondary text-xs font-sans font-semibold uppercase tracking-wider">
                             Date Posted
                         </p>
                         <p className="text-ink font-mono font-bold text-base sm:text-lg mt-1">
@@ -179,8 +185,8 @@ export default function ListingDetailPane({ listing, onBack, className }) {
 
                 {/* Description */}
                 {listing.description && (
-                    <div className="p-4 sm:p-5 rounded-xl bg-surface-secondary/40 border border-border-subtle">
-                        <h2 className="text-muted text-xs font-sans font-semibold uppercase tracking-wider mb-2">
+                    <div className="p-4 sm:p-5 rounded-xl glass-well">
+                        <h2 className="text-ink-secondary text-xs font-sans font-semibold uppercase tracking-wider mb-2">
                             Job Description
                         </h2>
                         <p className="text-ink text-sm sm:text-base leading-relaxed font-sans whitespace-pre-wrap">
@@ -191,8 +197,8 @@ export default function ListingDetailPane({ listing, onBack, className }) {
 
                 {/* Requirements */}
                 {listing.requirements && listing.requirements.length > 0 && (
-                    <div className="p-4 sm:p-5 rounded-xl bg-surface-secondary/40 border border-border-subtle">
-                        <h2 className="text-muted text-xs font-sans font-semibold uppercase tracking-wider mb-2.5">
+                    <div className="p-4 sm:p-5 rounded-xl glass-well">
+                        <h2 className="text-ink-secondary text-xs font-sans font-semibold uppercase tracking-wider mb-2.5">
                             Role Requirements
                         </h2>
                         <ul className="text-ink text-sm sm:text-base leading-relaxed font-sans space-y-2 list-disc list-inside">
@@ -208,12 +214,12 @@ export default function ListingDetailPane({ listing, onBack, className }) {
                 {/* Tags */}
                 {listing.tags && listing.tags.length > 0 && (
                     <div>
-                        <h2 className="text-muted text-xs font-sans font-semibold uppercase tracking-wider mb-2">
+                        <h2 className="text-ink-secondary text-xs font-sans font-semibold uppercase tracking-wider mb-2">
                             Skills & Topic Tags
                         </h2>
                         <div className="flex flex-wrap gap-2 text-xs sm:text-sm font-sans font-medium">
                             {listing.tags.map((tag) => (
-                                <span key={tag} className="px-2.5 py-1 rounded-md bg-surface-elevated text-cyan/90 border border-border-subtle font-mono">
+                                <span key={tag} className="px-2.5 py-1 rounded-md glass-well text-cyan font-mono">
                                     #{tag}
                                 </span>
                             ))}
@@ -223,7 +229,7 @@ export default function ListingDetailPane({ listing, onBack, className }) {
             </div>
 
             {/* Sticky Action Footer */}
-            <div className="p-4 sm:p-5 border-t border-border-primary bg-surface/90 backdrop-blur-sm flex items-center justify-between gap-3 shrink-0">
+            <div className="p-4 sm:p-5 border-t border-border-subtle/80 glass-floating rounded-none flex items-center justify-between gap-3 shrink-0">
                 <div>
                     {tracked ? (
                         <Button
@@ -243,11 +249,11 @@ export default function ListingDetailPane({ listing, onBack, className }) {
                             size="sm"
                             disabled={inFlight}
                             onClick={() => addToTracker(listing)}
-                            className="border-cyan/60 text-cyan hover:bg-cyan/10 flex items-center gap-1.5 text-sm px-3.5 py-2"
+                            className="border-brand/50 text-brand hover:bg-brand/10 flex items-center gap-1.5 text-sm px-3.5 py-2"
                         >
                             {inFlight ? (
                                 <>
-                                    <span className="w-3.5 h-3.5 rounded-full border-2 border-cyan border-t-transparent animate-spin" aria-hidden="true" />
+                                    <span className="w-3.5 h-3.5 rounded-full border-2 border-brand border-t-transparent animate-spin" aria-hidden="true" />
                                     <span>Adding...</span>
                                 </>
                             ) : (
@@ -264,8 +270,11 @@ export default function ListingDetailPane({ listing, onBack, className }) {
                         rel="noopener noreferrer"
                         onClick={() => recordExternalListingClick(listing)}
                     >
-                        <Button variant="primary" size="sm" className="text-sm px-4 py-2 font-semibold">
-                            View Posting & Apply ↗
+                        <Button variant="primary" size="sm" className="text-sm px-4 py-2 font-semibold inline-flex items-center gap-1.5">
+                            <span>View Posting &amp; Apply</span>
+                            <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
                         </Button>
                     </a>
                 )}

@@ -32,9 +32,9 @@ const PasswordInput = ({
           placeholder={placeholder}
           disabled={disabled}
           autoComplete={autoComplete}
-          className={`w-full px-3 py-2 pr-10 text-sm bg-surface-secondary text-ink placeholder:text-muted rounded-xl border ${
+          className={`w-full px-3 py-2 pr-10 text-sm bg-surface-secondary/65 backdrop-blur-md text-ink placeholder:text-muted rounded-xl border ${
             error ? "border-red" : "border-border-primary"
-          } focus:border-cyan focus:ring-2 focus:ring-cyan/20 transition-all outline-none font-mono`}
+          } focus:border-brand focus:ring-2 focus:ring-brand/25 transition-all outline-none font-mono`}
         />
         <button
           type="button"
@@ -58,13 +58,20 @@ const PasswordInput = ({
 const RequirementItem = ({ met, label }) => (
   <div className="flex items-center gap-2 text-xs sm:text-sm transition-colors">
     <span
-      className={`w-4 h-4 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-colors ${
-        met ? "bg-green/15 text-green border border-green/50" : "bg-surface-secondary text-muted border border-border-subtle"
+      className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+        met ? "bg-green/15 text-green border border-green/50" : "bg-surface-secondary text-ink-secondary border border-border-subtle"
       }`}
+      aria-hidden="true"
     >
-      {met ? "✓" : "•"}
+      {met ? (
+        <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      ) : (
+        <span className="w-1 h-1 rounded-full bg-current" />
+      )}
     </span>
-    <span className={met ? "text-ink font-medium" : "text-muted"}>{label}</span>
+    <span className={met ? "text-ink font-medium" : "text-ink-secondary"}>{label}</span>
   </div>
 )
 
@@ -242,7 +249,7 @@ const ChangePasswordModal = ({ isOpen, onClose, onPasswordChanged }) => {
           />
 
           {/* Real-time policy criteria */}
-          <div className="p-3.5 rounded-xl bg-surface-secondary/40 border border-border-subtle space-y-2">
+          <div className="p-3.5 rounded-xl glass-well space-y-2">
             <span className="text-xs font-semibold text-ink-secondary tracking-wide uppercase font-mono block">
               Password Requirements
             </span>

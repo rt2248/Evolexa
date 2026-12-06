@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useRef } from "react";
+import useAppTheme from "../../hooks/useAppTheme";
 import { cn } from "../../utils/cn";
 import EmptyStateVisual from "./EmptyStateVisual";
 
@@ -105,6 +106,8 @@ export default function SubmissionActivityChart({
   comfortable = false,
   className,
 }) {
+  const { theme } = useAppTheme();
+  const primaryHex = theme === "light" ? "#946B00" : "#FDE047";
   const [activePointIndex, setActivePointIndex] = useState(null);
   const chartSvgRef = useRef(null);
 
@@ -257,7 +260,7 @@ export default function SubmissionActivityChart({
 
         {/* Range Selector Pills */}
         <div
-          className="inline-flex items-center p-0.5 rounded-lg bg-surface-secondary border border-border-subtle self-start sm:self-auto"
+          className="inline-flex items-center p-0.5 rounded-lg glass-well self-start sm:self-auto"
           role="tablist"
           aria-label="Time period selection"
         >
@@ -275,12 +278,12 @@ export default function SubmissionActivityChart({
                 aria-selected={isSelected}
                 onClick={() => onRangeChange && onRangeChange(tab.key)}
                 className={cn(
-                  "px-3 font-sans font-medium rounded-md transition-all select-none",
+                  "px-3 font-sans font-medium rounded-md transition-all select-none cursor-pointer",
                   comfortable ? "py-2 text-[13px] sm:text-sm" : "py-1.5 text-xs sm:text-sm",
-                  "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan/70",
+                  "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand/70",
                   isSelected
-                    ? "bg-surface text-cyan font-semibold shadow-sm border border-border-primary"
-                    : "text-muted hover:text-ink hover:bg-surface-overlay/50"
+                    ? "bg-surface-elevated/90 text-brand font-semibold shadow-sm border border-brand/35"
+                    : "text-ink-secondary hover:text-ink hover:bg-surface-overlay/50"
                 )}
               >
                 {tab.label}
@@ -315,16 +318,16 @@ export default function SubmissionActivityChart({
               aria-label={`Activity timeline line chart showing ${totalSubmissions} total submissions`}
             >
             <defs>
-              {/* Cyan gradient fill for area under line */}
+              {/* Brand Solar gradient fill for area under line */}
               <linearGradient id="activityAreaGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.32" />
-                <stop offset="70%" stopColor="#0891b2" stopOpacity="0.08" />
-                <stop offset="100%" stopColor="#0891b2" stopOpacity="0.00" />
+                <stop offset="0%" stopColor={primaryHex} stopOpacity="0.28" />
+                <stop offset="70%" stopColor={primaryHex} stopOpacity="0.06" />
+                <stop offset="100%" stopColor={primaryHex} stopOpacity="0.00" />
               </linearGradient>
 
               {/* Point glow filter */}
               <filter id="pointGlow" x="-30%" y="-30%" width="160%" height="160%">
-                <feDropShadow dx="0" dy="1" stdDeviation="2" floodColor="#22d3ee" floodOpacity="0.4" />
+                <feDropShadow dx="0" dy="1" stdDeviation="2" floodColor={primaryHex} floodOpacity="0.4" />
               </filter>
             </defs>
 
@@ -374,7 +377,7 @@ export default function SubmissionActivityChart({
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="stroke-cyan transition-all duration-300"
+                className="stroke-brand transition-all duration-300"
               />
             )}
 
@@ -401,7 +404,7 @@ export default function SubmissionActivityChart({
                 y1={padding.top}
                 x2={activePoint.x}
                 y2={padding.top + plotHeight}
-                className="stroke-cyan/50"
+                className="stroke-brand/50"
                 strokeWidth="1.5"
                 strokeDasharray="3 3"
               />
@@ -442,8 +445,8 @@ export default function SubmissionActivityChart({
                       className={cn(
                         "transition-all duration-150",
                         isActive
-                          ? "fill-white stroke-cyan stroke-[2.5]"
-                          : "fill-cyan stroke-surface stroke-[1.5]"
+                          ? "fill-ink stroke-brand stroke-[2.5]"
+                          : "fill-brand stroke-surface stroke-[1.5]"
                       )}
                       filter={isActive ? "url(#pointGlow)" : undefined}
                     />

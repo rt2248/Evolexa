@@ -183,13 +183,13 @@ const Dashboard = () => {
         {/* Dashboard Header Section */}
         <header className="flex items-start justify-between gap-4 mb-10 shrink-0">
           <div>
-            <span className="font-mono text-[13px] uppercase tracking-widest text-muted block mb-1.5">
+            <span className="font-mono text-[13px] uppercase tracking-widest text-ink-secondary block mb-1.5">
               Workspace / Dashboard
             </span>
             <h1 className="font-display text-2xl sm:text-3xl text-ink font-bold tracking-tight">
               Application Pipeline
             </h1>
-            <p className="text-sm sm:text-[15px] font-sans text-muted mt-1.5 flex items-center gap-2 flex-wrap">
+            <p className="text-sm sm:text-[15px] font-sans text-ink-secondary mt-1.5 flex items-center gap-2 flex-wrap">
               <span className="font-mono font-bold text-cyan">{metrics.active} active</span>
               <span>·</span>
               <span>
@@ -197,11 +197,11 @@ const Dashboard = () => {
               </span>
               <span>·</span>
               <span>
-                <span className="font-mono font-semibold text-emerald-500">{metrics.offers}</span> offers
+                <span className="font-mono font-semibold text-green">{metrics.offers}</span> offers
               </span>
             </p>
           </div>
-          <ThemeToggleButton />
+          <ThemeToggleButton className="hidden md:inline-flex" />
         </header>
 
         {/* Compact Stage Progression Filter Strip */}
@@ -323,13 +323,13 @@ const Dashboard = () => {
               </div>
 
               {selectedStage && (
-                <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-secondary border border-cyan/40 text-[13px] font-sans shrink-0">
-                  <span className="text-muted">Stage:</span>
-                  <span className="font-semibold text-cyan capitalize">{selectedStage}</span>
+                <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg glass-well border-brand/40 text-[13px] font-sans shrink-0">
+                  <span className="text-ink-secondary">Stage:</span>
+                  <span className="font-semibold text-brand capitalize">{selectedStage}</span>
                   <button
                     type="button"
                     onClick={() => setSelectedStage(null)}
-                    className="text-muted hover:text-ink cursor-pointer inline-flex items-center"
+                    className="text-ink-secondary hover:text-ink cursor-pointer inline-flex items-center"
                     aria-label="Clear focused stage"
                     title="Clear focused stage"
                   >
@@ -386,7 +386,7 @@ const Dashboard = () => {
               role="region"
               aria-label="Pipeline Board stages, use Left and Right Arrow keys to navigate horizontally"
               onKeyDown={handleBoardKeyDown}
-              className="flex gap-4 sm:gap-5 overflow-x-auto flex-1 pb-4 pipeline-board-scrollbar snap-x min-w-0 min-h-[480px] rounded-xl focus:outline-none focus-visible:ring-1 focus-visible:ring-cyan/60"
+              className="flex gap-4 sm:gap-5 overflow-x-auto flex-1 pb-4 pipeline-board-scrollbar snap-x min-w-0 min-h-[480px] rounded-xl focus:outline-none focus-visible:ring-1 focus-visible:ring-brand/60"
             >
               {STATUS_ORDER.map((status) => (
                 <div key={status} className="snap-start shrink-0">

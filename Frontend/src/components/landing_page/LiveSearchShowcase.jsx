@@ -171,8 +171,8 @@ export default function LiveSearchShowcase() {
                   onClick={() => setQuery(preset)}
                   className={`px-3 py-1.5 rounded-lg text-[13px] transition-all ${
                     isActive
-                      ? 'bg-white text-black font-semibold shadow-md'
-                      : 'bg-surface-secondary/70 text-ink-secondary hover:text-white hover:bg-surface-elevated border border-white/[0.04]'
+                      ? 'bg-brand text-brand-foreground font-semibold shadow-sm'
+                      : 'glass-well text-ink-secondary hover:text-ink border-white/[0.08]'
                   }`}
                 >
                   {preset}
@@ -195,7 +195,7 @@ export default function LiveSearchShowcase() {
               filtered.map((item) => (
                 <div
                   key={item.id}
-                  className="surface-metallic-card p-4 sm:p-5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="glass-card glass-interactive p-4 sm:p-5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
@@ -226,13 +226,15 @@ export default function LiveSearchShowcase() {
                       className="metallic-btn-primary px-4 py-2 rounded-lg text-[13px] font-semibold transition-all inline-flex items-center gap-1.5"
                     >
                       <span>Track</span>
-                      <span className="opacity-60">→</span>
+                      <svg className="w-3.5 h-3.5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M5 12h14m-6-6 6 6-6 6" />
+                      </svg>
                     </Link>
                   </div>
                 </div>
               ))
             ) : (
-              <div className="p-8 rounded-xl bg-surface-secondary/50 border border-white/[0.06] text-center space-y-2">
+              <div className="p-8 rounded-xl glass-well text-center space-y-2">
                 <p className="text-sm font-semibold text-white">No sample roles match "{query}"</p>
                 <p className="text-sm text-ink-secondary">Try searching for "Systems", "Frontend", or "Harbor Health".</p>
               </div>

@@ -273,7 +273,7 @@ const SideBar = ({
                 />
             )}
 
-            {/* Sidebar Shell Container */}
+            {/* Sidebar Shell Container — Floating Obsidian Glass */}
             <aside
                 ref={asideRef}
                 onPointerEnter={handlePointerEnter}
@@ -284,21 +284,21 @@ const SideBar = ({
                 aria-expanded={isSidebarOpen}
                 className={cn(
                     "fixed inset-y-0 left-0 z-50 flex flex-col justify-start items-center",
-                    "bg-white text-neutral-900 border-r border-neutral-300 transition-all duration-300 ease-in-out shrink-0 select-none",
-                    "md:m-3 md:rounded-3xl md:border md:border-neutral-300 md:h-[calc(100vh-1.5rem)]",
+                    "glass-floating text-ink transition-all duration-300 ease-in-out shrink-0 select-none",
+                    "md:m-3 md:rounded-3xl md:h-[calc(100vh-1.5rem)]",
                     isSidebarOpen
-                        ? "w-64 translate-x-0 shadow-2xl md:shadow-2xl"
-                        : "-translate-x-full md:translate-x-0 md:w-16 shadow-2xl md:shadow-lg"
+                        ? "w-64 translate-x-0"
+                        : "-translate-x-full md:translate-x-0 md:w-16"
                 )}
             >
                 {/* Logo */}
-                <div className="logo overflow-hidden flex items-center justify-between px-4 h-16 w-full border-b border-neutral-300 shrink-0 md:rounded-t-3xl">
+                <div className="logo overflow-hidden flex items-center justify-between px-4 h-16 w-full border-b border-border-subtle/80 shrink-0 md:rounded-t-3xl">
                     <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-xl bg-neutral-900 text-white flex items-center justify-center shrink-0 shadow-sm">
-                            <span className="font-display font-bold text-sm">ET</span>
+                        <div className="w-8 h-8 rounded-xl bg-brand text-brand-foreground flex items-center justify-center shrink-0 shadow-sm">
+                            <span className="font-display font-bold text-sm tracking-tight">EX</span>
                         </div>
                         {isSidebarOpen && (
-                            <span className="font-display font-bold text-xl text-neutral-950 tracking-tight truncate">
+                            <span className="font-display font-bold text-xl text-ink tracking-tight truncate">
                                 Evolexa
                             </span>
                         )}
@@ -307,17 +307,19 @@ const SideBar = ({
                         <button
                             type="button"
                             onClick={onClose}
-                            className="md:hidden text-neutral-500 hover:text-neutral-900 p-1.5 rounded-lg hover:bg-neutral-100 transition-colors cursor-pointer"
+                            className="md:hidden text-ink-secondary hover:text-ink p-1.5 rounded-lg hover:bg-surface-overlay/60 transition-colors cursor-pointer"
                             aria-label="Close Sidebar"
                         >
-                            ✕
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
                         </button>
                     )}
                 </div>
 
                 {/* Navigation Links List */}
                 <nav
-                    className="links overflow-y-auto custom-scrollbar my-4 flex flex-col justify-start w-full gap-1 px-2.5"
+                    className="links overflow-y-auto custom-scrollbar my-4 flex flex-col justify-start w-full gap-1.5 px-2.5"
                     aria-label="Main Navigation"
                 >
                     {navItems.map((item) => {
@@ -330,24 +332,34 @@ const SideBar = ({
                                 onClick={() => handleNavigation(item)}
                                 title={!isSidebarOpen ? item.title : undefined}
                                 aria-label={item.title}
+                                aria-current={isActive ? "page" : undefined}
                                 className={cn(
-                                    "group py-2.5 px-3 flex items-center gap-3 text-sm sm:text-base font-sans rounded-xl text-left transition-all outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 hover:cursor-pointer",
+                                    "group relative py-2.5 px-3 flex items-center gap-3 text-sm sm:text-base rounded-xl text-left transition-all outline-none border focus-visible:ring-2 focus-visible:ring-brand/50 hover:cursor-pointer",
                                     !isSidebarOpen && "md:justify-center md:px-0",
                                     isActive
-                                        ? "bg-neutral-200/90 text-neutral-950 font-bold  border-neutral-950 shadow-sm"
-                                        : "text-neutral-700 font-medium hover:text-neutral-950 hover:bg-neutral-100/80"
+                                        ? "bg-brand/15 text-brand font-display font-semibold border-brand/35 shadow-xs"
+                                        : "text-ink-secondary font-sans font-medium border-transparent hover:text-ink hover:bg-surface-overlay/55"
                                 )}
                             >
                                 <img
                                     src={item.icon}
                                     alt=""
                                     className={cn(
-                                        "h-5 w-5 shrink-0 transition-opacity brightness-0",
+                                        "sidebar-icon h-5 w-5 shrink-0 transition-opacity",
                                         isActive ? "opacity-100" : "opacity-65 group-hover:opacity-100"
                                     )}
                                 />
                                 {isSidebarOpen && (
                                     <span className="whitespace-nowrap truncate">{item.title}</span>
+                                )}
+                                {isActive && (
+                                    <span
+                                        aria-hidden="true"
+                                        className={cn(
+                                            "rounded-full bg-brand shrink-0",
+                                            isSidebarOpen ? "ml-auto w-1.5 h-1.5" : "absolute left-1 top-1/2 -translate-y-1/2 w-1 h-4"
+                                        )}
+                                    />
                                 )}
                             </button>
                         )
@@ -355,7 +367,7 @@ const SideBar = ({
                 </nav>
 
                 {/* Footer User Info Indicator & Profile Popover Trigger */}
-                <div className="relative mt-auto w-full p-2.5 border-t border-neutral-300 shrink-0 md:rounded-b-3xl">
+                <div className="relative mt-auto w-full p-2.5 border-t border-border-subtle/80 shrink-0 md:rounded-b-3xl">
                     {/* Expandable Profile Popover */}
                     {isProfileMenuOpen && (
                         <SidebarProfilePopover
@@ -378,11 +390,11 @@ const SideBar = ({
                         aria-label="User Profile & Account Menu"
                         title={!isSidebarOpen ? fullName : undefined}
                         className={cn(
-                            "w-full flex items-center rounded-xl transition-all duration-150 outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-neutral-400 select-none",
+                            "w-full flex items-center rounded-xl transition-all duration-150 outline-none cursor-pointer border border-transparent focus-visible:ring-2 focus-visible:ring-brand/50 select-none",
                             isSidebarOpen
-                                ? "gap-2.5 p-2 hover:bg-neutral-100/80 hover:border-neutral-300 text-left"
-                                : "justify-center p-1.5",
-                            isProfileMenuOpen && "bg-neutral-200/90 border-neutral-400 ring-1 ring-neutral-400/30"
+                                ? "gap-2.5 p-2 hover:bg-surface-overlay/60 hover:border-border-primary/60 text-left"
+                                : "justify-center p-1.5 hover:bg-surface-overlay/60",
+                            isProfileMenuOpen && "bg-surface-elevated/85 border-brand/40 ring-1 ring-brand/25"
                         )}
                     >
                         <UserAvatar
@@ -391,24 +403,24 @@ const SideBar = ({
                             initials={getInitials(userData)}
                             sizeClass="w-8 h-8"
                             textSizeClass="text-sm"
-                            fallbackClassName="bg-neutral-900 text-white"
+                            fallbackClassName="bg-brand text-brand-foreground"
                         />
 
                         {isSidebarOpen && (
                             <>
                                 <div className="flex flex-col min-w-0 flex-1">
-                                    <span className="text-sm font-bold text-neutral-950 truncate">
+                                    <span className="text-sm font-display font-bold text-ink truncate">
                                         {fullName}
                                     </span>
-                                    <span className="text-xs text-neutral-500 font-medium truncate font-sans" title={userEmail}>
+                                    <span className="text-xs text-ink-secondary font-medium truncate font-sans" title={userEmail}>
                                         {userEmail}
                                     </span>
                                 </div>
 
                                 <svg
                                     className={cn(
-                                        "w-4 h-4 text-neutral-400 transition-transform duration-200 shrink-0",
-                                        isProfileMenuOpen ? "rotate-180 text-neutral-800" : ""
+                                        "w-4 h-4 text-ink-secondary transition-transform duration-200 shrink-0",
+                                        isProfileMenuOpen ? "rotate-180 text-brand" : ""
                                     )}
                                     fill="none"
                                     stroke="currentColor"

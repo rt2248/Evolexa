@@ -150,7 +150,7 @@ const JobSearch = () => {
                         items={tabItems}
                         className="text-sm font-medium"
                     />
-                    <ThemeToggleButton />
+                    <ThemeToggleButton className="hidden md:inline-flex" />
                 </div>
             </div>
 
@@ -165,11 +165,11 @@ const JobSearch = () => {
 
             {/* Candidate Evidence Banner (On For You tab when evidence exists) */}
             {activeTab === "for-you" && !isRecLoading && !recError && !isOnboardingBaseline && (
-                <div className="flex items-center justify-between gap-4 p-3 px-4 mb-5 rounded-xl bg-surface-secondary/60 border border-border-primary text-xs sm:text-sm card-3d">
-                    <div className="flex items-center gap-2 text-muted font-sans">
-                        <span className="w-2 h-2 rounded-full bg-cyan" aria-hidden="true" />
+                <div className="glass-elevated flex items-center justify-between gap-4 px-4 py-3 mb-6 rounded-2xl text-xs sm:text-sm">
+                    <div className="flex items-center gap-2 text-ink-secondary font-sans">
+                        <span className="w-2 h-2 rounded-full bg-brand" aria-hidden="true" />
                         <span>Profile Evidence Alignment:</span>
-                        <span className="text-cyan font-mono font-bold">
+                        <span className="text-brand font-mono font-bold">
                             {Math.round(candidateEvidenceCoverage * 100)}%
                         </span>
                         <span className="text-border-primary/80 hidden sm:inline">·</span>
@@ -182,7 +182,7 @@ const JobSearch = () => {
                         variant="ghost"
                         size="sm"
                         onClick={() => refetchRec()}
-                        className="text-xs text-muted hover:text-ink h-7 px-2.5"
+                        className="text-xs text-ink-secondary hover:text-ink h-7 px-2.5"
                     >
                         Refresh Matches
                     </Button>
@@ -212,7 +212,7 @@ const JobSearch = () => {
 
                             {/* Error State (Zero emojis, SVG warning icon per Hard Rule 13) */}
                             {recError && !isRecLoading && (
-                                <div className="flex flex-col items-center justify-center p-8 sm:p-10 text-center bg-surface-secondary/50 border border-red/30 rounded-2xl">
+                                <div className="glass-primary flex flex-col items-center justify-center p-8 sm:p-10 text-center border-red/30 rounded-3xl">
                                     <img src={warningIcon} className="w-8 h-8 mb-3" alt="" aria-hidden="true" />
                                     <p className="text-red font-medium text-base mb-1">
                                         {recError}
@@ -234,23 +234,26 @@ const JobSearch = () => {
                             {/* Onboarding Baseline State (Empty Profile) */}
                             {!isRecLoading && !recError && isOnboardingBaseline && (
                                 <div>
-                                    <div className="p-4 sm:p-5 mb-4 rounded-xl bg-surface-secondary/70 border border-cyan/30 card-3d">
+                                    <div className="glass-elevated p-5 sm:p-6 mb-4 rounded-2xl border-l-[3px] border-l-brand">
                                         <div className="flex items-center gap-2 mb-1.5">
-                                            <span className="w-2 h-2 rounded-full bg-cyan animate-pulse" aria-hidden="true" />
+                                            <span className="w-2 h-2 rounded-full bg-brand animate-pulse" aria-hidden="true" />
                                             <h3 className="font-display font-bold text-ink text-sm sm:text-base">
                                                 Complete Your Profile for Compatibility Scores
                                             </h3>
                                         </div>
-                                        <p className="text-muted text-xs sm:text-sm font-sans leading-relaxed mb-3">
+                                        <p className="text-ink-secondary text-xs sm:text-sm font-sans leading-relaxed mb-3">
                                             Evolexa matches opportunities against your technical skills, work experience, and career trajectory. Add skills to your profile to unlock deterministic match percentages.
                                         </p>
                                         <Button
                                             variant="secondary"
                                             size="sm"
                                             onClick={() => navigate("/profile")}
-                                            className="text-xs px-3 py-1.5 font-semibold text-cyan hover:text-cyan border-cyan/40"
+                                            className="text-xs px-3 py-1.5 font-semibold text-brand hover:text-brand border-brand/40 inline-flex items-center gap-1.5"
                                         >
-                                            Complete Profile →
+                                            <span>Complete Profile</span>
+                                            <svg className="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
+                                                <path d="M6 3.5 L10.5 8 L6 12.5" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+                                            </svg>
                                         </Button>
                                     </div>
 
@@ -271,7 +274,7 @@ const JobSearch = () => {
 
                             {/* Evaluated Profile with Zero Matches */}
                             {!isRecLoading && !recError && isEvaluatedZeroMatch && (
-                                <div className="flex flex-col items-center justify-center p-8 sm:p-12 text-center bg-surface-secondary/50 border border-border-primary rounded-2xl card-3d">
+                                <div className="glass-primary flex flex-col items-center justify-center p-8 sm:p-12 text-center rounded-3xl">
                                     <h3 className="text-ink font-display text-lg font-bold mb-1">
                                         No Direct Matches Found
                                     </h3>
@@ -392,7 +395,7 @@ const JobSearch = () => {
 
                             {/* Empty State */}
                             {!isCatalogLoading && !catalogError && catalogListings.length === 0 && (
-                                <div className="flex flex-col items-center justify-center p-8 sm:p-12 text-center bg-surface-secondary/50 border border-border-primary rounded-2xl card-3d">
+                                <div className="glass-primary flex flex-col items-center justify-center p-8 sm:p-12 text-center rounded-3xl">
                                     <h3 className="text-ink font-display text-lg font-bold mb-1">
                                         No Matching Listings
                                     </h3>

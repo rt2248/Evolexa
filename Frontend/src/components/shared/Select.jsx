@@ -40,8 +40,8 @@ const Select = forwardRef(
             aria-invalid={Boolean(error)}
             aria-describedby={errorId || helperId}
             className={cn(
-              'w-full h-10 px-3 py-2 text-sm bg-surface-secondary text-ink rounded-lg border transition-all outline-none appearance-none pr-8 cursor-pointer',
-              'border-border-primary focus:border-cyan focus:ring-2 focus:ring-cyan/30',
+              'w-full h-10 px-3 py-2 text-sm bg-surface-secondary/65 backdrop-blur-md text-ink rounded-lg border transition-all outline-none appearance-none pr-8 cursor-pointer',
+              'border-border-primary focus:border-brand focus:ring-2 focus:ring-brand/30 focus:bg-surface-elevated/75',
               'disabled:opacity-50 disabled:cursor-not-allowed',
               error && 'border-red focus:border-red focus:ring-red/30',
               className
@@ -65,8 +65,10 @@ const Select = forwardRef(
               </>
             )}
           </select>
-          <div className="absolute right-3 pointer-events-none text-muted text-xs">
-            ▼
+          <div className="absolute right-2.5 pointer-events-none text-muted flex items-center" aria-hidden="true">
+            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+            </svg>
           </div>
         </div>
         {error ? (

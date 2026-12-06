@@ -48,78 +48,15 @@ export default function CareerStrategistEmptyState({
   return (
     <div
       className={cn(
-        "rounded-xl bg-surface border border-border-primary p-6 sm:p-10 text-center max-w-3xl mx-auto space-y-6 card-3d",
+        "grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start py-2",
         className
       )}
     >
-      {/* Compass Vector Emblem (Zero Emoji) */}
-      <div className="w-12 h-12 rounded-lg bg-surface-secondary border border-border-subtle text-cyan flex items-center justify-center mx-auto">
-        <svg
-          className="w-6 h-6"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="10" />
-          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
-        </svg>
-      </div>
-
-      {/* Direct Functional Heading */}
-      <div className="space-y-2 max-w-xl mx-auto">
-        <h2 className="font-display font-bold text-ink text-xl sm:text-2xl tracking-tight">
-          Career Pipeline &amp; Skill Assessment
-        </h2>
-        <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
-          Evaluates tracked application telemetry alongside declared profile skills and target roles to produce grounded, prioritized recommendations.
-        </p>
-      </div>
-
-      {/* Clean Divided Feature Summary Row (No nested bordered sub-cards or emojis) */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border-subtle text-left border-t border-border-subtle pt-5">
-        <div className="pb-3 sm:pb-0 sm:pr-4 space-y-1">
-          <h4 className="text-xs font-semibold text-cyan uppercase tracking-wider">
-            Pipeline Velocity
-          </h4>
-          <p className="text-xs text-muted leading-relaxed">
-            Reviews application bottlenecks, stage conversion, and stale submissions.
-          </p>
-        </div>
-
-        <div className="py-3 sm:py-0 sm:px-4 space-y-1">
-          <h4 className="text-xs font-semibold text-indigo uppercase tracking-wider">
-            Skill Alignment
-          </h4>
-          <p className="text-xs text-muted leading-relaxed">
-            Compares declared skills against requirements for your target job roles.
-          </p>
-        </div>
-
-        <div className="pt-3 sm:pt-0 sm:pl-4 space-y-1">
-          <h4 className="text-xs font-semibold text-green uppercase tracking-wider">
-            Evidence Audit
-          </h4>
-          <p className="text-xs text-muted leading-relaxed">
-            Checks cited metrics and skill claims against deterministic validators.
-          </p>
-        </div>
-      </div>
-
-      {/* Optional Parameters Accordion */}
-      <div className="pt-4 border-t border-border-subtle text-left">
-        <button
-          type="button"
-          onClick={() => setShowOptions((prev) => !prev)}
-          className="text-xs text-muted hover:text-ink font-medium flex items-center gap-1.5 mx-auto"
-          aria-expanded={showOptions}
-        >
-          <span>{showOptions ? "Hide" : "Customize"} Assessment Parameters (Optional)</span>
+      {/* Left 5 Cols: Open Editorial Context & Capabilities (Zero enclosing card box) */}
+      <div className="lg:col-span-5 space-y-6 lg:pt-2">
+        <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full glass-well text-xs font-mono font-semibold text-brand">
           <svg
-            className={cn("w-3.5 h-3.5 transition-transform duration-200", showOptions && "rotate-180")}
+            className="w-4 h-4"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -128,32 +65,107 @@ export default function CareerStrategistEmptyState({
             strokeLinejoin="round"
             aria-hidden="true"
           >
-            <polyline points="6 9 12 15 18 9" />
+            <circle cx="12" cy="12" r="10" />
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
           </svg>
-        </button>
+          <span>STRATEGIC DIAGNOSIS ENGINE</span>
+        </div>
 
-        {showOptions && (
-          <div className="mt-4 p-4 rounded-md bg-surface-secondary border border-border-subtle space-y-4 text-left">
-            <div>
-              <label htmlFor="cs-target-roles" className="block text-xs font-semibold text-ink mb-1.5">
-                Target Roles (comma-separated)
-              </label>
-              <input
-                id="cs-target-roles"
-                type="text"
-                placeholder="e.g. Senior Backend Engineer, Full-Stack Lead"
-                value={targetRolesInput}
-                onChange={(e) => setTargetRolesInput(e.target.value)}
-                className="w-full text-xs sm:text-sm px-3 py-2 rounded-md bg-surface border border-border-primary text-ink placeholder:text-muted focus:outline-none focus:border-cyan"
-              />
-              <span className="text-xs text-muted mt-1 block">
-                Leave blank to derive from your profile headline and bio.
-              </span>
-            </div>
+        <div className="space-y-3">
+          <h2 className="font-display font-bold text-ink text-2xl sm:text-3xl tracking-tight leading-tight">
+            Career Pipeline &amp; Skill Assessment{" "}
+            <span className="font-editorial italic font-semibold text-brand block mt-1">
+              grounded in your real telemetry.
+            </span>
+          </h2>
+          <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
+            Evaluates tracked application velocity alongside declared profile skills and target roles to produce verifiable, prioritized next actions.
+          </p>
+        </div>
 
+        {/* Clean Divided Capability List (No nested boxed grid) */}
+        <div className="divide-y divide-border-subtle/60 border-t border-border-subtle/60 pt-2">
+          <div className="py-4 space-y-1">
+            <h4 className="text-xs font-mono font-bold text-brand uppercase tracking-wider">
+              01 · Pipeline Velocity
+            </h4>
+            <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+              Identifies stage bottlenecks, conversion drop-offs, and stale submissions.
+            </p>
+          </div>
+
+          <div className="py-4 space-y-1">
+            <h4 className="text-xs font-mono font-bold text-cyan uppercase tracking-wider">
+              02 · Skill Alignment
+            </h4>
+            <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+              Cross-checks declared competencies against your target engineering roles.
+            </p>
+          </div>
+
+          <div className="py-4 space-y-1">
+            <h4 className="text-xs font-mono font-bold text-green uppercase tracking-wider">
+              03 · Evidence Audit
+            </h4>
+            <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+              Verifies every cited metric and skill claim against deterministic validators.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Right 7 Cols: Floating Glass Assessment Composer */}
+      <div className="lg:col-span-7 rounded-3xl glass-floating p-6 sm:p-8 space-y-6">
+        <div className="flex items-center justify-between gap-3 pb-4 border-b border-border-subtle/60">
+          <div>
+            <h3 className="font-display font-bold text-lg sm:text-xl text-ink tracking-tight">
+              Configure Strategic Run
+            </h3>
+            <p className="text-xs sm:text-sm text-ink-secondary mt-0.5">
+              Uses your profile &amp; pipeline automatically; customize scope below if desired.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowOptions((prev) => !prev)}
+            className="text-xs text-brand hover:underline font-medium flex items-center gap-1 shrink-0 cursor-pointer"
+            aria-expanded={showOptions}
+          >
+            <span>{showOptions ? "Compact" : "Parameters"}</span>
+            <svg
+              className={cn("w-3.5 h-3.5 transition-transform duration-200", showOptions && "rotate-180")}
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+        </div>
+
+        <div className={cn("space-y-4 text-left", !showOptions && "hidden sm:block")}>
+          <div>
+            <label htmlFor="cs-target-roles" className="block text-xs font-semibold text-ink mb-1.5">
+              Target Roles (comma-separated, optional)
+            </label>
+            <input
+              id="cs-target-roles"
+              type="text"
+              placeholder="e.g. Senior Backend Engineer, Full-Stack Lead"
+              value={targetRolesInput}
+              onChange={(e) => setTargetRolesInput(e.target.value)}
+              className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl glass-well text-ink placeholder:text-muted focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/25 transition-colors"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label htmlFor="cs-yoe" className="block text-xs font-semibold text-ink mb-1.5">
-                Years of Professional Experience
+                Years Experience
               </label>
               <input
                 id="cs-yoe"
@@ -163,45 +175,45 @@ export default function CareerStrategistEmptyState({
                 placeholder="e.g. 5"
                 value={yearsOfExperienceInput}
                 onChange={(e) => setYearsOfExperienceInput(e.target.value)}
-                className="w-full text-xs sm:text-sm px-3 py-2 rounded-md bg-surface border border-border-primary text-ink placeholder:text-muted focus:outline-none focus:border-cyan max-w-[140px]"
+                className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl glass-well text-ink placeholder:text-muted focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/25 transition-colors"
               />
             </div>
 
-            <div>
+            <div className="sm:col-span-2">
               <label htmlFor="cs-notes" className="block text-xs font-semibold text-ink mb-1.5">
-                Strategic Focus / Notes (Max 1,000 characters)
+                Strategic Focus / Notes (Max 1,000 chars)
               </label>
               <textarea
                 id="cs-notes"
                 rows="3"
                 maxLength={1000}
-                placeholder="e.g. Transitioning from monolithic backend services to cloud-native architecture; what should I prioritize?"
+                placeholder="e.g. Prioritizing cloud-native backend roles; where is my biggest conversion gap?"
                 value={userNotesInput}
                 onChange={(e) => setUserNotesInput(e.target.value)}
-                className="w-full text-xs sm:text-sm px-3 py-2 rounded-md bg-surface border border-border-primary text-ink placeholder:text-muted focus:outline-none focus:border-cyan resize-none"
+                className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl glass-well text-ink placeholder:text-muted focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/25 transition-colors resize-none"
               />
-              <span className="text-xs font-mono text-muted mt-1 block text-right">
+              <span className="text-[11px] font-mono text-ink-secondary mt-1 block text-right">
                 {userNotesInput.length}/1000
               </span>
             </div>
           </div>
-        )}
-      </div>
+        </div>
 
-      {/* Main Action Trigger */}
-      <div className="pt-2">
-        <Button
-          variant="primary"
-          size="lg"
-          onClick={handleGenerate}
-          isLoading={isLoading}
-          className="w-full sm:w-auto px-8 font-semibold"
-        >
-          {isLoading ? "Analyzing Profile & Pipeline..." : "Generate Career Assessment"}
-        </Button>
-        <p className="text-xs text-muted mt-2.5">
-          Uses privacy-minimized profile attributes and pipeline telemetry only.
-        </p>
+        {/* Main Action Trigger */}
+        <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-border-subtle/60">
+          <p className="text-xs text-ink-secondary">
+            Uses privacy-minimized profile attributes and pipeline telemetry only.
+          </p>
+          <Button
+            variant="primary"
+            size="lg"
+            onClick={handleGenerate}
+            isLoading={isLoading}
+            className="w-full sm:w-auto px-7 rounded-xl font-semibold shrink-0"
+          >
+            {isLoading ? "Analyzing Profile & Pipeline..." : "Generate Career Assessment"}
+          </Button>
+        </div>
       </div>
     </div>
   );

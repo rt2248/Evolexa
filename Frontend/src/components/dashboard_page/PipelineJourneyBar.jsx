@@ -45,16 +45,16 @@ export default function PipelineJourneyBar({
     <nav
       aria-label="Application pipeline stages"
       className={cn(
-        "dashboard-well rounded-xl px-3.5 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-x-2.5 gap-y-3",
+        "glass-well rounded-2xl px-4 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-x-2.5 gap-y-3",
         className
       )}
     >
       <div className="flex items-center justify-between lg:justify-start gap-2.5 shrink-0">
         <div className="flex items-center gap-2">
-          <span className="font-mono text-[13px] font-semibold uppercase tracking-wider text-muted">
+          <span className="font-mono text-[13px] font-semibold uppercase tracking-wider text-ink-secondary">
             Pipeline Journey
           </span>
-          <span className="font-mono text-[13px] font-bold text-ink bg-surface px-2 py-0.5 rounded-md border border-border-subtle">
+          <span className="font-mono text-[13px] font-bold text-ink bg-surface-elevated/80 px-2 py-0.5 rounded-md border border-border-subtle">
             {total}
           </span>
         </div>
@@ -63,7 +63,7 @@ export default function PipelineJourneyBar({
           <button
             type="button"
             onClick={() => onSelectStage(null)}
-            className="lg:hidden inline-flex items-center gap-1 text-[13px] font-sans font-semibold text-cyan hover:underline cursor-pointer"
+            className="lg:hidden inline-flex items-center gap-1 text-[13px] font-sans font-semibold text-brand hover:underline cursor-pointer"
           >
             <span>Clear</span>
             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -83,17 +83,17 @@ export default function PipelineJourneyBar({
 
           const dotColor =
             status === "saved"
-              ? "bg-slate-400"
+              ? "bg-ink-secondary"
               : status === "applied"
               ? "bg-cyan"
               : status === "oa"
-              ? "bg-amber"
+              ? "bg-brand"
               : status === "interview"
               ? "bg-red"
               : status === "offer"
-              ? "bg-yellow-500"
+              ? "bg-brand"
               : status === "accepted"
-              ? "bg-emerald-500"
+              ? "bg-green"
               : "bg-red";
 
           return (
@@ -104,10 +104,10 @@ export default function PipelineJourneyBar({
                 className={cn(
                   "shrink-0 flex items-center gap-2 px-2.5 py-2 rounded-lg text-[13px] sm:text-sm font-sans transition-all cursor-pointer select-none border",
                   isSelected
-                    ? "bg-surface border-cyan ring-1 ring-cyan/35 text-ink shadow-xs font-semibold"
+                    ? "bg-surface-elevated/90 border-brand/60 ring-1 ring-brand/35 text-ink shadow-xs font-semibold"
                     : hasCount
-                    ? "bg-surface/85 hover:bg-surface border-border-subtle/80 hover:border-border-primary text-ink font-medium"
-                    : "bg-transparent hover:bg-surface/50 border-transparent text-muted opacity-75"
+                    ? "bg-surface/65 hover:bg-surface-elevated/75 border-border-subtle/80 hover:border-border-primary text-ink font-medium"
+                    : "bg-transparent hover:bg-surface/40 border-transparent text-ink-secondary opacity-70"
                 )}
                 aria-pressed={isSelected}
                 aria-label={`Filter by ${meta.label} (${count} applications)`}
@@ -117,7 +117,7 @@ export default function PipelineJourneyBar({
                 <span
                   className={cn(
                     "font-mono text-[13px] font-bold tabular-nums",
-                    isSelected ? "text-cyan" : hasCount ? "text-ink" : "text-muted"
+                    isSelected ? "text-brand" : hasCount ? "text-ink" : "text-ink-secondary"
                   )}
                 >
                   {count}
@@ -127,7 +127,7 @@ export default function PipelineJourneyBar({
               {index < STATUS_ORDER.length - 1 && (
                 <svg
                   viewBox="0 0 12 12"
-                  className="hidden xl:block w-3 h-3 shrink-0 text-muted/40"
+                  className="hidden xl:block w-3 h-3 shrink-0 text-muted/60"
                   fill="none"
                   stroke="currentColor"
                   aria-hidden="true"
@@ -144,7 +144,7 @@ export default function PipelineJourneyBar({
         <button
           type="button"
           onClick={() => onSelectStage(null)}
-          className="hidden lg:inline-flex items-center gap-1 text-[13px] font-sans font-semibold text-cyan hover:text-cyan/80 cursor-pointer shrink-0 pl-1"
+          className="hidden lg:inline-flex items-center gap-1 text-[13px] font-sans font-semibold text-brand hover:text-brand/80 cursor-pointer shrink-0 pl-1"
           title="Reset stage filter"
         >
           <span>Reset</span>

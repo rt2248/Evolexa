@@ -35,12 +35,12 @@ function KanbanCard({ job, onClick, onDragStart, isDragging }) {
             onDragEnd={handleDragEnd}
             onClick={handleClick}
             className={cn(
-                "group relative bg-surface-elevated border border-border-subtle/80 hover:border-cyan/60",
-                "rounded-lg px-3.5 py-4 transition-all duration-150 card-3d card-3d-hover hover:-translate-y-0.5 cursor-grab active:cursor-grabbing select-none",
-                isDragging && "opacity-40 scale-95 border-dashed border-cyan ring-2 ring-cyan/20"
+                "group relative glass-card glass-interactive",
+                "rounded-2xl px-4 py-4 hover:-translate-y-0.5 cursor-grab active:cursor-grabbing select-none",
+                isDragging && "opacity-40 scale-95 border-dashed border-brand ring-2 ring-brand/25"
             )}
         >
-            <h4 className="font-display text-ink text-base font-semibold truncate group-hover:text-cyan transition-colors">
+            <h4 className="font-display text-ink text-base font-semibold truncate group-hover:text-brand transition-colors">
                 {job.role}
             </h4>
 

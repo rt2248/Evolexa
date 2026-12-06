@@ -52,7 +52,7 @@ export default function ProfileIdentityCard({
       <section
         aria-label="Profile Identity"
         className={cn(
-          "bg-surface border border-border-primary rounded-xl p-5 sm:p-6 card-3d flex flex-col gap-4",
+          "glass-elevated rounded-3xl p-6 sm:p-7 flex flex-col gap-5",
           className
         )}
       >

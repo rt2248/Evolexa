@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: ['selector', '[data-theme="dark"]'],
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
@@ -34,30 +35,54 @@ export default {
           DEFAULT: 'hsl(var(--brand-indigo))',
           light: 'hsl(var(--brand-indigo-light))',
         },
+        brand: {
+          DEFAULT: 'hsl(var(--brand-primary))',
+          primary: 'hsl(var(--brand-primary))',
+          foreground: 'hsl(var(--btn-primary-text))',
+        },
         cyan: {
-          DEFAULT: 'hsl(var(--brand-cyan))',
+          DEFAULT: 'hsl(var(--brand-info))',
         },
         status: {
           wishlist: 'hsl(var(--status-wishlist))',
           applied: 'hsl(var(--status-applied))',
+          oa: 'hsl(var(--status-oa))',
           interview: 'hsl(var(--status-interview))',
           offer: 'hsl(var(--status-offer))',
+          accepted: 'hsl(var(--status-accepted))',
           rejected: 'hsl(var(--status-rejected))',
         },
         muted: {
           DEFAULT: 'hsl(var(--text-muted))',
           light: 'hsl(var(--text-secondary))',
         },
-        green: '#10b981',
-        amber: '#f59e0b',
-        red: '#ef4444',
+        green: 'hsl(var(--brand-success))',
+        emerald: {
+          400: 'hsl(var(--brand-success))',
+          500: 'hsl(var(--brand-success))',
+          600: 'hsl(var(--brand-success))',
+        },
+        amber: {
+          DEFAULT: 'hsl(var(--brand-warning))',
+          300: 'hsl(var(--brand-warning))',
+          400: 'hsl(var(--brand-warning))',
+          500: 'hsl(var(--brand-warning))',
+          600: 'hsl(var(--brand-warning))',
+        },
+        yellow: {
+          DEFAULT: 'hsl(var(--brand-primary))',
+          400: 'hsl(var(--brand-primary))',
+          500: 'hsl(var(--brand-primary))',
+        },
+        red: 'hsl(var(--brand-danger))',
         violet: '#a78bfa',
         pink: '#f472b6',
       },
       fontFamily: {
-        sans: ['Geist Variable', 'Inter', 'sans-serif'],
-        body: ['Geist Variable', 'Inter', 'sans-serif'],
-        display: ['Outfit', 'sans-serif'],
+        sans: ['Andika', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        body: ['Andika', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['Bricolage Grotesque', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        editorial: ['Playfair Display', 'Georgia', 'serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
       borderRadius: {

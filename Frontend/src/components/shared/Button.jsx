@@ -3,14 +3,14 @@ import { cva } from 'class-variance-authority';
 import { cn } from '../../utils/cn';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center rounded-lg font-medium transition-all duration-150 outline-none select-none focus-visible:ring-2 focus-visible:ring-cyan/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 shrink-0 hover:cursor-pointer',
+  'inline-flex items-center justify-center rounded-lg font-medium transition-all duration-150 outline-none select-none focus-visible:ring-2 focus-visible:ring-brand/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 shrink-0 hover:cursor-pointer',
   {
     variants: {
       variant: {
-        primary: 'bg-cyan hover:bg-cyan/90 text-neutral-950 font-semibold shadow-sm border border-transparent',
-        secondary: 'bg-surface-secondary hover:bg-surface-overlay text-ink border border-border-primary',
-        ghost: 'bg-transparent hover:bg-surface-secondary text-ink border border-transparent',
-        outline: 'bg-transparent hover:bg-surface-secondary text-ink border border-border-primary',
+        primary: 'bg-brand hover:bg-brand/90 text-brand-foreground font-semibold shadow-sm border border-transparent',
+        secondary: 'bg-surface-secondary/75 hover:bg-surface-overlay/85 backdrop-blur-md text-ink border border-border-primary',
+        ghost: 'bg-transparent hover:bg-surface-secondary/65 text-ink border border-transparent',
+        outline: 'bg-surface/40 hover:bg-surface-secondary/75 text-ink border border-border-primary',
         destructive: 'bg-red/15 hover:bg-red/25 text-red border border-red/50',
       },
       size: {

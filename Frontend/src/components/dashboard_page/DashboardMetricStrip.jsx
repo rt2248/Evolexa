@@ -50,13 +50,13 @@ export default function DashboardMetricStrip({
 
     // 7-stage miniature distribution bars
     const stageCounts = [
-      { key: "saved", count: byStatus.saved, color: "fill-muted/50" },
+      { key: "saved", count: byStatus.saved, color: "fill-ink-secondary/60" },
       { key: "applied", count: applied, color: "fill-cyan" },
-      { key: "oa", count: oa, color: "fill-amber" },
+      { key: "oa", count: oa, color: "fill-brand" },
       { key: "interview", count: interviews, color: "fill-red" },
-      { key: "offer", count: byStatus.offer, color: "fill-yellow-500" },
-      { key: "accepted", count: byStatus.accepted, color: "fill-emerald-500" },
-      { key: "rejected", count: byStatus.rejected, color: "fill-red/60" },
+      { key: "offer", count: byStatus.offer, color: "fill-brand" },
+      { key: "accepted", count: byStatus.accepted, color: "fill-green" },
+      { key: "rejected", count: byStatus.rejected, color: "fill-red/70" },
     ];
     const maxStageCount = Math.max(1, ...stageCounts.map((s) => s.count));
 
@@ -103,120 +103,35 @@ export default function DashboardMetricStrip({
   return (
     <section
       aria-label="Key Pipeline Metrics"
-      className={cn("grid grid-cols-2 lg:grid-cols-4 gap-x-3.5 gap-y-4", className)}
+      className={cn(
+        "glass-primary rounded-3xl overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 divide-y sm:divide-y-0 lg:divide-x divide-border-subtle/50",
+        className
+      )}
     >
-      {/* 1. Total Applications */}
-      <div className="dashboard-panel rounded-xl px-4 py-5 sm:px-5 sm:py-6 flex flex-col justify-between gap-4 transition-colors hover:border-cyan/40 card-3d">
-        <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
-          <span className="text-[13px] sm:text-[15px] font-sans font-semibold text-ink-secondary">
-            Total Applications
+      {/* 1. Primary Focal Zone: In Pipeline & Interviews */}
+      <div className="lg:col-span-4 px-5 py-5 sm:px-6 sm:py-6 bg-brand/[0.035] flex flex-col justify-between gap-4">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[13px] sm:text-[15px] font-sans font-semibold text-ink">
+            Active Pipeline
           </span>
-          <span className="text-[13px] font-mono font-semibold text-cyan shrink-0">
-            {analytics.active} active
-          </span>
-        </div>
-
-        <div className="flex items-end justify-between gap-3">
-          <div>
-            <p className="font-mono text-3xl sm:text-4xl font-bold text-ink leading-none tracking-tight">
-              {analytics.total}
-            </p>
-            <span className="text-[13px] sm:text-sm text-muted font-sans mt-2 block">
-              Across 7 stages
-            </span>
-          </div>
-
-          {/* 7-stage miniature distribution bars */}
-          <svg
-            width="64"
-            height="28"
-            viewBox="0 0 64 28"
-            className="shrink-0"
-            aria-hidden="true"
-          >
-            {analytics.stageCounts.map((s, idx) => {
-              const barH = s.count > 0 ? Math.max(5, Math.round((s.count / analytics.maxStageCount) * 24)) : 3;
-              return (
-                <rect
-                  key={s.key}
-                  x={idx * 9 + 1}
-                  y={27 - barH}
-                  width="6"
-                  height={barH}
-                  rx="2"
-                  className={s.count > 0 ? s.color : "fill-border-subtle/50"}
-                />
-              );
-            })}
-          </svg>
-        </div>
-      </div>
-
-      {/* 2. Submitted Applications */}
-      <div className="dashboard-panel rounded-xl px-4 py-5 sm:px-5 sm:py-6 flex flex-col justify-between gap-4 transition-colors hover:border-cyan/40 card-3d">
-        <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
-          <span className="text-[13px] sm:text-[15px] font-sans font-semibold text-ink-secondary">
-            Submitted
-          </span>
-          <span className="text-[13px] font-mono font-semibold text-cyan shrink-0">
-            {analytics.submittedPct}% of tracked
-          </span>
-        </div>
-
-        <div className="flex items-end justify-between gap-3">
-          <div>
-            <p className="font-mono text-3xl sm:text-4xl font-bold text-cyan leading-none tracking-tight">
-              {analytics.submitted}
-            </p>
-            <span className="text-[13px] sm:text-sm text-muted font-sans mt-2 block">
-              Non-saved roles
-            </span>
-          </div>
-
-          {/* Live submission velocity sparkline */}
-          <svg
-            width={analytics.sparkW}
-            height={analytics.sparkH}
-            viewBox={`0 0 ${analytics.sparkW} ${analytics.sparkH}`}
-            className="shrink-0 overflow-visible"
-            aria-hidden="true"
-          >
-            <path
-              d={analytics.sparkPath}
-              fill="none"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="stroke-cyan"
-            />
-          </svg>
-        </div>
-      </div>
-
-      {/* 3. In Pipeline & Interviews */}
-      <div className="dashboard-panel rounded-xl px-4 py-5 sm:px-5 sm:py-6 flex flex-col justify-between gap-4 transition-colors hover:border-cyan/40 card-3d">
-        <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
-          <span className="text-[13px] sm:text-[15px] font-sans font-semibold text-ink-secondary">
-            In Pipeline
-          </span>
-          <span className="text-[13px] font-mono font-semibold text-amber shrink-0">
+          <span className="text-[13px] font-mono font-semibold text-brand shrink-0">
             {analytics.interviews} interviews
           </span>
         </div>
 
-        <div className="flex items-end justify-between gap-3">
+        <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="font-mono text-3xl sm:text-4xl font-bold text-ink leading-none tracking-tight">
+            <p className="font-mono text-3xl sm:text-4xl font-bold text-ink leading-none tracking-tight tabular-nums">
               {analytics.active}
             </p>
-            <span className="text-[13px] sm:text-sm text-muted font-sans mt-2 block">
+            <span className="text-[13px] sm:text-sm text-ink-secondary font-sans mt-2 block">
               {analytics.activePct}% active rate
             </span>
           </div>
 
           {/* Active Stage Proportion Bar */}
-          <div className="w-16 flex flex-col gap-1.5 shrink-0 pb-0.5" aria-hidden="true">
-            <div className="h-2 w-full rounded-full bg-surface-secondary overflow-hidden flex gap-0.5">
+          <div className="w-20 flex flex-col gap-1.5 shrink-0 pb-0.5" aria-hidden="true">
+            <div className="h-2 w-full rounded-full bg-surface-secondary/75 overflow-hidden flex gap-0.5">
               {analytics.active > 0 ? (
                 <>
                   {analytics.applied > 0 && (
@@ -242,7 +157,7 @@ export default function DashboardMetricStrip({
                 <div className="h-full w-full bg-border-subtle/40" />
               )}
             </div>
-            <div className="flex justify-between text-xs font-mono text-muted">
+            <div className="flex justify-between text-[11px] font-mono text-ink-secondary">
               <span>AP</span>
               <span>OA</span>
               <span>IN</span>
@@ -251,28 +166,27 @@ export default function DashboardMetricStrip({
         </div>
       </div>
 
-      {/* 4. Offers & Accepted */}
-      <div className="dashboard-panel rounded-xl px-4 py-5 sm:px-5 sm:py-6 flex flex-col justify-between gap-4 transition-colors hover:border-cyan/40 card-3d">
-        <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
+      {/* 2. Offers & Accepted */}
+      <div className="lg:col-span-3 px-5 py-5 sm:px-6 sm:py-6 flex flex-col justify-between gap-4 sm:border-r lg:border-r-0 border-border-subtle/50">
+        <div className="flex items-center justify-between gap-2">
           <span className="text-[13px] sm:text-[15px] font-sans font-semibold text-ink-secondary">
             Offers &amp; Accepted
           </span>
-          <span className="text-[13px] font-mono font-semibold text-emerald-500 shrink-0">
+          <span className="text-[13px] font-mono font-semibold text-green shrink-0">
             {analytics.yieldPct}% yield
           </span>
         </div>
 
         <div className="flex items-end justify-between gap-3">
           <div>
-            <p className="font-mono text-3xl sm:text-4xl font-bold text-emerald-500 leading-none tracking-tight">
+            <p className="font-mono text-3xl sm:text-4xl font-bold text-green leading-none tracking-tight tabular-nums">
               {analytics.offersAndAccepted}
             </p>
-            <span className="text-[13px] sm:text-sm text-muted font-sans mt-2 block">
+            <span className="text-[13px] sm:text-sm text-ink-secondary font-sans mt-2 block">
               {analytics.pendingOffers} pending decision
             </span>
           </div>
 
-          {/* Crisp SVG Yield Arc */}
           <svg width="38" height="38" viewBox="0 0 38 38" className="shrink-0 -rotate-90" aria-hidden="true">
             <circle
               cx="19"
@@ -291,8 +205,91 @@ export default function DashboardMetricStrip({
               strokeDasharray={ringCircumference}
               strokeDashoffset={ringOffset}
               strokeLinecap="round"
-              className="stroke-emerald-500 transition-all duration-500"
+              className="stroke-green transition-all duration-500"
             />
+          </svg>
+        </div>
+      </div>
+
+      {/* 3. Submitted Applications */}
+      <div className="lg:col-span-3 px-5 py-5 sm:px-6 sm:py-6 flex flex-col justify-between gap-4">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[13px] sm:text-[15px] font-sans font-semibold text-ink-secondary">
+            Submitted
+          </span>
+          <span className="text-[13px] font-mono font-semibold text-cyan shrink-0">
+            {analytics.submittedPct}% of tracked
+          </span>
+        </div>
+
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <p className="font-mono text-3xl sm:text-4xl font-bold text-cyan leading-none tracking-tight tabular-nums">
+              {analytics.submitted}
+            </p>
+            <span className="text-[13px] sm:text-sm text-ink-secondary font-sans mt-2 block">
+              Non-saved roles
+            </span>
+          </div>
+
+          <svg
+            width={analytics.sparkW}
+            height={analytics.sparkH}
+            viewBox={`0 0 ${analytics.sparkW} ${analytics.sparkH}`}
+            className="shrink-0 overflow-visible"
+            aria-hidden="true"
+          >
+            <path
+              d={analytics.sparkPath}
+              fill="none"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="stroke-cyan"
+            />
+          </svg>
+        </div>
+      </div>
+
+      {/* 4. Total Applications */}
+      <div className="lg:col-span-2 px-5 py-5 sm:px-6 sm:py-6 flex flex-col justify-between gap-4">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[13px] sm:text-[15px] font-sans font-semibold text-ink-secondary">
+            Total Tracked
+          </span>
+        </div>
+
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <p className="font-mono text-3xl sm:text-4xl font-bold text-ink leading-none tracking-tight tabular-nums">
+              {analytics.total}
+            </p>
+            <span className="text-[13px] sm:text-sm text-ink-secondary font-sans mt-2 block">
+              7 stages
+            </span>
+          </div>
+
+          <svg
+            width="56"
+            height="28"
+            viewBox="0 0 64 28"
+            className="shrink-0"
+            aria-hidden="true"
+          >
+            {analytics.stageCounts.map((s, idx) => {
+              const barH = s.count > 0 ? Math.max(5, Math.round((s.count / analytics.maxStageCount) * 24)) : 3;
+              return (
+                <rect
+                  key={s.key}
+                  x={idx * 9 + 1}
+                  y={27 - barH}
+                  width="6"
+                  height={barH}
+                  rx="2"
+                  className={s.count > 0 ? s.color : "fill-border-subtle/50"}
+                />
+              );
+            })}
           </svg>
         </div>
       </div>

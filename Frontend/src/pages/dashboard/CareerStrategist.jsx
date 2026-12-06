@@ -18,7 +18,7 @@ import {
 function AssessmentSkeleton() {
   return (
     <div className="space-y-6 animate-pulse" aria-busy="true" aria-label="Generating assessment...">
-      <div className="p-4 rounded-xl bg-surface border border-border-primary flex items-center gap-4">
+      <div className="p-4 rounded-xl glass-primary flex items-center gap-4">
         <div className="w-8 h-8 rounded-lg bg-surface-secondary" />
         <div className="space-y-2 flex-1">
           <div className="h-4 bg-surface-secondary rounded w-1/3" />
@@ -26,7 +26,7 @@ function AssessmentSkeleton() {
         </div>
       </div>
 
-      <div className="p-6 rounded-xl bg-surface border border-border-primary space-y-4">
+      <div className="p-6 rounded-xl glass-primary space-y-4">
         <div className="h-5 bg-surface-secondary rounded w-1/4" />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="h-16 bg-surface-secondary rounded-lg" />
@@ -92,7 +92,7 @@ export default function CareerStrategist() {
         <div>
           <div className="flex items-center gap-2.5 mb-1">
             <svg
-              className="w-6 h-6 text-cyan shrink-0"
+              className="w-6 h-6 text-brand shrink-0"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -156,7 +156,7 @@ export default function CareerStrategist() {
             </Button>
           )}
 
-          <ThemeToggleButton />
+          <ThemeToggleButton className="hidden md:inline-flex" />
         </div>
       </div>
 
@@ -221,39 +221,44 @@ export default function CareerStrategist() {
             {/* Candidate Summary Card */}
             <CandidateSummaryCard
               candidateSummary={assessment.candidateSummary}
+              className="rounded-3xl"
             />
 
-            {/* Strategic Recommendations List */}
-            <StrategicRecommendationsList
-              recommendations={assessment.strategicRecommendations}
-              fallbackActive={fallbackActive}
-              pipelineHealth={assessment.candidateSummary?.pipelineHealth}
-            />
+            {/* Asymmetric Active Intelligence Studio (7/5 Split) */}
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 lg:gap-8 items-start">
+              <div className="xl:col-span-7 space-y-6">
+                <StrategicRecommendationsList
+                  recommendations={assessment.strategicRecommendations}
+                  fallbackActive={fallbackActive}
+                  pipelineHealth={assessment.candidateSummary?.pipelineHealth}
+                />
+              </div>
 
-            {/* Two-Column Grid: Skill Gap & Pipeline Diagnostics */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <SkillGapCard
-                skillGapAnalysis={assessment.skillGapAnalysis}
-                fallbackActive={fallbackActive}
-                pipelineHealth={assessment.candidateSummary?.pipelineHealth}
-              />
-              <PipelineDiagnosticsCard
-                pipelineDiagnostics={assessment.pipelineDiagnostics}
-                pipelineHealth={assessment.candidateSummary?.pipelineHealth}
-                dataLimitationsNoted={assessment.evidenceGrounding?.dataLimitationsNoted}
-              />
+              <div className="xl:col-span-5 space-y-6">
+                <SkillGapCard
+                  skillGapAnalysis={assessment.skillGapAnalysis}
+                  fallbackActive={fallbackActive}
+                  pipelineHealth={assessment.candidateSummary?.pipelineHealth}
+                  className="rounded-3xl"
+                />
+                <PipelineDiagnosticsCard
+                  pipelineDiagnostics={assessment.pipelineDiagnostics}
+                  pipelineHealth={assessment.candidateSummary?.pipelineHealth}
+                  dataLimitationsNoted={assessment.evidenceGrounding?.dataLimitationsNoted}
+                  className="rounded-3xl"
+                />
+                <EvidenceGroundingCard
+                  evidenceGrounding={assessment.evidenceGrounding}
+                  validationAudit={validationAudit}
+                  telemetry={telemetry}
+                  correlationId={correlationId}
+                  verifiedCandidateSkills={assessment.skillGapAnalysis?.verifiedCandidateSkills}
+                  fallbackActive={fallbackActive}
+                  pipelineHealth={assessment.candidateSummary?.pipelineHealth}
+                  className="rounded-3xl"
+                />
+              </div>
             </div>
-
-            {/* Evidence Grounding & Verification Audit */}
-            <EvidenceGroundingCard
-              evidenceGrounding={assessment.evidenceGrounding}
-              validationAudit={validationAudit}
-              telemetry={telemetry}
-              correlationId={correlationId}
-              verifiedCandidateSkills={assessment.skillGapAnalysis?.verifiedCandidateSkills}
-              fallbackActive={fallbackActive}
-              pipelineHealth={assessment.candidateSummary?.pipelineHealth}
-            />
           </>
         ) : (
           <CareerStrategistEmptyState

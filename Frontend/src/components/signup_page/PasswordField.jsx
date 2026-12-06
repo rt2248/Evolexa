@@ -14,7 +14,7 @@ const PasswordField = ({ label, placeholder, name, register, rules, error, width
                     {...register(name, rules)}
                     type={showPassword ? 'text' : 'password'}
                     placeholder={placeholder}
-                    className={`p-3 h-11 w-full pr-10 border rounded-xl bg-[#121316] placeholder:text-muted/50 text-ink font-mono text-[14px] focus:outline-none focus:border-ink/70 focus:ring-1 focus:ring-ink/40 transition-colors ${error ? 'border-red-500' : 'border-white/10'}`}
+                    className={`p-3 h-11 w-full pr-10 border rounded-xl bg-surface-secondary/65 backdrop-blur-md placeholder:text-muted text-ink font-mono text-[14px] focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/25 transition-colors ${error ? 'border-red' : 'border-border-primary'}`}
                 />
                 <button
                     type='button'

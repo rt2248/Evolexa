@@ -35,10 +35,10 @@ function ListingCard({
             hoverable
             onClick={onClick}
             className={cn(
-                "p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 cursor-pointer group transition-all",
+                "glass-card glass-interactive rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 cursor-pointer group transition-all",
                 isSelected
-                    ? "border-cyan/80 ring-1 ring-cyan/40 bg-surface-elevated shadow-sm"
-                    : "border-border-primary hover:border-cyan/60 bg-surface-secondary/80 hover:bg-surface-elevated"
+                    ? "border-brand/75 ring-1 ring-brand/40 bg-surface-elevated/85"
+                    : "hover:border-brand/45"
             )}
         >
             <div className="min-w-0 w-full sm:w-auto flex-1">
@@ -49,7 +49,7 @@ function ListingCard({
                 )}
                 <h3 className={cn(
                     "font-display font-semibold truncate text-lg sm:text-xl transition-colors",
-                    isSelected ? "text-cyan" : "text-ink group-hover:text-cyan"
+                    isSelected ? "text-brand" : "text-ink group-hover:text-brand"
                 )}>
                     {listing.title}
                 </h3>

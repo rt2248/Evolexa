@@ -46,7 +46,7 @@ function Popover({
     <div
       ref={popoverRef}
       className={cn(
-        'absolute top-full mt-2 z-40 bg-surface-elevated border border-border-primary rounded-xl p-4 shadow-xl animate-modal-content',
+        'absolute top-full mt-2 z-40 glass-floating rounded-xl p-4 animate-modal-content',
         alignClasses[align] || alignClasses.left,
         className
       )}

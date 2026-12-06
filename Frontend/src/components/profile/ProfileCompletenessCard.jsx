@@ -21,7 +21,7 @@ export default function ProfileCompletenessCard({
     <section
       aria-label="Profile Completeness"
       className={cn(
-        "bg-surface border border-border-primary rounded-xl p-6 sm:p-8 card-3d flex flex-col gap-6",
+        "glass-primary rounded-3xl p-6 sm:p-8 flex flex-col gap-6",
         className
       )}
     >
@@ -64,15 +64,15 @@ export default function ProfileCompletenessCard({
       </div>
 
       {/* Visual Progress Track */}
-      <div className="w-full bg-surface-secondary rounded-full h-2 overflow-hidden border border-border-subtle">
+      <div className="w-full glass-well rounded-full h-2 overflow-hidden">
         <div
           className={cn(
             "h-full rounded-full transition-all duration-500",
             score >= 90
-              ? "bg-gradient-to-r from-cyan to-emerald-400"
+              ? "bg-gradient-to-r from-brand to-green"
               : score >= 60
-              ? "bg-cyan"
-              : "bg-amber"
+              ? "bg-brand"
+              : "bg-brand/80"
           )}
           style={{ width: `${Math.max(4, score)}%` }}
           role="progressbar"
@@ -82,28 +82,23 @@ export default function ProfileCompletenessCard({
         />
       </div>
 
-      {/* Checklist Matrix (Clean divided layout without nested boxed cards) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+      {/* Checklist Matrix (Clean hairline rows — zero boxed-mini-cards inside container) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 pt-1">
         {items.map((item) => {
           const isCompleted = item.completed
 
           return (
             <div
               key={item.id}
-              className={cn(
-                "p-3 rounded-lg transition-colors flex items-start justify-between gap-3 text-xs sm:text-sm",
-                isCompleted
-                  ? "bg-surface-secondary/30 text-ink-secondary"
-                  : "bg-surface-secondary/60 hover:bg-surface-secondary/80 text-ink"
-              )}
+              className="py-3 border-b border-border-subtle/50 flex items-center justify-between gap-3 text-xs sm:text-sm"
             >
-              <div className="flex items-start gap-2.5 min-w-0">
+              <div className="flex items-center gap-3 min-w-0">
                 <span
                   className={cn(
-                    "w-5 h-5 rounded-md flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold transition-colors",
+                    "w-5 h-5 rounded-full flex items-center justify-center shrink-0 text-xs font-bold transition-colors",
                     isCompleted
-                      ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30"
-                      : "bg-surface text-muted border border-border-subtle"
+                      ? "bg-green/15 text-green"
+                      : "bg-surface-secondary/70 text-ink-secondary"
                   )}
                   aria-hidden="true"
                 >
@@ -112,14 +107,14 @@ export default function ProfileCompletenessCard({
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
                     </svg>
                   ) : (
-                    <span className="w-1.5 h-1.5 rounded-full bg-muted" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-ink-secondary" />
                   )}
                 </span>
                 <div className="min-w-0">
                   <span className={cn("font-medium block truncate", isCompleted ? "text-ink-secondary" : "text-ink")}>
                     {item.label}
                   </span>
-                  <span className="text-muted text-[11px] sm:text-xs block truncate mt-0.5">
+                  <span className="text-ink-secondary/85 text-[11px] sm:text-xs block truncate mt-0.5">
                     {item.description}
                   </span>
                 </div>
@@ -129,7 +124,7 @@ export default function ProfileCompletenessCard({
                 <button
                   type="button"
                   onClick={() => onNavigateToSection(item)}
-                  className="shrink-0 text-cyan hover:underline text-xs font-semibold font-sans cursor-pointer pt-0.5"
+                  className="shrink-0 text-brand hover:underline text-xs font-semibold font-sans cursor-pointer"
                   title={`Complete ${item.label}`}
                 >
                   Add +

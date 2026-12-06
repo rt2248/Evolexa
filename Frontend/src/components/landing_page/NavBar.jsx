@@ -18,7 +18,7 @@ export default function NavBar({ theme, onToggleTheme }) {
       <nav
         className={`landing-nav w-full transition-all duration-200 ${
           scrolled || mobileMenuOpen
-            ? 'bg-[var(--lp-nav)] backdrop-blur-md border-b border-[var(--lp-line)] shadow-lg shadow-black/20'
+            ? 'glass-floating border-x-0 border-t-0 rounded-none'
             : 'bg-transparent border-b border-transparent'
         }`}
         aria-label="Main Navigation"
@@ -70,7 +70,17 @@ export default function NavBar({ theme, onToggleTheme }) {
           {/* Desktop Auth Actions */}
           <div className="hidden md:flex items-center gap-3">
             <button type="button" onClick={onToggleTheme} className="landing-theme-toggle" aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`} aria-pressed={theme === 'light'}>
-              <span aria-hidden="true">{theme === 'dark' ? '☼' : '◐'}</span><span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
+              {theme === 'dark' ? (
+                <svg className="w-4 h-4 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" />
+                  <path strokeLinecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+                </svg>
+              ) : (
+                <svg className="w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                </svg>
+              )}
+              <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
             </button>
             <Link
               to="/login"
@@ -144,7 +154,17 @@ export default function NavBar({ theme, onToggleTheme }) {
 
             <div className="pt-4 flex flex-col gap-3">
               <button type="button" onClick={onToggleTheme} className="landing-theme-toggle w-full justify-center" aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`} aria-pressed={theme === 'light'}>
-                <span aria-hidden="true">{theme === 'dark' ? '☼' : '◐'}</span><span>Use {theme === 'dark' ? 'light' : 'dark'} theme</span>
+                {theme === 'dark' ? (
+                  <svg className="w-4 h-4 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" />
+                    <path strokeLinecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+                  </svg>
+                ) : (
+                  <svg className="w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                  </svg>
+                )}
+                <span>Use {theme === 'dark' ? 'light' : 'dark'} theme</span>
               </button>
               <Link
                 to="/login"

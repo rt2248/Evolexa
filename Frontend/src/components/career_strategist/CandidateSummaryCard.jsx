@@ -86,7 +86,7 @@ export default function CandidateSummaryCard({ candidateSummary, className }) {
   const isExperienceBounded = EXPERIENCE_BOUNDED_STAGES.has(careerStage);
 
   return (
-    <Card className={cn("overflow-hidden border-border-primary card-3d", className)}>
+    <Card className={cn("overflow-hidden glass-elevated", className)}>
       <CardHeader className="mb-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <CardTitle className="text-base sm:text-lg">

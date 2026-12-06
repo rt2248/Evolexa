@@ -7,6 +7,8 @@ import WelcomeLine from '../../components/signup_page/WelcomeLine';
 import FieldError from '../../components/signup_page/FieldError';
 import PasswordField from '../../components/signup_page/PasswordField';
 import useAppTheme from '../../hooks/useAppTheme';
+import ThemeToggleButton from '../../components/shared/ThemeToggleButton';
+import AmbientBackdrop from '../../components/shared/AmbientBackdrop';
 import './auth-page.css';
 import googleIcon from '../../assets/logos/platforms/google.svg';
 import codeSarthi from '../../assets/logos/platforms/codesarthi.svg';
@@ -62,23 +64,23 @@ const SignUp = () => {
         <div className="auth-page bg-black min-h-screen text-ink font-body flex flex-col lg:flex-row w-full overflow-x-hidden relative" data-theme={theme}>
             {/* Fullscreen Loading Screen Overlay */}
             {isLoading && (
-                <div className="auth-loading-overlay fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex flex-col items-center justify-center p-4 animate-modal-backdrop">
+                <div className="auth-loading-overlay fixed inset-0 z-50 flex flex-col items-center justify-center p-4 animate-modal-backdrop">
                     <div className="flex flex-col items-center max-w-sm w-full text-center animate-modal-content">
                         {/* Spinning indicator with brand initials */}
                         <div className="relative flex items-center justify-center mb-6">
-                            <div className="w-16 h-16 rounded-full border-2 border-white/10 border-t-white animate-spin" />
-                            <div className="absolute font-display font-bold text-sm text-white select-none">
+                            <div className="w-16 h-16 rounded-full border-2 border-border-subtle border-t-brand animate-spin" />
+                            <div className="absolute font-display font-bold text-sm text-brand select-none">
                                 EX
                             </div>
                         </div>
 
-                        <span className="text-metallic font-display font-bold text-2xl tracking-tight select-none mb-2">
+                        <span className="font-display font-bold text-2xl text-ink tracking-tight select-none mb-2">
                             Evolexa
                         </span>
                         <p className="text-ink font-sans text-sm font-medium mb-1">
                             Creating your account...
                         </p>
-                        <p className="text-muted text-xs font-mono">
+                        <p className="text-ink-secondary text-xs font-mono">
                             Setting up your workspace
                         </p>
                     </div>
@@ -86,78 +88,91 @@ const SignUp = () => {
             )}
 
             {/* Left Column - Desktop branding sidebar */}
-            <div className="hidden lg:flex lg:w-[38vw] xl:w-[35vw] shrink-0 auth-sidebar-bg min-h-screen flex-col justify-between p-8 xl:p-12 border-r border-white/10">
-                <Link to="/" className="auth-home-link inline-flex items-center gap-2 max-w-fit px-3 py-1.5 font-display text-base text-muted-light hover:text-ink rounded-xl transition-all">
+            <div className="hidden lg:flex lg:w-[38vw] xl:w-[35vw] shrink-0 auth-sidebar-bg min-h-screen flex-col justify-between p-8 xl:p-12 border-r border-border-subtle">
+                <Link to="/" className="auth-home-link inline-flex items-center gap-2 max-w-fit px-3 py-1.5 font-display text-base text-ink-secondary hover:text-ink rounded-xl transition-all">
                     <img src={arrowBack} className="auth-back-icon h-4 w-4" alt="Back" /> Home
                 </Link>
                 <div className="my-auto py-12">
                     <div className="flex flex-col gap-3">
-                        <span className="auth-brand-glow w-fit text-metallic font-bold tracking-tight font-display text-4xl xl:text-5xl select-none [filter:drop-shadow(0_0_6px_rgba(255,255,255,0.35))_drop-shadow(0_0_18px_rgba(255,255,255,0.15))]">
-                            Evolexa
-                        </span>
-                        <span className="text-ink font-display font-bold text-2xl xl:text-3xl tracking-tight leading-snug">
+                        <div className="flex items-center gap-3">
+                            <span className="w-9 h-9 rounded-lg bg-brand text-brand-foreground flex items-center justify-center font-display font-bold text-sm tracking-tight select-none shadow-sm">
+                                EX
+                            </span>
+                            <span className="text-ink font-bold tracking-tight font-display text-4xl xl:text-5xl select-none">
+                                Evolexa
+                            </span>
+                        </div>
+                        <span className="text-ink font-display font-bold text-2xl xl:text-3xl tracking-tight leading-snug mt-2">
                             <WelcomeLine />
                         </span>
                     </div>
-                    <div className="mt-8 text-muted-light text-base xl:text-lg leading-relaxed max-w-md">
+                    <div className="mt-8 text-ink-secondary text-base xl:text-lg leading-relaxed max-w-md">
                         Turns job-hunt chaos into something that looks actually manageable.
                     </div>
                 </div>
-                <div className="text-muted text-sm">
+                <div className="text-ink-secondary text-sm">
                     <p className="font-semibold text-ink mb-1">Trusted by job seekers applying to</p>
-                    <p className="font-mono text-xs text-muted/70">Google · Stripe · Vercel · Meta</p>
+                    <p className="font-mono text-xs text-ink-secondary">Google · Stripe · Vercel · Meta</p>
                 </div>
             </div>
 
             {/* Right Column - Form Container */}
-            <div className="flex-1 min-h-screen w-full flex flex-col items-center justify-center p-4 sm:p-8 auth-form-bg relative overflow-y-auto">
+            <div className="flex-1 min-h-screen w-full flex flex-col items-center justify-center p-4 sm:p-8 auth-form-bg relative overflow-y-auto overflow-x-hidden">
+                <AmbientBackdrop variant="auth" />
                 <StarField />
+
+                <div className="hidden lg:block absolute top-6 right-6 z-20">
+                    <ThemeToggleButton />
+                </div>
 
                 {/* Mobile header */}
                 <div className="lg:hidden w-full max-w-md flex items-center justify-between mb-6 z-10">
-                    <Link to="/" className="auth-home-link inline-flex items-center gap-1.5 px-2.5 py-1 text-sm font-display text-muted-light hover:text-ink rounded-xl transition-colors">
+                    <Link to="/" className="auth-home-link inline-flex items-center gap-1.5 px-2.5 py-1 text-sm font-display text-ink-secondary hover:text-ink rounded-xl transition-colors">
                         <img src={arrowBack} className="auth-back-icon h-4 w-4" alt="Back" /> Home
                     </Link>
-                    <span className="text-metallic font-bold font-display text-2xl">Evolexa</span>
+                    <div className="flex items-center gap-2">
+                        <span className="text-ink font-bold font-display text-xl">Evolexa</span>
+                        <ThemeToggleButton />
+                    </div>
                 </div>
 
-                <div className="w-full max-w-md sm:max-w-lg z-10 flex flex-col items-center">
-                    <h1 className="heading mb-6 font-display font-bold text-center text-3xl sm:text-4xl text-white tracking-tight">
+                <div className="w-full max-w-md sm:max-w-lg z-10 glass-floating rounded-3xl p-7 sm:p-9 flex flex-col items-center">
+                    <h1 className="heading mb-6 font-display font-bold text-center text-3xl sm:text-4xl text-ink tracking-tight">
                         Create new account
                     </h1>
 
                     <form onSubmit={handleSubmit(onSubmit)} className="w-full flex flex-col items-center">
                         {apiError && (
-                            <div className="w-full mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono text-center">
+                            <div className="w-full mb-4 p-3 rounded-xl bg-red/10 border border-red/30 text-red text-xs font-mono text-center">
                                 {apiError}
                             </div>
                         )}
                         {/* Name fields row */}
                         <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4 items-start">
                             <div className="flex flex-col relative">
-                                <span className="font-mono m-1 text-[13px]">First name</span>
+                                <span className="font-mono m-1 text-[13px] text-ink">First name</span>
                                 <input {...register('firstname', {
                                     required: "First name is required",
                                     pattern: {
                                         value: /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/,
                                         message: "Enter a valid name"
                                     }
-                                })} type="text" placeholder="Monkey" className={`p-2.5 h-11 w-full border rounded-xl bg-[#121316] placeholder:text-muted/50 text-ink font-mono text-[14px] focus:outline-none focus:border-ink/70 focus:ring-1 focus:ring-ink/40 transition-colors ${errors.firstname ? 'border-red-500' : 'border-white/10'}`} />
+                                })} type="text" placeholder="Monkey" className={`p-2.5 h-11 w-full border rounded-xl bg-surface-secondary/65 backdrop-blur-md placeholder:text-muted text-ink font-mono text-[14px] focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/25 transition-colors ${errors.firstname ? 'border-red' : 'border-border-primary'}`} />
                                 <FieldError message={errors.firstname?.message} />
                             </div>
                             <div className="flex flex-col">
-                                <span className="font-mono m-1 text-[13px]">Middle name</span>
-                                <input {...register('midname')} type="text" placeholder="D." className="p-2.5 h-11 w-full border border-white/10 rounded-xl bg-[#121316] placeholder:text-muted/50 text-ink font-mono text-[14px] focus:outline-none focus:border-ink/70 focus:ring-1 focus:ring-ink/40 transition-colors" />
+                                <span className="font-mono m-1 text-[13px] text-ink">Middle name</span>
+                                <input {...register('midname')} type="text" placeholder="D." className="p-2.5 h-11 w-full border border-border-primary rounded-xl bg-surface-secondary/65 backdrop-blur-md placeholder:text-muted text-ink font-mono text-[14px] focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/25 transition-colors" />
                             </div>
                             <div className="flex flex-col relative">
-                                <span className="font-mono m-1 text-[13px]">Last name</span>
+                                <span className="font-mono m-1 text-[13px] text-ink">Last name</span>
                                 <input {...register('lastname', {
                                     required: "Last name is required",
                                     pattern: {
                                         value: /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/,
                                         message: "Enter a valid name"
                                     }
-                                })} type="text" placeholder="Luffy" className={`p-2.5 h-11 w-full border rounded-xl bg-[#121316] placeholder:text-muted/50 text-ink font-mono text-[14px] focus:outline-none focus:border-ink/70 focus:ring-1 focus:ring-ink/40 transition-colors ${errors.lastname ? 'border-red-500' : 'border-white/10'}`} />
+                                })} type="text" placeholder="Luffy" className={`p-2.5 h-11 w-full border rounded-xl bg-surface-secondary/65 backdrop-blur-md placeholder:text-muted text-ink font-mono text-[14px] focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/25 transition-colors ${errors.lastname ? 'border-red' : 'border-border-primary'}`} />
                                 <FieldError message={errors.lastname?.message} />
                             </div>
                         </div>
@@ -165,25 +180,25 @@ const SignUp = () => {
                         {/* Email & Username */}
                         <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4 items-start">
                             <div className="relative flex flex-col">
-                                <span className="font-mono m-1 text-[13px]">Email</span>
+                                <span className="font-mono m-1 text-[13px] text-ink">Email</span>
                                 <input {...register('email', {
                                     required: "Email is required",
                                     pattern: {
                                         value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
                                         message: "Enter a valid email"
                                     }
-                                })} type="text" placeholder="example123@xyz.com" className={`p-2.5 h-11 w-full border rounded-xl bg-[#121316] placeholder:text-muted/50 text-ink font-mono text-[14px] focus:outline-none focus:border-ink/70 focus:ring-1 focus:ring-ink/40 transition-colors ${errors.email ? 'border-red-500' : 'border-white/10'}`} />
+                                })} type="text" placeholder="example123@xyz.com" className={`p-2.5 h-11 w-full border rounded-xl bg-surface-secondary/65 backdrop-blur-md placeholder:text-muted text-ink font-mono text-[14px] focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/25 transition-colors ${errors.email ? 'border-red' : 'border-border-primary'}`} />
                                 <FieldError message={errors.email?.message} />
                             </div>
                             <div className="relative flex flex-col">
-                                <span className="font-mono m-1 text-[13px]">Username</span>
+                                <span className="font-mono m-1 text-[13px] text-ink">Username</span>
                                 <input {...register('username', {
                                     required: "Username is required",
                                     pattern: {
                                         value: /^[a-z][a-z0-9_.\-]*$/,
                                         message: "Enter a valid username"
                                     }
-                                })} type="text" placeholder="username_123" className={`p-2.5 h-11 w-full border rounded-xl bg-[#121316] placeholder:text-muted/50 text-ink font-mono text-[14px] focus:outline-none focus:border-ink/70 focus:ring-1 focus:ring-ink/40 transition-colors ${errors.username ? 'border-red-500' : 'border-white/10'}`} />
+                                })} type="text" placeholder="username_123" className={`p-2.5 h-11 w-full border rounded-xl bg-surface-secondary/65 backdrop-blur-md placeholder:text-muted text-ink font-mono text-[14px] focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/25 transition-colors ${errors.username ? 'border-red' : 'border-border-primary'}`} />
                                 <FieldError message={errors.username?.message} />
                             </div>
                         </div>
@@ -229,34 +244,34 @@ const SignUp = () => {
                                 <button
                                     type="button"
                                     onClick={() => { reset() }}
-                                    className="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#18181b] hover:bg-[#222227] border border-white/10 hover:border-white/20 text-ink cursor-pointer shadow-sm hover:shadow-md hover:shadow-white/10 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-black motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
+                                    className="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-surface-secondary/70 hover:bg-surface-elevated border border-border-primary text-ink cursor-pointer transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
                                 >
                                     Clear
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={isSubmitting || isLoading}
-                                    className="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-ink hover:bg-ink-dark text-black cursor-pointer shadow-md shadow-ink/25 hover:shadow-md hover:shadow-ink/40 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] transition-[background-color,box-shadow,transform] duration-200 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-black motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 disabled:opacity-50 disabled:pointer-events-none"
+                                    className="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand text-brand-foreground hover:opacity-90 cursor-pointer shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-50 disabled:pointer-events-none"
                                 >
                                     {isLoading ? 'Creating...' : 'Submit'}
                                 </button>
                             </div>
 
                             <div className="w-full flex items-center my-1">
-                                <div className="flex-1 h-px bg-white/10" />
-                                <span className="px-3 text-xs text-muted font-mono uppercase">or</span>
-                                <div className="flex-1 h-px bg-white/10" />
+                                <div className="flex-1 h-px bg-border-subtle" />
+                                <span className="px-3 text-xs text-ink-secondary font-mono uppercase">or</span>
+                                <div className="flex-1 h-px bg-border-subtle" />
                             </div>
 
-                            <Link to="/" className="w-full flex items-center justify-center py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-[#18181b] hover:bg-[#222227] border border-white/10 hover:border-white/20 text-ink shadow-sm hover:shadow-md hover:shadow-white/10 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-black motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100">
+                            <Link to="/" className="w-full flex items-center justify-center py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-surface-secondary/70 hover:bg-surface-elevated border border-border-primary text-ink transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50">
                                 <img src={googleIcon} alt="" className="mr-2 h-4 w-4" /> Continue with Google
                             </Link>
 
-                            <Link to="/" className="w-full flex items-center justify-center py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-[#18181b] hover:bg-[#222227] border border-white/10 hover:border-white/20 text-ink shadow-sm hover:shadow-md hover:shadow-white/10 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-black motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100">
-                                <img src={codeSarthi} alt="" className="mr-2 h-4 w-4 brightness-0 invert" /> Continue with CodeSarthi
+                            <Link to="/" className="w-full flex items-center justify-center py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-surface-secondary/70 hover:bg-surface-elevated border border-border-primary text-ink transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50">
+                                <img src={codeSarthi} alt="" className="mr-2 h-4 w-4 sidebar-icon" /> Continue with CodeSarthi
                             </Link>
 
-                            <Link to="/login" className="mt-1 text-sm text-muted-light hover:text-white hover:underline font-mono transition-colors">
+                            <Link to="/login" className="mt-1 text-sm text-ink-secondary hover:text-brand hover:underline font-mono transition-colors">
                                 Already a user?
                             </Link>
                         </div>

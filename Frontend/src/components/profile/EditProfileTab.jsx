@@ -435,7 +435,7 @@ const EditProfileTab = ({
       )}
 
       {/* Top Professional Identity Summary Panel */}
-      <section className="bg-surface border border-border-primary p-6 sm:p-7 rounded-xl card-3d">
+      <section className="glass-elevated rounded-2xl p-6 sm:p-7">
         <div className="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-4 text-center sm:text-left">
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 min-w-0">
             <UserAvatar
@@ -453,7 +453,7 @@ const EditProfileTab = ({
                 <h2 className="text-xl sm:text-2xl font-bold font-display text-ink tracking-tight truncate">
                   {[formData.firstName, formData.lastName].filter(Boolean).join(" ") || "Your Profile"}
                 </h2>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-cyan/15 text-cyan border border-cyan/40">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-brand/15 text-brand border border-brand/40">
                   {completeness.score}% Complete
                 </span>
               </div>
@@ -516,10 +516,10 @@ const EditProfileTab = ({
       </section>
 
       {/* 1. Avatar Section */}
-      <section id="edit-section-avatar" className="bg-surface border border-border-primary p-6 sm:p-8 rounded-xl card-3d flex flex-col gap-5 scroll-mt-20">
+      <section id="edit-section-avatar" className="glass-primary rounded-2xl p-6 sm:p-8 flex flex-col gap-5 scroll-mt-20">
         <div className="pb-3 border-b border-border-subtle">
           <h3 className="text-xl sm:text-2xl font-bold font-display text-ink tracking-tight">Profile Photo</h3>
-          <p className="text-xs sm:text-sm text-muted font-sans mt-0.5">
+          <p className="text-xs sm:text-sm text-ink-secondary font-sans mt-0.5">
             Supported formats: PNG, JPEG, WebP (Max 2MB).
           </p>
         </div>
@@ -578,10 +578,10 @@ const EditProfileTab = ({
       </section>
 
       {/* 2. Identity Information */}
-      <section id="edit-section-personal" className="bg-surface border border-border-primary p-6 sm:p-8 rounded-xl card-3d flex flex-col gap-5 scroll-mt-20">
+      <section id="edit-section-personal" className="glass-primary rounded-2xl p-6 sm:p-8 flex flex-col gap-5 scroll-mt-20">
         <div className="pb-3 border-b border-border-subtle">
           <h3 className="text-xl sm:text-2xl font-bold font-display text-ink tracking-tight">Personal Information</h3>
-          <p className="text-xs sm:text-sm text-muted font-sans mt-0.5">
+          <p className="text-xs sm:text-sm text-ink-secondary font-sans mt-0.5">
             Your legal or display name associated with your developer profile.
           </p>
         </div>
@@ -610,10 +610,10 @@ const EditProfileTab = ({
       </section>
 
       {/* 3. Professional Profile */}
-      <section id="edit-section-profile" className="bg-surface border border-border-primary p-6 sm:p-8 rounded-xl card-3d flex flex-col gap-5 scroll-mt-20">
+      <section id="edit-section-profile" className="glass-primary rounded-2xl p-6 sm:p-8 flex flex-col gap-5 scroll-mt-20">
         <div className="pb-3 border-b border-border-subtle">
           <h3 className="text-xl sm:text-2xl font-bold font-display text-ink tracking-tight">Professional Profile</h3>
-          <p className="text-xs sm:text-sm text-muted font-sans mt-0.5">
+          <p className="text-xs sm:text-sm text-ink-secondary font-sans mt-0.5">
             Headline, specialization, and developer background.
           </p>
         </div>
@@ -659,17 +659,17 @@ const EditProfileTab = ({
               rows={4}
               maxLength={2000}
               placeholder="Write a brief overview of your background, technical interests, and projects..."
-              className="w-full px-3 py-2 text-sm bg-surface-secondary text-ink placeholder:text-muted rounded-lg border border-border-primary focus:border-cyan focus:ring-2 focus:ring-cyan/30 transition-all outline-none resize-y"
+              className="w-full px-3 py-2 text-sm bg-surface-secondary/65 backdrop-blur-md text-ink placeholder:text-muted rounded-lg border border-border-primary focus:border-brand focus:ring-2 focus:ring-brand/25 transition-all outline-none resize-y"
             />
           </div>
         </div>
       </section>
 
       {/* 4. Technical Skills */}
-      <section id="edit-section-skills" className="bg-surface border border-border-primary p-6 sm:p-8 rounded-xl card-3d flex flex-col gap-5 scroll-mt-20">
+      <section id="edit-section-skills" className="glass-primary rounded-2xl p-6 sm:p-8 flex flex-col gap-5 scroll-mt-20">
         <div className="pb-3 border-b border-border-subtle">
           <h3 className="text-xl sm:text-2xl font-bold font-display text-ink tracking-tight">Technical Skills</h3>
-          <p className="text-xs sm:text-sm text-muted font-sans mt-0.5">
+          <p className="text-xs sm:text-sm text-ink-secondary font-sans mt-0.5">
             Add key technologies, languages, and frameworks in your toolbelt.
           </p>
         </div>
@@ -702,13 +702,13 @@ const EditProfileTab = ({
               {formData.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs sm:text-sm font-medium bg-surface-secondary text-ink border border-border-subtle"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs sm:text-sm font-medium glass-well text-ink"
                 >
                   <span>{skill}</span>
                   <button
                     type="button"
                     onClick={() => handleRemoveSkill(skill)}
-                    className="text-muted hover:text-ink cursor-pointer transition-colors p-0.5"
+                    className="text-ink-secondary hover:text-ink cursor-pointer transition-colors p-0.5"
                     title={`Remove ${skill}`}
                     aria-label={`Remove ${skill}`}
                   >
@@ -718,17 +718,17 @@ const EditProfileTab = ({
               ))}
             </div>
           ) : (
-            <p className="text-sm text-muted italic font-sans">No skills added yet.</p>
+            <p className="text-sm text-ink-secondary italic font-sans">No skills added yet.</p>
           )}
         </div>
       </section>
 
       {/* 5. Experience Entries */}
-      <section id="edit-section-experience" className="bg-surface border border-border-subtle p-6 sm:p-7 rounded-xl shadow-xs scroll-mt-20">
+      <section id="edit-section-experience" className="glass-primary rounded-2xl p-6 sm:p-7 scroll-mt-20">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-border-subtle">
           <div>
             <h3 className="text-lg sm:text-xl font-display font-bold text-ink">Professional Experience</h3>
-            <p className="text-sm text-muted font-sans mt-0.5">
+            <p className="text-sm text-ink-secondary font-sans mt-0.5">
               Add your relevant work history and technical achievements.
             </p>
           </div>
@@ -745,14 +745,14 @@ const EditProfileTab = ({
 
         <div className="space-y-4">
           {formData.experience.length === 0 ? (
-            <p className="text-sm text-muted italic font-sans py-4 text-center">
+            <p className="text-sm text-ink-secondary italic font-sans py-4 text-center">
               No experience items yet. Click &quot;+ Add Position&quot; to list your experience.
             </p>
           ) : (
             formData.experience.map((exp, idx) => (
               <div
                 key={`exp-card-${idx}`}
-                className="p-5 rounded-lg bg-surface-secondary/40 border border-border-subtle relative space-y-4"
+                className="p-5 rounded-xl glass-well relative space-y-4"
               >
                 <div className="flex items-center justify-between pb-2 border-b border-border-subtle/60">
                   <span className="text-xs sm:text-sm font-mono font-semibold text-ink">
@@ -812,7 +812,7 @@ const EditProfileTab = ({
                     id={`current-role-${idx}`}
                     checked={Boolean(exp.current)}
                     onChange={(e) => handleUpdateExperience(idx, "current", e.target.checked)}
-                    className="rounded border-border-primary text-cyan focus:ring-cyan/30 cursor-pointer"
+                    className="rounded border-border-primary text-brand focus:ring-brand/30 cursor-pointer"
                   />
                   <label htmlFor={`current-role-${idx}`} className="text-xs sm:text-sm text-ink-secondary cursor-pointer select-none">
                     I currently work in this role
@@ -830,7 +830,7 @@ const EditProfileTab = ({
                     rows={3}
                     maxLength={2000}
                     placeholder="Summary of responsibilities, technologies utilized, and impact..."
-                    className="w-full px-3 py-2 text-sm bg-surface-secondary text-ink placeholder:text-muted rounded-lg border border-border-primary focus:border-cyan focus:ring-2 focus:ring-cyan/30 transition-all outline-none font-sans"
+                    className="w-full px-3 py-2 text-sm bg-surface-secondary/65 backdrop-blur-md text-ink placeholder:text-muted rounded-lg border border-border-primary focus:border-brand focus:ring-2 focus:ring-brand/25 transition-all outline-none font-sans"
                   />
                 </div>
               </div>
@@ -840,10 +840,10 @@ const EditProfileTab = ({
       </section>
 
       {/* 6. Portfolio & Social Links */}
-      <section id="edit-section-links" className="bg-surface border border-border-subtle p-6 sm:p-7 rounded-xl shadow-xs scroll-mt-20">
+      <section id="edit-section-links" className="glass-primary rounded-2xl p-6 sm:p-7 scroll-mt-20">
         <div className="mb-6 pb-4 border-b border-border-subtle">
           <h3 className="text-lg sm:text-xl font-display font-bold text-ink">Portfolio & Social Links</h3>
-          <p className="text-sm text-muted font-sans mt-0.5">
+          <p className="text-sm text-ink-secondary font-sans mt-0.5">
             Connect your personal portfolio, GitHub, LinkedIn, and social profiles.
           </p>
         </div>
@@ -878,29 +878,29 @@ const EditProfileTab = ({
       </section>
 
       {/* 7. Public Profile & Granular Visibility Settings */}
-      <section id="edit-section-privacy" className="bg-surface border border-border-subtle p-6 sm:p-7 rounded-xl shadow-xs scroll-mt-20">
+      <section id="edit-section-privacy" className="glass-primary rounded-2xl p-6 sm:p-7 scroll-mt-20">
         <div className="mb-6 pb-4 border-b border-border-subtle">
           <h3 className="text-lg sm:text-xl font-display font-bold text-ink">Public Profile & Privacy Controls</h3>
-          <p className="text-sm text-muted font-sans mt-0.5">
+          <p className="text-sm text-ink-secondary font-sans mt-0.5">
             Configure how your profile appears to public visitors and potential employers.
           </p>
         </div>
         <div className="space-y-6">
           {/* Master Public Toggle */}
-          <div className="p-4 sm:p-5 rounded-lg bg-surface-secondary/40 border border-border-subtle flex items-center justify-between gap-4">
+          <div className="p-4 sm:p-5 rounded-xl glass-well flex items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-bold text-base text-ink font-display">Public Profile Mode</span>
                 <span className="text-border-primary/80">·</span>
                 <span className={cn(
                   "text-xs sm:text-sm font-sans font-medium flex items-center gap-1.5",
-                  formData.isPublicProfile ? "text-cyan" : "text-muted"
+                  formData.isPublicProfile ? "text-brand" : "text-ink-secondary"
                 )}>
-                  <span className={cn("w-1.5 h-1.5 rounded-full", formData.isPublicProfile ? "bg-cyan" : "bg-muted")} />
+                  <span className={cn("w-1.5 h-1.5 rounded-full", formData.isPublicProfile ? "bg-brand" : "bg-ink-secondary")} />
                   {formData.isPublicProfile ? "Enabled" : "Disabled"}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-muted font-sans mt-1">
+              <p className="text-xs sm:text-sm text-ink-secondary font-sans mt-1">
                 When enabled, anonymous visitors can view your developer profile at your public link.
               </p>
             </div>
@@ -908,7 +908,7 @@ const EditProfileTab = ({
               type="button"
               onClick={() => handleFieldChange("isPublicProfile", !formData.isPublicProfile)}
               className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer shrink-0 ${
-                formData.isPublicProfile ? "bg-cyan" : "bg-surface-secondary border border-border-primary"
+                formData.isPublicProfile ? "bg-brand" : "bg-surface-secondary border border-border-primary"
               }`}
               role="switch"
               aria-checked={formData.isPublicProfile}
@@ -924,7 +924,7 @@ const EditProfileTab = ({
 
           {/* Granular Visibility Settings (active when public) */}
           <div className="space-y-3">
-            <h4 className="text-xs font-semibold text-muted tracking-wider uppercase font-mono">
+            <h4 className="text-xs font-semibold text-ink-secondary tracking-wider uppercase font-mono">
               Granular Field Visibility {formData.isPublicProfile ? "(Active)" : "(Applied when public)"}
             </h4>
 
@@ -946,16 +946,16 @@ const EditProfileTab = ({
                   <div
                     key={key}
                     onClick={() => handleVisibilityToggle(key)}
-                    className="p-3.5 rounded-lg bg-surface-secondary/30 border border-border-subtle flex items-center justify-between gap-3 cursor-pointer hover:bg-surface-secondary/60 transition-colors"
+                    className="p-3.5 rounded-xl glass-well flex items-center justify-between gap-3 cursor-pointer hover:border-brand/35 transition-colors"
                   >
                     <div>
                       <span className="font-semibold text-sm text-ink block font-sans">{label}</span>
-                      <span className="text-xs text-muted block mt-0.5 font-sans">{desc}</span>
+                      <span className="text-xs text-ink-secondary block mt-0.5 font-sans">{desc}</span>
                     </div>
                     <button
                       type="button"
                       className={`w-9 h-5 rounded-full transition-colors relative cursor-pointer shrink-0 ${
-                        isChecked ? "bg-cyan" : "bg-surface-secondary border border-border-primary"
+                        isChecked ? "bg-brand" : "bg-surface-secondary border border-border-primary"
                       }`}
                       role="switch"
                       aria-checked={isChecked}
@@ -976,15 +976,15 @@ const EditProfileTab = ({
       </section>
 
       {/* Action Bar */}
-      <div className="sticky bottom-4 z-20 p-4 rounded-xl bg-surface/95 backdrop-blur-md border border-border-primary shadow-lg flex items-center justify-between gap-4">
+      <div className="sticky bottom-4 z-20 p-4 rounded-2xl glass-floating flex items-center justify-between gap-4">
         <div className="text-xs sm:text-sm font-sans">
           {isDirty ? (
-            <span className="text-amber font-medium flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-amber animate-pulse" />
+            <span className="text-brand font-medium flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-brand animate-pulse" />
               Unsaved changes pending
             </span>
           ) : (
-            <span className="text-muted">All profile changes saved.</span>
+            <span className="text-ink-secondary">All profile changes saved.</span>
           )}
         </div>
 

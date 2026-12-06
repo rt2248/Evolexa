@@ -6,7 +6,7 @@ const DEMO_STAGES = [
   {
     key: 'applied',
     label: 'Applied',
-    tone: 'border-indigo-400/30 bg-indigo-400/10 text-indigo-200',
+    tone: 'border-cyan/35 bg-cyan/10 text-cyan',
     company: 'Northstar Labs',
     role: 'Product Designer',
     update: 'Application submitted',
@@ -16,7 +16,7 @@ const DEMO_STAGES = [
   {
     key: 'interview',
     label: 'Interview',
-    tone: 'border-cyan-300/30 bg-cyan-300/10 text-cyan-100',
+    tone: 'border-brand/40 bg-brand/10 text-brand',
     company: 'Northstar Labs',
     role: 'Product Designer',
     update: 'First conversation scheduled',
@@ -26,7 +26,7 @@ const DEMO_STAGES = [
   {
     key: 'offer',
     label: 'Offer',
-    tone: 'border-emerald-300/30 bg-emerald-300/10 text-emerald-100',
+    tone: 'border-green/35 bg-green/10 text-green',
     company: 'Northstar Labs',
     role: 'Product Designer',
     update: 'Offer received',
@@ -79,13 +79,13 @@ export default function Hero() {
 
   return (
     <section ref={heroRef} id="pipeline" className="relative isolate overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-40 lg:pb-28">
-      <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-[42%] -z-10 h-[520px] w-[760px] -translate-x-1/2 rounded-full bg-indigo-500/[0.09] blur-[120px]" />
-      <div aria-hidden="true" className="pointer-events-none absolute right-[-12rem] top-[22rem] -z-10 h-[360px] w-[360px] rounded-full bg-cyan-400/[0.045] blur-[110px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-[42%] -z-10 h-[520px] w-[760px] -translate-x-1/2 rounded-full bg-brand/[0.06] blur-[120px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute right-[-12rem] top-[22rem] -z-10 h-[360px] w-[360px] rounded-full bg-cyan/[0.05] blur-[110px]" />
 
       <div className="mx-auto grid w-full max-w-7xl min-w-0 grid-cols-1 items-center gap-12 px-4 sm:px-6 md:gap-14 lg:grid-cols-12 lg:gap-10 lg:px-8">
         <div className="hero-copy min-w-0 space-y-6 lg:col-span-5 lg:space-y-7">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.09] bg-white/[0.025] px-3 py-1.5 text-xs font-medium tracking-wide text-ink-secondary">
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan" aria-hidden="true" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] glass-well px-3 py-1.5 text-xs font-medium tracking-wide text-ink-secondary">
+            <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
             A calmer way to run your job search
           </div>
 
@@ -101,36 +101,39 @@ export default function Hero() {
           <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
             <Link
               to="/signup"
-              className="metallic-btn-primary inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold shadow-lg shadow-black/20 transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan/70 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas motion-reduce:transform-none motion-reduce:transition-none"
+              className="metallic-btn-primary inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold shadow-lg transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/70 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas motion-reduce:transform-none motion-reduce:transition-none"
             >
-              Start tracking free <span aria-hidden="true">→</span>
+              <span>Start tracking free</span>
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
             </Link>
             <Link
               to="/login"
-              className="metallic-btn-secondary inline-flex min-h-12 items-center justify-center rounded-xl px-5 py-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan/70 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              className="metallic-btn-secondary inline-flex min-h-12 items-center justify-center rounded-xl px-5 py-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/70 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
               Sign in
             </Link>
           </div>
 
           <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-white/[0.08] pt-5 text-sm text-ink-muted">
-            <span className="inline-flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-indigo" aria-hidden="true" />Application pipeline</span>
+            <span className="inline-flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-brand" aria-hidden="true" />Application pipeline</span>
             <span className="inline-flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-cyan" aria-hidden="true" />Job discovery</span>
-            <span className="inline-flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-white/50" aria-hidden="true" />Resume organization</span>
+            <span className="inline-flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-green" aria-hidden="true" />Resume organization</span>
           </div>
         </div>
 
         <div className="hero-preview relative min-w-0 lg:col-span-7">
-          <div aria-hidden="true" className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-indigo-400/[0.12] via-transparent to-cyan-300/[0.08] blur-2xl" />
-          <div data-ui className="relative overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0b0e14] shadow-[0_32px_100px_-38px_rgba(0,0,0,0.9)] sm:rounded-3xl">
-            <div className="h-px w-full bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+          <div aria-hidden="true" className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-brand/[0.09] via-transparent to-cyan/[0.07] blur-2xl" />
+          <div data-ui className="relative overflow-hidden rounded-2xl glass-floating sm:rounded-3xl">
+            <div className="h-px w-full bg-gradient-to-r from-transparent via-brand/45 to-transparent" />
 
             <div className="flex items-center justify-between gap-4 border-b border-white/[0.07] px-4 py-4 sm:px-6 sm:py-5">
               <div className="min-w-0">
                 <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-ink-muted">Your applications</p>
                 <h2 className="mt-1 truncate font-display text-lg font-semibold tracking-tight text-white sm:text-xl">The next step, in view.</h2>
               </div>
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-sm font-semibold text-white" aria-hidden="true">E</div>
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand text-brand-foreground text-sm font-display font-bold shadow-xs" aria-hidden="true">EX</div>
             </div>
 
             <div className="p-4 sm:p-6">
@@ -141,14 +144,14 @@ export default function Hero() {
                   const isComplete = index < activeIndex
                   return (
                     <div key={stage} className="min-w-0">
-                      <div className={`mb-2 h-1 rounded-full ${isCurrent ? 'bg-cyan' : isComplete ? 'bg-indigo-400/80' : 'bg-white/[0.09]'}`} />
+                      <div className={`mb-2 h-1 rounded-full ${isCurrent ? 'bg-brand' : isComplete ? 'bg-cyan/80' : 'bg-white/[0.12]'}`} />
                       <p className={`truncate text-[10px] sm:text-xs ${isCurrent ? 'font-semibold text-white' : isComplete ? 'text-ink-secondary' : 'text-ink-muted'}`}>{stage}</p>
                     </div>
                   )
                 })}
               </div>
 
-              <div className="mt-5 rounded-2xl border border-white/[0.09] bg-gradient-to-br from-white/[0.055] to-white/[0.02] p-4 sm:mt-6 sm:p-5">
+              <div className="mt-5 rounded-2xl glass-card p-4 sm:mt-6 sm:p-5">
                 <div className="flex min-w-0 items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-white sm:text-base">{currentStage.role}</p>
@@ -169,10 +172,14 @@ export default function Hero() {
                   <p className="text-sm font-medium text-white">{currentStage.update}</p>
                 </div>
 
-                <div ref={cardContentRef} className="mt-4 flex items-start gap-3 rounded-xl border border-cyan-200/10 bg-cyan-300/[0.055] p-3.5 sm:p-4" aria-live="polite">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cyan-200/10 text-xs text-cyan-100" aria-hidden="true">→</span>
+                <div ref={cardContentRef} className="mt-4 flex items-start gap-3 rounded-xl glass-well p-3.5 sm:p-4" aria-live="polite">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/15 text-brand" aria-hidden="true">
+                    <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                  </span>
                   <div className="min-w-0">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cyan-100/70">Your next step</p>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-brand">Your next step</p>
                     <p className="mt-1 text-sm leading-5 text-white">{currentStage.nextAction}</p>
                   </div>
                 </div>
@@ -189,7 +196,7 @@ export default function Hero() {
                         type="button"
                         onClick={() => handleStageSelect(stage.key)}
                         aria-pressed={isSelected}
-                        className={`min-h-9 rounded-lg border px-2.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan/70 motion-reduce:transition-none ${isSelected ? 'border-white/20 bg-white text-[#080a0f]' : 'border-white/[0.08] bg-white/[0.025] text-ink-secondary hover:border-white/20 hover:text-white'}`}
+                        className={`min-h-9 rounded-lg border px-2.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/70 motion-reduce:transition-none ${isSelected ? 'border-brand/50 bg-brand text-brand-foreground font-semibold' : 'glass-well text-ink-secondary hover:border-brand/35 hover:text-ink'}`}
                       >
                         {stage.label}
                       </button>

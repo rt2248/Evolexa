@@ -55,11 +55,11 @@ const ProfileHeader = () => (
       <h1 className="font-display text-2xl sm:text-3xl text-ink font-bold tracking-tight">
         Profile & Account
       </h1>
-      <p className="text-muted text-sm sm:text-base mt-1.5 font-sans leading-relaxed">
+      <p className="text-ink-secondary text-sm sm:text-base mt-1.5 font-sans leading-relaxed">
         Manage your developer identity, professional portfolio, resume, and security preferences.
       </p>
     </div>
-    <ThemeToggleButton />
+    <ThemeToggleButton className="hidden md:inline-flex" />
   </div>
 )
 
@@ -460,7 +460,7 @@ const Profile = () => {
 
           {/* Profile Navigation Menu */}
           <div
-            className="shrink-0 flex items-center gap-1 sm:gap-1.5 w-full border-b border-border-subtle pb-3 overflow-x-auto custom-scrollbar flex-nowrap"
+            className="shrink-0 flex items-center gap-1 sm:gap-1.5 w-full glass-well rounded-xl p-1.5 overflow-x-auto custom-scrollbar flex-nowrap"
             role="tablist"
             aria-label="Profile navigation sections"
           >
@@ -477,19 +477,19 @@ const Profile = () => {
                   type="button"
                   onClick={() => handleTabChange(item.id)}
                   className={cn(
-                    "group flex items-center gap-2 px-3 py-1.5 sm:py-2 rounded-lg text-left transition-all duration-150 outline-none cursor-pointer select-none",
-                    "focus-visible:ring-2 focus-visible:ring-cyan/40",
+                    "group flex items-center gap-2 px-3.5 py-2 rounded-lg text-left transition-all duration-150 outline-none cursor-pointer select-none",
+                    "focus-visible:ring-2 focus-visible:ring-brand/40",
                     isActive
-                      ? "bg-surface-secondary text-ink font-semibold"
-                      : "text-muted hover:text-ink hover:bg-surface-secondary/60 font-medium"
+                      ? "bg-surface-elevated/90 text-brand border border-brand/35 font-semibold shadow-xs"
+                      : "text-ink-secondary hover:text-ink hover:bg-surface/40 border border-transparent font-medium"
                   )}
                 >
                   <span
                     className={cn(
                       "shrink-0 transition-colors",
                       isActive
-                        ? "text-cyan"
-                        : "text-muted group-hover:text-ink"
+                        ? "text-brand"
+                        : "text-ink-secondary group-hover:text-ink"
                     )}
                   >
                     {item.icon}
@@ -500,7 +500,7 @@ const Profile = () => {
                   </span>
 
                   {isActive && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan shrink-0" aria-hidden="true" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand shrink-0" aria-hidden="true" />
                   )}
                 </button>
               )

@@ -42,7 +42,7 @@ const AddToTrackerButton = forwardRef(
         {inFlight ? (
           <>
             <span
-              className="w-3.5 h-3.5 rounded-full border-2 border-white dark:border-neutral-950 border-t-transparent animate-spin shrink-0"
+              className="w-3.5 h-3.5 rounded-full border-2 border-current border-t-transparent animate-spin shrink-0"
               aria-hidden="true"
             />
             <span>Adding...</span>

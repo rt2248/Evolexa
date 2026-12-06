@@ -37,18 +37,18 @@ const DeveloperSnapshotCard = ({ profileData, onNavigateToEdit }) => {
   return (
     <section
       aria-label="Professional Information"
-      className="bg-surface border border-border-primary rounded-xl p-6 sm:p-8 card-3d flex flex-col gap-8"
+      className="glass-primary rounded-3xl p-6 sm:p-8 flex flex-col gap-8"
     >
       {/* 1. Profile Visibility Strip */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-lg bg-surface-secondary/40 border border-border-subtle">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl glass-well">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-surface flex items-center justify-center shrink-0 border border-border-subtle text-ink">
+          <div className="w-9 h-9 rounded-lg bg-surface-secondary/75 flex items-center justify-center shrink-0 border border-border-subtle text-ink">
             {profileData?.isPublicProfile ? (
-              <svg className="w-4 h-4 text-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="w-4 h-4 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.75" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
               </svg>
             ) : (
-              <svg className="w-4 h-4 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="w-4 h-4 text-ink-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.75" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
               </svg>
             )}
@@ -58,16 +58,16 @@ const DeveloperSnapshotCard = ({ profileData, onNavigateToEdit }) => {
               <span className="text-sm font-semibold text-ink font-display">
                 Profile Visibility
               </span>
-              <span className="text-muted/60">·</span>
+              <span className="text-ink-secondary/60">·</span>
               <span className={cn(
                 "text-xs font-mono font-semibold flex items-center gap-1.5",
-                profileData?.isPublicProfile ? "text-cyan" : "text-muted"
+                profileData?.isPublicProfile ? "text-brand" : "text-ink-secondary"
               )}>
-                <span className={cn("w-1.5 h-1.5 rounded-full", profileData?.isPublicProfile ? "bg-cyan" : "bg-muted")} />
+                <span className={cn("w-1.5 h-1.5 rounded-full", profileData?.isPublicProfile ? "bg-brand" : "bg-ink-secondary")} />
                 {profileData?.isPublicProfile ? "Public Profile" : "Private"}
               </span>
             </div>
-            <p className="text-xs text-muted mt-0.5 font-sans">
+            <p className="text-xs text-ink-secondary mt-0.5 font-sans">
               {profileData?.isPublicProfile
                 ? "Your developer profile is public and accessible via shareable link."
                 : "Your profile is private and hidden from external viewers."}

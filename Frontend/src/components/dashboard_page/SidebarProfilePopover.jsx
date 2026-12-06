@@ -67,8 +67,8 @@ const SidebarProfilePopover = ({
       aria-label="Profile navigation popover menu"
       className={cn(
         "absolute bottom-[calc(100%+0.625rem)] left-2.5 right-2.5 z-50",
-        "bg-white text-neutral-900 rounded-2xl border border-neutral-300 shadow-2xl p-2.5",
-        "flex flex-col gap-1.5 select-none transition-all duration-150 animate-in fade-in zoom-in-95",
+        "glass-floating text-ink rounded-2xl p-2.5",
+        "flex flex-col gap-1.5 select-none transition-all duration-150 animate-modal-content",
         className
       )}
       style={{ minWidth: "220px" }}
@@ -81,21 +81,21 @@ const SidebarProfilePopover = ({
           initials={getInitials(userData)}
           sizeClass="w-9 h-9"
           textSizeClass="text-sm"
-          fallbackClassName="bg-neutral-900 text-white"
+          fallbackClassName="bg-brand text-brand-foreground"
         />
 
         <div className="flex flex-col min-w-0 flex-1">
           {isLoadingUser ? (
             <div className="flex flex-col gap-1 py-0.5">
-              <div className="h-3.5 w-20 bg-neutral-200 rounded animate-pulse" />
-              <div className="h-2.5 w-28 bg-neutral-100 rounded animate-pulse" />
+              <div className="h-3.5 w-20 bg-surface-elevated rounded animate-pulse" />
+              <div className="h-2.5 w-28 bg-surface-secondary rounded animate-pulse" />
             </div>
           ) : (
             <>
-              <span className="text-sm font-bold font-display text-neutral-950 truncate tracking-tight">
+              <span className="text-sm font-bold font-display text-ink truncate tracking-tight">
                 {fullName}
               </span>
-              <span className="text-xs text-neutral-500 font-medium truncate font-sans" title={userEmail}>
+              <span className="text-xs text-ink-secondary font-medium truncate font-sans" title={userEmail}>
                 {userEmail}
               </span>
             </>
@@ -104,7 +104,7 @@ const SidebarProfilePopover = ({
       </div>
 
       {/* Subtle Divider */}
-      <div className="border-t border-neutral-300 my-0.5" />
+      <div className="border-t border-border-subtle my-0.5" />
 
       {/* B. Navigation Options (compact menu list) */}
       <div className="flex flex-col gap-0.5 w-full" role="none">
@@ -120,18 +120,18 @@ const SidebarProfilePopover = ({
               aria-current={isActive ? "page" : undefined}
               className={cn(
                 "group flex items-center gap-2 px-2 py-1.5 rounded-lg text-left text-sm font-medium transition-all duration-150 outline-none cursor-pointer border select-none min-h-[32px]",
-                "focus-visible:ring-2 focus-visible:ring-neutral-400",
+                "focus-visible:ring-2 focus-visible:ring-brand/50",
                 isActive
-                  ? "bg-neutral-900 text-white font-semibold border-neutral-900 shadow-xs"
-                  : "text-neutral-700 hover:text-neutral-950 hover:bg-neutral-100/90 border-transparent"
+                  ? "bg-brand/15 text-brand font-semibold border-brand/40 shadow-xs"
+                  : "text-ink-secondary hover:text-ink hover:bg-surface-overlay/60 border-transparent"
               )}
             >
               <span
                 className={cn(
                   "p-0.5 rounded-md shrink-0 transition-colors",
                   isActive
-                    ? "text-white"
-                    : "text-neutral-500 group-hover:text-neutral-950"
+                    ? "text-brand"
+                    : "text-ink-secondary group-hover:text-ink"
                 )}
               >
                 {item.icon}
@@ -142,7 +142,7 @@ const SidebarProfilePopover = ({
               </span>
 
               {isActive && (
-                <span className="w-1.5 h-1.5 rounded-full bg-white shrink-0" aria-hidden="true" />
+                <span className="w-1.5 h-1.5 rounded-full bg-brand shrink-0" aria-hidden="true" />
               )}
             </button>
           )

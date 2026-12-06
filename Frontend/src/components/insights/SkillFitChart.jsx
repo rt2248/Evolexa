@@ -66,7 +66,7 @@ export default function SkillFitChart({
   return (
     <div
       className={cn(
-        "dashboard-workspace-deck rounded-xl p-5 sm:p-6 transition-all",
+        "glass-primary rounded-3xl p-6 sm:p-7 transition-all",
         className
       )}
       role="region"
@@ -77,13 +77,13 @@ export default function SkillFitChart({
         <h3 className="font-display text-ink text-lg sm:text-xl font-semibold leading-tight">
           Skill-Fit Analysis
         </h3>
-        <p className="text-sm text-muted mt-1">
+        <p className="text-sm text-ink-secondary mt-1">
           Automated keyword matching across {coverage.listingLinkedJobs} of {coverage.totalTrackedJobs} evaluated opportunities against your declared profile skills
         </p>
       </div>
 
       {/* Unified Summary Deck: Declared Skills + Coverage + Average Fit */}
-      <div className="dashboard-well rounded-xl p-4 sm:p-5 mb-7 sm:mb-8 divide-y divide-border-subtle/80">
+      <div className="glass-well rounded-2xl p-5 sm:p-6 mb-7 sm:mb-8 divide-y divide-border-subtle/70">
         <div
           className={cn(
             "grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8",
@@ -209,24 +209,24 @@ export default function SkillFitChart({
                     }
                   }}
                   className={cn(
-                    "dashboard-panel p-4 sm:p-5 rounded-xl transition-all cursor-pointer select-none hover:border-cyan/45",
-                    isSelected && "border-cyan/70 ring-1 ring-cyan/30"
+                    "glass-card glass-interactive p-5 sm:p-6 rounded-2xl transition-all cursor-pointer select-none",
+                    isSelected && "border-brand/70 ring-1 ring-brand/35"
                   )}
                 >
                   {/* Job Row Header */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 mb-2 border-b border-border-subtle">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 mb-3 border-b border-border-subtle/70">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         <h4 className="font-display text-base sm:text-lg font-semibold text-ink truncate">
                           {job.role}
                         </h4>
-                        <span className="text-muted text-xs sm:text-sm font-sans">•</span>
+                        <span className="text-ink-secondary text-xs sm:text-sm font-sans">•</span>
                         <span className="text-ink-secondary text-sm font-sans font-medium">
                           {job.company}
                         </span>
                         <StatusBadge status={job.status} className="ml-1 text-xs sm:text-sm" />
                       </div>
-                      <p className="text-sm text-muted mt-1">
+                      <p className="text-sm text-ink-secondary mt-1">
                         {job.identifiableSkills.length} recognizable technical requirements
                       </p>
                     </div>
@@ -242,10 +242,10 @@ export default function SkillFitChart({
                     </div>
                   </div>
 
-                  {/* Skills Breakdown Grid */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 pt-3 text-sm">
+                  {/* Skills Breakdown Split (Open Hairline Columns — Zero Nested Gray Boxes) */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-0 md:divide-x divide-border-subtle/60 pt-2 text-sm">
                     {/* 1. Matched Skills */}
-                    <div className="p-3 rounded-lg bg-surface-secondary/50">
+                    <div className="md:pr-5">
                       <div className="flex items-center justify-between mb-1.5">
                         <span className="font-semibold text-ink flex items-center gap-1.5 text-xs sm:text-sm">
                           <svg viewBox="0 0 12 12" className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400 shrink-0" fill="none">
@@ -275,7 +275,7 @@ export default function SkillFitChart({
                     </div>
 
                     {/* 2. Missing Identifiable Skills */}
-                    <div className="p-3 rounded-lg bg-surface-secondary/50">
+                    <div className="md:pl-5 pt-3 md:pt-0 border-t md:border-t-0 border-border-subtle/60">
                       <div className="flex items-center justify-between mb-1.5">
                         <span className="font-semibold text-ink flex items-center gap-1.5 text-xs sm:text-sm">
                           <svg viewBox="0 0 12 12" className="w-3.5 h-3.5 text-red shrink-0" fill="none">

@@ -56,7 +56,7 @@ export default function UpcomingDeadlinesCard({
       role="region"
       aria-labelledby="upcoming-deadlines-title"
       className={cn(
-        "px-5 py-6 sm:px-6 sm:py-7 rounded-xl dashboard-panel flex flex-col justify-between transition-all card-3d",
+        "px-5 py-6 sm:px-6 sm:py-7 rounded-3xl glass-primary flex flex-col justify-between transition-all",
         className
       )}
     >
@@ -168,9 +168,12 @@ export default function UpcomingDeadlinesCard({
         <button
           type="button"
           onClick={() => navigate("/jobsearch")}
-          className="text-[13px] sm:text-sm font-sans font-semibold text-cyan hover:underline cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-[13px] sm:text-sm font-sans font-semibold text-brand hover:underline cursor-pointer"
         >
-          Explore roles →
+          <span>Explore roles</span>
+          <svg className="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M6 3.5 L10.5 8 L6 12.5" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </button>
       </div>
     </div>

@@ -52,7 +52,7 @@ function Modal({
 
   return (
     <div
-      className="fixed inset-0 bg-canvas/80 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-modal-backdrop"
+      className="fixed inset-0 bg-canvas/75 backdrop-blur-md flex items-center justify-center p-4 z-50 animate-modal-backdrop"
       onClick={handleOverlayClick}
       role="presentation"
     >
@@ -60,7 +60,7 @@ function Modal({
         role="dialog"
         aria-modal="true"
         className={cn(
-          'bg-surface border border-border-primary rounded-2xl w-full max-h-[85vh] overflow-y-auto p-5 sm:p-6 shadow-2xl animate-modal-content',
+          'glass-floating rounded-2xl w-full max-h-[85vh] overflow-y-auto p-5 sm:p-6 animate-modal-content',
           sizeClasses[size] || sizeClasses.md,
           className
         )}
@@ -81,10 +81,12 @@ function ModalHeader({ className, children, onClose }) {
         <button
           type="button"
           onClick={onClose}
-          className="text-muted hover:text-ink text-xl leading-none p-1 rounded-lg hover:bg-surface-secondary transition-colors hover:cursor-pointer shrink-0"
+          className="text-ink-secondary hover:text-ink p-1.5 rounded-lg hover:bg-surface-overlay/60 transition-colors hover:cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
           aria-label="Close dialog"
         >
-          ✕
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
         </button>
       )}
     </div>

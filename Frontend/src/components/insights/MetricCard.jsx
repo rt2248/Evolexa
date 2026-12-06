@@ -32,10 +32,10 @@ export default function MetricCard({
   return (
     <div
       className={cn(
-        "rounded-xl flex flex-col justify-between transition-all duration-200 card-3d",
+        "rounded-2xl flex flex-col justify-between transition-all duration-200",
         variant === "well"
-          ? "dashboard-well hover:border-cyan/35"
-          : "dashboard-panel hover:border-cyan/40",
+          ? "glass-well hover:border-brand/35"
+          : "glass-primary glass-interactive",
         compact ? "p-3" : "p-4 sm:p-5",
         className
       )}

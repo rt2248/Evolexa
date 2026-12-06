@@ -31,13 +31,13 @@ const LogoutModal = ({ isOpen, onClose, onConfirm }) => {
             aria-modal="true"
             aria-labelledby="logout-modal-title"
         >
-            {/* Modal Card */}
-            <div className="relative w-full max-w-md p-6 overflow-hidden bg-surface rounded-2xl border border-border-primary shadow-2xl animate-modal-content">
+            {/* Floating Obsidian Glass Modal Card */}
+            <div className="relative w-full max-w-md p-6 overflow-hidden glass-floating rounded-2xl animate-modal-content">
 
                 {/* Close X Button */}
                 <button
                     onClick={onClose}
-                    className="absolute top-4 right-4 p-1.5 rounded-lg text-muted hover:text-ink hover:bg-surface-secondary transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan/40 cursor-pointer"
+                    className="absolute top-4 right-4 p-1.5 rounded-lg text-ink-secondary hover:text-ink hover:bg-surface-overlay/60 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 cursor-pointer"
                     aria-label="Close modal"
                 >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -47,7 +47,7 @@ const LogoutModal = ({ isOpen, onClose, onConfirm }) => {
 
                 {/* Header Icon */}
                 <div className="flex flex-col items-center text-center">
-                    <div className="mb-4 flex items-center justify-center w-14 h-14 rounded-2xl bg-surface-secondary border border-border-primary text-ink">
+                    <div className="mb-4 flex items-center justify-center w-14 h-14 rounded-2xl glass-well text-brand">
                         <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
                         </svg>
@@ -59,7 +59,7 @@ const LogoutModal = ({ isOpen, onClose, onConfirm }) => {
                     </h3>
 
                     {/* Description */}
-                    <p className="mt-2 text-base font-body text-muted leading-relaxed max-w-sm">
+                    <p className="mt-2 text-base font-body text-ink-secondary leading-relaxed max-w-sm">
                         Are you sure you want to end your current session? You will need to log back in to access your applications and dashboard.
                     </p>
                 </div>
@@ -69,7 +69,7 @@ const LogoutModal = ({ isOpen, onClose, onConfirm }) => {
                     <button
                         type="button"
                         onClick={onClose}
-                        className="px-4 py-2.5 rounded-xl bg-surface-secondary border border-border-primary text-ink font-body font-medium text-sm sm:text-base hover:bg-surface-elevated transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan/40 cursor-pointer"
+                        className="px-4 py-2.5 rounded-xl glass-well text-ink font-body font-medium text-sm sm:text-base hover:bg-surface-overlay/60 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 cursor-pointer"
                     >
                         Cancel
                     </button>

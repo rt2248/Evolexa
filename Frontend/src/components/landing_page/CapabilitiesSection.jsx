@@ -12,18 +12,21 @@ const CAPABILITIES = [
     desc: 'Organize applications by stage and keep an upcoming screen or follow-up easy to find.',
     metrics: 'Saved · Applied · Interview · Offer',
     demo: (
-      <div className="surface-metallic-card p-5 rounded-xl space-y-3">
+      <div className="glass-card p-5 rounded-xl space-y-3">
         <div className="flex items-center justify-between text-[13px] font-ui text-ink-muted pb-2 border-b border-white/[0.06]">
           <span>PIPELINE COLUMN: INTERVIEW</span>
           <span className="text-amber-400 font-semibold">INTERVIEW NOTES</span>
         </div>
-        <div className="p-3.5 bg-[#0a0d14] rounded-lg border border-white/[0.08] flex items-center justify-between gap-3">
+        <div className="p-3.5 glass-well rounded-lg flex items-center justify-between gap-3">
           <div>
             <p className="text-sm font-bold text-white">Northstar Labs · Backend Engineer</p>
             <p className="text-sm text-white/60">Application notes and next step</p>
           </div>
-          <span className="px-2.5 py-1 rounded bg-amber-500/10 text-amber-300 font-ui text-[13px] border border-amber-500/20 shrink-0">
-            Advance →
+          <span className="px-2.5 py-1 rounded bg-brand/15 text-brand font-ui text-[13px] border border-brand/30 inline-flex items-center gap-1 shrink-0">
+            <span>Advance</span>
+            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 12h14m-6-6 6 6-6 6" />
+            </svg>
           </span>
         </div>
         <div className="flex items-center justify-between text-[13px] font-ui text-white/50 pt-1">
@@ -41,12 +44,12 @@ const CAPABILITIES = [
     desc: 'Search the available role listings and compare details that matter to your next application.',
     metrics: 'Search roles by title · skills · company',
     demo: (
-      <div className="surface-metallic-card p-5 rounded-xl space-y-3">
+      <div className="glass-card p-5 rounded-xl space-y-3">
         <div className="flex items-center justify-between text-[13px] font-ui text-ink-muted pb-2 border-b border-white/[0.06]">
           <span>SAMPLE ROLE SEARCH</span>
           <span className="text-emerald-400 font-semibold">EXAMPLE RESULT</span>
         </div>
-        <div className="p-3.5 bg-[#0a0d14] rounded-lg border border-white/[0.08] space-y-1.5">
+        <div className="p-3.5 glass-well rounded-lg space-y-1.5">
           <div className="flex items-center justify-between">
             <p className="text-sm font-bold text-white">Meridian Systems · Platform Engineer</p>
             <span className="text-[13px] font-ui text-emerald-400 font-semibold">Location and role details</span>
@@ -68,12 +71,12 @@ const CAPABILITIES = [
     desc: 'Keep the resume details and files you need close to the application you are preparing.',
     metrics: 'Keep resume files with application context',
     demo: (
-      <div className="surface-metallic-card p-5 rounded-xl space-y-3">
+      <div className="glass-card p-5 rounded-xl space-y-3">
         <div className="flex items-center justify-between text-[13px] font-ui text-ink-muted pb-2 border-b border-white/[0.06]">
           <span>DOCUMENT STORAGE PROTOCOL</span>
           <span className="text-cyan-400 font-semibold">RESUME FILE</span>
         </div>
-        <div className="p-3.5 bg-[#0a0d14] rounded-lg border border-white/[0.08] flex items-center justify-between gap-3">
+        <div className="p-3.5 glass-well rounded-lg flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-8 h-8 rounded bg-white/[0.08] text-white font-technical text-[13px] font-bold flex items-center justify-center shrink-0 border border-white/10">
               PDF
@@ -102,12 +105,12 @@ const CAPABILITIES = [
     desc: 'Keep recruiter details, referral context, and follow-up notes alongside the relevant application.',
     metrics: 'Contact notes · Follow-up reminders',
     demo: (
-      <div className="surface-metallic-card p-5 rounded-xl space-y-3">
+      <div className="glass-card p-5 rounded-xl space-y-3">
         <div className="flex items-center justify-between text-[13px] font-ui text-ink-muted pb-2 border-b border-white/[0.06]">
           <span>THREAD: LINEAR CORE PLATFORM</span>
           <span className="text-white font-semibold">CONTACT LOGGED</span>
         </div>
-        <div className="p-3.5 bg-[#0a0d14] rounded-lg border border-white/[0.08] space-y-1.5">
+        <div className="p-3.5 glass-well rounded-lg space-y-1.5">
           <p className="text-sm font-bold text-white">Recruiting contact · Example role</p>
           <p className="text-sm text-white/60">Follow-up confirmed for Mon 9:00 AM PST debrief</p>
         </div>
@@ -205,13 +208,13 @@ export default function CapabilitiesSection({ theme = 'dark' }) {
                   onClick={() => handleSelectCap(cap.id)}
                   className={`w-full text-left p-5 rounded-xl transition-all relative overflow-hidden ${
                     isActive
-                      ? 'surface-metallic-card border-white/20 shadow-xl'
-                      : 'bg-[#0d1118] text-ink-secondary hover:bg-[#121722] border border-white/[0.04]'
+                      ? 'glass-elevated border-brand/35 shadow-xl'
+                      : 'glass-primary opacity-80 hover:opacity-100 text-ink-secondary'
                   }`}
                 >
                   {/* Active Indicator Bar */}
                   {isActive && (
-                    <div className="absolute top-0 bottom-0 left-0 w-1 bg-gradient-to-b from-white via-slate-300 to-emerald-400" />
+                    <div className="absolute top-0 bottom-0 left-0 w-1 bg-gradient-to-b from-brand via-cyan to-green" />
                   )}
 
                   <div className="flex items-center justify-between mb-1.5">
@@ -241,20 +244,20 @@ export default function CapabilitiesSection({ theme = 'dark' }) {
           <div className="lg:col-span-7 space-y-6">
             
             {/* Telemetry Instrument Header Card */}
-            <div data-ui className="surface-metallic-panel rounded-2xl overflow-hidden relative bg-[#0a0d14]">
-              <div className="h-44 sm:h-52 w-full relative overflow-hidden bg-[#090c12]">
+            <div data-ui className="glass-elevated rounded-2xl overflow-hidden relative">
+              <div className="h-44 sm:h-52 w-full relative overflow-hidden bg-surface-secondary/50">
                 <img
                   src={theme === 'light' ? applicationJourneyLight : applicationJourney}
                   alt="Illustrated application journey from saved role through interview and follow-up"
                   className="capability-journey-image w-full h-full object-cover opacity-75 mix-blend-screen scale-105"
                   loading="lazy"
                 />
-                <div className="capability-journey-overlay absolute inset-0 bg-gradient-to-t from-[#0e121a] via-[#0e121a]/40 to-transparent" />
+                <div className="capability-journey-overlay absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
                 
                 {/* Real-time Telemetry Tag */}
-                <div className="capability-telemetry-tag absolute top-3 left-4 right-4 flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-black/45 backdrop-blur-md border border-white/[0.08] text-[12px] sm:text-[13px] font-ui text-white/90 z-10 shadow-sm">
+                <div className="capability-telemetry-tag absolute top-3 left-4 right-4 flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-black/55 backdrop-blur-md border border-white/[0.10] text-[12px] sm:text-[13px] font-ui text-white/90 z-10 shadow-sm">
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
                     <span>PREVIEW: <span className="font-technical font-medium">{activeCap.code}</span></span>
                   </div>
                   <span className="text-white/60 truncate">{activeCap.metrics}</span>
@@ -271,12 +274,12 @@ export default function CapabilitiesSection({ theme = 'dark' }) {
               </div>
 
               {/* Dynamic Interactive Demo Body */}
-              <div ref={demoRef} className="p-6 bg-[#0e121a]">
+              <div ref={demoRef} className="p-6">
                 {activeCap.demo}
               </div>
 
               {/* Card Footer Telemetry */}
-              <div className="px-6 py-3.5 bg-surface-secondary/70 border-t border-white/[0.06] flex items-center justify-between text-[13px] font-ui text-white/50">
+              <div className="px-6 py-3.5 glass-well border-x-0 border-b-0 rounded-none flex items-center justify-between text-[13px] font-ui text-ink-secondary">
                 <span>EXAMPLE PRODUCT PREVIEW</span>
                 <span>EXPLORE THE APPLICATION</span>
               </div>

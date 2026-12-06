@@ -128,7 +128,7 @@ export default function Insights() {
             </svg>
             <span className="hidden sm:inline">Refresh</span>
           </Button>
-          <ThemeToggleButton />
+          <ThemeToggleButton className="hidden md:inline-flex" />
         </div>
       </div>
 
@@ -173,32 +173,34 @@ export default function Insights() {
       {!isLoading && !error && (
         <div className="space-y-10 sm:space-y-12">
           {/* Career Strategist AI Callout */}
-          <div className="dashboard-panel-focal border-l-[3px] border-l-cyan rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6">
-            <div className="flex items-start gap-3.5 min-w-0">
-              <svg
-                viewBox="0 0 24 24"
-                className="w-5 h-5 text-cyan shrink-0 mt-1"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.85"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="9.5" />
-                <polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2" fill="currentColor" fillOpacity="0.18" />
-              </svg>
+          <div className="glass-elevated rounded-3xl p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6 relative overflow-hidden">
+            <div className="flex items-start gap-4 min-w-0">
+              <div className="w-10 h-10 rounded-2xl glass-well flex items-center justify-center text-brand shrink-0 mt-0.5">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.85"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9.5" />
+                  <polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2" fill="currentColor" fillOpacity="0.18" />
+                </svg>
+              </div>
               <div className="space-y-1.5 min-w-0">
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                  <h3 className="font-display font-semibold text-base sm:text-lg text-ink">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <h3 className="font-display font-bold text-lg sm:text-xl text-ink tracking-tight">
                     Evolexa Career Strategist
                   </h3>
-                  <span className="text-[13px] font-mono font-bold uppercase tracking-wider text-cyan whitespace-nowrap">
-                    AI Diagnosis
+                  <span className="font-editorial italic text-sm sm:text-base text-brand">
+                    Evidence-grounded pipeline diagnosis
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed max-w-2xl">
-                  Generate an evidence-grounded strategic assessment combining your active pipeline metrics with profile skills to uncover bottlenecks and prioritized next actions.
+                  Combine active stage conversion metrics with your declared technical stack to uncover bottlenecks and prioritized next moves.
                 </p>
               </div>
             </div>
@@ -206,7 +208,7 @@ export default function Insights() {
               variant="primary"
               size="sm"
               onClick={() => navigate("/career-strategist")}
-              className="shrink-0 text-xs font-semibold px-4 py-2 inline-flex items-center gap-1.5"
+              className="shrink-0 text-xs font-semibold px-4 py-2.5 rounded-xl inline-flex items-center gap-1.5"
             >
               <span>Launch Career Strategist</span>
               <svg viewBox="0 0 16 16" className="w-3.5 h-3.5 shrink-0" fill="none" aria-hidden="true">
@@ -215,69 +217,32 @@ export default function Insights() {
             </Button>
           </div>
 
-          {/* 2. Overview Metrics (Pipeline Journey, Summary Metrics Strip & Current Snapshot) */}
-          <section aria-labelledby="kpi-metrics-heading">
+          {/* 2. Overview Metrics (Unified Asymmetric Glass Telemetry Ribbon + Live State Bar) */}
+          <section aria-labelledby="kpi-metrics-heading" className="space-y-4">
             <h2 id="kpi-metrics-heading" className="sr-only">
               Application Overview Metrics
             </h2>
 
-            {/* Reused Dashboard Pipeline Journey & 4-Block Summary Metric Strip */}
-            <div className="mb-10 sm:mb-12">
+            <DashboardMetricStrip
+              statusCounts={statusCounts}
+              summary={summary}
+            />
 
-              <DashboardMetricStrip
-                statusCounts={statusCounts}
-                summary={summary}
-              />
-            </div>
-
-            {/* Snapshot Metrics (Current pipeline state) */}
-            <div>
-              <div className="text-sm sm:text-base font-sans font-bold text-amber-600 dark:text-amber uppercase tracking-wider mb-4 sm:mb-4.5 flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber shrink-0" aria-hidden="true" />
-                Current Pipeline State
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 rounded-2xl glass-well text-xs sm:text-sm">
+              <div className="flex items-center gap-2 font-sans font-semibold text-ink">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand shrink-0" aria-hidden="true" />
+                <span>Live Stage Distribution:</span>
               </div>
-              <div className="dashboard-workspace-deck rounded-xl grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border-subtle/80">
-                {[
-                  {
-                    label: "Active in Pipeline",
-                    value: snapshotMetrics.activeInPipeline,
-                    description: "Applied, OA & Interview",
-                    indicatorColor: "bg-cyan",
-                    valueColor: "text-ink",
-                  },
-                  {
-                    label: "Interviews in Progress",
-                    value: snapshotMetrics.interviewsInProgress,
-                    description: "Active interview rounds",
-                    indicatorColor: "bg-amber-400 dark:bg-yellow-400",
-                    valueColor: "text-amber-500 dark:text-yellow-400",
-                  },
-                  {
-                    label: "Pending Offers",
-                    value: snapshotMetrics.pendingOffers,
-                    description: "Awaiting decision",
-                    indicatorColor: "bg-emerald-500",
-                    valueColor: "text-emerald-600 dark:text-emerald-400",
-                  },
-                ].map((metric) => (
-                  <div key={metric.label} className="p-4 sm:p-5 flex flex-col justify-between">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-sans font-semibold text-ink leading-tight text-base sm:text-lg">
-                        {metric.label}
-                      </span>
-                      <span
-                        className={cn("w-2 h-2 rounded-full shrink-0", metric.indicatorColor)}
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <p className={cn("font-mono font-bold text-3xl sm:text-4xl mt-1.5", metric.valueColor)}>
-                      {metric.value}
-                    </p>
-                    <p className="text-muted font-sans text-xs sm:text-sm mt-1 leading-normal">
-                      {metric.description}
-                    </p>
-                  </div>
-                ))}
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5 font-mono">
+                <span className="text-ink-secondary">
+                  Active in Pipeline <strong className="text-cyan ml-1">{snapshotMetrics.activeInPipeline}</strong>
+                </span>
+                <span className="text-ink-secondary">
+                  Interviews <strong className="text-brand ml-1">{snapshotMetrics.interviewsInProgress}</strong>
+                </span>
+                <span className="text-ink-secondary">
+                  Pending Offers <strong className="text-green ml-1">{snapshotMetrics.pendingOffers}</strong>
+                </span>
               </div>
             </div>
           </section>
@@ -322,24 +287,24 @@ export default function Insights() {
             />
           </section>
 
-          {/* 5. Recommendations & Stale Application Follow-ups */}
+          {/* 5. Recommendations & Stale Application Follow-ups (Unified Glass Split Ledger) */}
           <section
             aria-labelledby="recommendations-heading"
-            className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8"
+            className="glass-primary rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-border-subtle/60"
           >
-            {/* Rule-Based Recommendations */}
-            <div className="dashboard-panel rounded-xl p-5 sm:p-6 flex flex-col card-3d">
+            {/* Rule-Based Recommendations (Left 6 Cols) */}
+            <div className="lg:col-span-6 p-6 sm:p-7 flex flex-col">
               <div className="flex items-center justify-between mb-5 sm:mb-6">
                 <h3 id="recommendations-heading" className="font-display text-ink text-lg sm:text-xl font-semibold leading-tight">
                   Smart Recommendations
                 </h3>
-                <span className="text-xs sm:text-sm text-muted">
-                  {ruleBasedInsights.length} {ruleBasedInsights.length === 1 ? "rule-based signal" : "rule-based signals"}
+                <span className="text-xs sm:text-sm text-ink-secondary">
+                  {ruleBasedInsights.length} {ruleBasedInsights.length === 1 ? "signal" : "signals"}
                 </span>
               </div>
 
               {ruleBasedInsights.length > 0 ? (
-                <div className="space-y-3 flex-1" role="list" aria-label="Recommendations list">
+                <div className="divide-y divide-border-subtle/60 flex-1" role="list" aria-label="Recommendations list">
                   {ruleBasedInsights.map((rec) => {
                     const isWarning = rec.type === "warning";
                     const isPositive = rec.type === "positive";
@@ -349,22 +314,22 @@ export default function Insights() {
                         key={rec.id}
                         role="listitem"
                         className={cn(
-                          "rounded-r-lg border-l-[3px] p-3.5 sm:p-4 transition-all text-sm",
+                          "py-4 first:pt-1 last:pb-1 pl-4 border-l-2 transition-all text-sm",
                           isWarning
-                            ? "border-l-amber bg-amber-500/[0.08] text-ink"
+                            ? "border-l-brand text-ink"
                             : isPositive
-                            ? "border-l-emerald-500 bg-emerald-500/[0.08] text-ink"
-                            : "border-l-cyan bg-surface-secondary/60 text-ink-secondary"
+                            ? "border-l-green text-ink"
+                            : "border-l-cyan text-ink-secondary"
                         )}
                       >
-                        <div className="flex items-center gap-2.5 mb-1.5">
+                        <div className="flex items-center gap-2.5 mb-1">
                           <span
                             className={cn(
                               "w-2 h-2 rounded-full shrink-0",
                               isWarning
-                                ? "bg-amber"
+                                ? "bg-brand"
                                 : isPositive
-                                ? "bg-emerald-500"
+                                ? "bg-green"
                                 : "bg-cyan"
                             )}
                             aria-hidden="true"
@@ -373,7 +338,7 @@ export default function Insights() {
                             {rec.title}
                           </span>
                         </div>
-                        <p className="text-muted text-xs sm:text-sm leading-relaxed pl-4.5">
+                        <p className="text-ink-secondary text-xs sm:text-sm leading-relaxed pl-4.5">
                           {rec.message}
                         </p>
                       </div>
@@ -382,13 +347,13 @@ export default function Insights() {
                 </div>
               ) : (
                 <div className="p-8 text-center my-auto">
-                  <p className="text-sm text-muted">No pending recommendations at this time.</p>
+                  <p className="text-sm text-ink-secondary">No pending recommendations at this time.</p>
                 </div>
               )}
             </div>
 
-            {/* Stale Application Alerts */}
-            <div className="dashboard-panel rounded-xl p-5 sm:p-6 flex flex-col card-3d">
+            {/* Stale Application Alerts (Right 6 Cols) */}
+            <div className="lg:col-span-6 p-6 sm:p-7 flex flex-col">
               <div className="flex items-center justify-between gap-3 mb-2.5">
                 <div className="flex items-center gap-2.5 flex-wrap">
                   <h3 className="font-display text-ink text-lg sm:text-xl font-semibold leading-tight">

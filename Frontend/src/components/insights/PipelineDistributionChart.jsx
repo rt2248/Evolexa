@@ -1,7 +1,29 @@
 import React, { useState, useMemo, useRef } from "react";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
+import useAppTheme from "../../hooks/useAppTheme";
 import { cn } from "../../utils/cn";
 import EmptyStateVisual from "./EmptyStateVisual";
+
+const STAGE_THEME_COLORS = {
+  dark: {
+    saved: "#A1A7B0",
+    applied: "#76D9F5",
+    oa: "#FDE047",
+    interview: "#F05B61",
+    offer: "#FDE047",
+    accepted: "#36C98F",
+    rejected: "#F05B61",
+  },
+  light: {
+    saved: "#68717D",
+    applied: "#087FAD",
+    oa: "#946B00",
+    interview: "#D63F49",
+    offer: "#946B00",
+    accepted: "#14875F",
+    rejected: "#D63F49",
+  },
+};
 
 /**
  * Stage visual meta mapping colors, accessible symbols, and semantic tags
@@ -9,17 +31,17 @@ import EmptyStateVisual from "./EmptyStateVisual";
 const STAGE_META = {
   saved: {
     label: "Saved",
-    barColor: "bg-slate-500 dark:bg-slate-400",
-    color: "#64748b",
-    textColor: "text-slate-400",
-    accentBorder: "border-slate-500/40",
+    barColor: "bg-ink-secondary",
+    color: "#A1A7B0",
+    textColor: "text-ink-secondary",
+    accentBorder: "border-ink-secondary/40",
     shape: "circle",
     isClosed: false,
   },
   applied: {
     label: "Applied",
     barColor: "bg-cyan",
-    color: "#06b6d4",
+    color: "#76D9F5",
     textColor: "text-cyan",
     accentBorder: "border-cyan/50",
     shape: "triangle",
@@ -27,44 +49,44 @@ const STAGE_META = {
   },
   oa: {
     label: "Online Assessment",
-    barColor: "bg-amber",
-    color: "#f59e0b",
-    textColor: "text-amber",
-    accentBorder: "border-amber/50",
+    barColor: "bg-brand",
+    color: "#FDE047",
+    textColor: "text-brand",
+    accentBorder: "border-brand/50",
     shape: "square",
     isClosed: false,
   },
   interview: {
     label: "Interview",
-    barColor: "bg-amber-400 dark:bg-yellow-400",
-    color: "#fbbf24",
-    textColor: "text-amber-500 dark:text-yellow-400",
-    accentBorder: "border-amber-400/50 dark:border-yellow-400/50",
+    barColor: "bg-red",
+    color: "#F05B61",
+    textColor: "text-red",
+    accentBorder: "border-red/50",
     shape: "diamond",
     isClosed: false,
   },
   offer: {
     label: "Offer",
-    barColor: "bg-emerald-500 dark:bg-emerald-400",
-    color: "#10b981",
-    textColor: "text-emerald-600 dark:text-emerald-400",
-    accentBorder: "border-emerald-500/50",
+    barColor: "bg-brand",
+    color: "#FDE047",
+    textColor: "text-brand",
+    accentBorder: "border-brand/50",
     shape: "star",
     isClosed: false,
   },
   accepted: {
     label: "Accepted",
-    barColor: "bg-emerald-600 dark:bg-emerald-400",
-    color: "#059669",
-    textColor: "text-emerald-600 dark:text-emerald-400",
-    accentBorder: "border-emerald-600/50",
+    barColor: "bg-green",
+    color: "#36C98F",
+    textColor: "text-green",
+    accentBorder: "border-green/50",
     shape: "check",
     isClosed: true,
   },
   rejected: {
     label: "Rejected",
     barColor: "bg-red",
-    color: "#ef4444",
+    color: "#F05B61",
     textColor: "text-red",
     accentBorder: "border-red/50",
     shape: "cross",
@@ -139,7 +161,7 @@ function CustomPieTooltip({ active, payload, snapshotTotal }) {
       : "0.0";
 
   return (
-    <div className="bg-surface-elevated/95 backdrop-blur-md border border-border-primary rounded-xl p-3 shadow-xl w-[236px] text-sm pointer-events-none transition-all select-none">
+    <div className="glass-floating rounded-xl p-3 w-[236px] text-sm pointer-events-none transition-all select-none">
       <div className="flex items-center justify-between gap-1.5 pb-1.5 mb-1.5 border-b border-border-subtle">
         <span className="font-display font-semibold text-ink text-sm flex items-center gap-1.5 truncate">
           <StageShapeIcon shape={meta.shape} className={meta.textColor} />
@@ -263,6 +285,8 @@ export default function PipelineDistributionChart({
   showDetails = false,
   className,
 }) {
+  const { theme } = useAppTheme();
+  const themePalette = STAGE_THEME_COLORS[theme === "light" ? "light" : "dark"];
   const [internalSelectedStageKey, setInternalSelectedStageKey] = useState(null);
   const selectedStageKey =
     externalSelectedStageKey !== undefined ? externalSelectedStageKey : internalSelectedStageKey;
@@ -405,14 +429,15 @@ export default function PipelineDistributionChart({
               {pieSlices.map((entry) => {
                 const isSelected = selectedStageKey === entry.status;
                 const isDimmed = selectedStageKey && !isSelected;
+                const sliceFill = themePalette[entry.status] || entry.color;
 
                 return (
                   <Cell
                     key={`pie-cell-${entry.status}`}
-                    fill={entry.color}
+                    fill={sliceFill}
                     stroke={
                       isSelected
-                        ? "#ffffff"
+                        ? "hsl(var(--text-primary))"
                         : "hsl(var(--surface-primary))"
                     }
                     strokeWidth={isSelected ? 2.5 : 1.5}

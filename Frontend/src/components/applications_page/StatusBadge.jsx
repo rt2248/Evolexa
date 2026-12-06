@@ -3,25 +3,25 @@ import { STATUS_META } from "../../constants/jobStatus";
 import { cn } from "../../utils/cn";
 
 const STATUS_TEXT_COLORS = {
-    saved: "text-muted",
+    saved: "text-ink-secondary",
     applied: "text-cyan",
-    oa: "text-amber",
+    oa: "text-brand",
     interview: "text-red",
-    offer: "text-yellow",
+    offer: "text-brand",
     accepted: "text-green",
     rejected: "text-red",
-    muted: "text-muted",
+    muted: "text-ink-secondary",
 };
 
 const STATUS_DOT_COLORS = {
-    saved: "bg-slate-400",
+    saved: "bg-ink-secondary",
     applied: "bg-cyan",
-    oa: "bg-amber",
+    oa: "bg-brand",
     interview: "bg-red",
-    offer: "bg-yellow",
+    offer: "bg-brand",
     accepted: "bg-green",
     rejected: "bg-red",
-    muted: "bg-slate-400",
+    muted: "bg-ink-secondary",
 };
 
 function StatusBadge({ status, className }) {

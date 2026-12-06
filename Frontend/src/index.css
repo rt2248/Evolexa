@@ -1,7 +1,74 @@
-@import "@fontsource-variable/geist";
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+/* ==========================================================================
+   Evolexa Local Repository Fonts Suite (Zero External Dependencies)
+   ========================================================================== */
+@font-face {
+  font-family: 'Andika';
+  src: url('./assets/fonts/Andika/Andika-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Andika';
+  src: url('./assets/fonts/Andika/Andika-Bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Andika';
+  src: url('./assets/fonts/Andika/Andika-Italic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Andika';
+  src: url('./assets/fonts/Andika/Andika-BoldItalic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
 
-/* Evolexa Local Repository Fonts */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('./assets/fonts/Bricolage_Grotesque/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('./assets/fonts/Playfair_Display/PlayfairDisplay-VariableFont_wght.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('./assets/fonts/Playfair_Display/PlayfairDisplay-Italic-VariableFont_wght.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('./assets/fonts/JetBrains_Mono/JetBrainsMono-VariableFont_wght.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('./assets/fonts/JetBrains_Mono/JetBrainsMono-Italic-VariableFont_wght.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+/* Backward-Compatible Font Aliases */
 @font-face {
   font-family: 'Evolexa Andika';
   src: url('./assets/fonts/Andika/Andika-Regular.ttf') format('truetype');
@@ -38,38 +105,67 @@
 
 @layer base {
   :root {
-    /* Background & Canvas Tokens (Refined Obsidian & Metallic Slate - Dark Theme) */
-    --canvas: 225 38% 3%;           /* #05070b - Deep obsidian ground */
-    --canvas-subtle: 222 30% 5%;    /* #080c14 - Dark graphite backdrop */
+    /* ======================================================================
+       EVOLEXA OBSIDIAN GLASS — DARK THEME TOKENS (AUTHORITATIVE)
+       ====================================================================== */
+    --canvas: 0 0% 0%;                /* #000000 - Pure Black Root Canvas */
+    --canvas-subtle: 218 16% 6%;      /* #0D0F13 - Subtle backdrop layer */
 
-    /* Surface Tokens (Brushed Titanium, Slate & Metallic Panels) */
-    --surface-primary: 220 33% 6%;  /* #0a0d14 - Brushed metallic card surface */
-    --surface-secondary: 222 28% 8%;/* #0d1119 - Secondary structured containers */
-    --surface-elevated: 220 25% 12%; /* #121722 - Elevated cards and flyouts */
-    --surface-overlay: 220 22% 16%;  /* #1a2130 - Hover and active pressed states */
+    /* Surface Tokens (Charcoal Obsidian Foundations) */
+    --surface-primary: 218 16% 10%;   /* #15181D - Primary Glass Base */
+    --surface-secondary: 218 17% 12%; /* #1A1E24 - Secondary Well Base */
+    --surface-elevated: 217 17% 15%;  /* #20252D - Elevated Glass Base */
+    --surface-overlay: 217 16% 19%;   /* #292F38 - Interactive Hover Base */
 
-    /* Text Tokens (Crisp White & Silver Hierarchy) */
-    --text-primary: 0 0% 100%;      /* #ffffff - Pure crisp white text */
-    --text-secondary: 218 15% 82%;  /* #cbd5e1 - Silver-grey subtitles and metadata */
-    --text-muted: 218 12% 62%;      /* #94a3b8 - Technical labels, placeholders */
-    --text-disabled: 218 10% 42%;   /* #5f6b7c - Inactive status indicators */
+    /* Typography Hierarchy */
+    --text-primary: 0 0% 96%;         /* #F5F5F5 - High-clarity primary ink */
+    --text-secondary: 216 9% 66%;     /* #A1A7B0 - Secondary metadata & subtitles */
+    --text-muted: 213 9% 49%;         /* #737D89 - Captions, timestamps & placeholders */
+    --text-disabled: 215 11% 34%;     /* #4D5560 - Disabled controls */
 
-    /* Border & Divider Tokens (Refined Ink-Slate Borders - Dark Theme) */
-    --border-primary: 218 22% 38%;  /* #4c5b76 - Prominent, ink-inspired metallic slate card borders */
-    --border-subtle: 218 18% 29%;   /* #3d4757 - Defined dividers, table rows & inner frames */
-    --border-accent: 188 86% 53%;   /* #22d3ee - Cyan active focus rings & selected borders */
+    /* Hairline & Specular Glass Borders */
+    --border-primary: 217 15% 24%;    /* #343B46 - Primary glass edge */
+    --border-subtle: 218 15% 18%;     /* #272D35 - Interior divider lines */
+    --border-accent: 50 98% 64%;      /* #FDE047 - Solar active focus edge */
 
-    /* Brand & Accent Tokens */
-    --brand-indigo: 239 84% 67%;      /* #6366f1 */
-    --brand-indigo-light: 239 84% 74%;/* #818cf8 */
-    --brand-cyan: 188 86% 53%;        /* #22d3ee - Secondary cyan accent */
+    /* Brand & Semantic Palette */
+    --brand-primary: 50 98% 64%;      /* #FDE047 - Electric Yellow */
+    --btn-primary-text: 0 0% 0%;      /* #000000 - High-contrast button ink */
+    --brand-info: 193 86% 71%;        /* #76D9F5 - Cyan Information */
+    --brand-cyan: 193 86% 71%;        /* Alias for legacy cyan utilities */
+    --brand-success: 156 58% 50%;     /* #36C98F - Emerald Success */
+    --brand-danger: 358 83% 65%;      /* #F05B61 - Coral Danger */
+    --brand-warning: 50 98% 64%;      /* #FDE047 - Solar Warning */
+    --brand-indigo: 193 86% 71%;      /* Harmonized to Information Cyan */
+    --brand-indigo-light: 193 86% 80%;
 
-    /* Domain Job Application Status Colors */
-    --status-wishlist: 218 12% 62%; /* Silver-slate - Saved / Wishlist items */
-    --status-applied: 188 86% 53%;  /* Cyan - Submitted applications */
-    --status-interview: 38 92% 50%; /* Amber - Active interviews scheduled */
-    --status-offer: 160 84% 39%;    /* Emerald - Job offer received */
-    --status-rejected: 350 89% 60%; /* Rose/Red - Rejected / Closed applications */
+    /* Domain Application Status Tokens */
+    --status-wishlist: 216 9% 66%;    /* #A1A7B0 - Saved */
+    --status-applied: 193 86% 71%;    /* #76D9F5 - Applied */
+    --status-oa: 50 98% 64%;          /* #FDE047 - Online Assessment */
+    --status-interview: 358 83% 65%;  /* #F05B61 - Interview */
+    --status-offer: 50 98% 64%;       /* #FDE047 - Offer */
+    --status-accepted: 156 58% 50%;   /* #36C98F - Accepted */
+    --status-rejected: 358 83% 65%;   /* #F05B61 - Rejected */
+
+    /* Obsidian Glass Surface Recipes (Dark) — High-translucency glass with luminous edges */
+    --glass-primary-bg: rgba(21, 24, 29, 0.50);
+    --glass-elevated-bg: rgba(32, 37, 45, 0.60);
+    --glass-floating-bg: rgba(21, 24, 29, 0.76);
+    --glass-well-bg: rgba(21, 24, 29, 0.34);
+    --glass-card-bg: rgba(32, 37, 45, 0.44);
+    --glass-card-hover-bg: rgba(39, 45, 55, 0.66);
+    --glass-border: rgba(255, 255, 255, 0.11);
+    --glass-border-top: rgba(255, 255, 255, 0.24);
+    --glass-border-bottom: rgba(255, 255, 255, 0.05);
+    --glass-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.015) 45%, rgba(255, 255, 255, 0.03) 100%);
+    --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.14), inset 1px 0 0 0 rgba(255, 255, 255, 0.05);
+    --glass-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.65);
+    --glass-elevated-shadow: 0 18px 46px -12px rgba(0, 0, 0, 0.78);
+    --glass-floating-shadow: 0 26px 64px -14px rgba(0, 0, 0, 0.88);
+    --glass-blur-primary: 22px;
+    --glass-blur-elevated: 26px;
+    --glass-blur-floating: 34px;
 
     /* Motion Tokens */
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -77,42 +173,70 @@
     --t-press: 140ms;
     --t-hover: 180ms;
     --t-reveal: 600ms;
+    color-scheme: dark;
   }
 
   [data-theme='light'],
   .light {
-    /* Background & Canvas Tokens (Soft slate & neutral ground - Light Theme) */
-    --canvas: 208 100% 98%;           /* #f5faff - Soft slate/blue ground */
-    --canvas-subtle: 210 50% 95%;    /* #eaf4fc - Muted light backdrop */
+    /* ======================================================================
+       EVOLEXA SOLAR FROST GLASS — LIGHT THEME TOKENS (AUTHORITATIVE)
+       ====================================================================== */
+    --canvas: 220 18% 97%;            /* #F5F6F8 - Warm Light Root Canvas */
+    --canvas-subtle: 214 23% 94%;     /* #ECEFF3 - Subtle backdrop layer */
 
-    /* Surface Tokens (Crisp white panels and differentiated slate cards) */
-    --surface-primary: 0 0% 100%;     /* #ffffff - Pure crisp white primary surface */
-    --surface-secondary: 206 50% 97%;/* #edf5fb - Secondary structured containers */
-    --surface-elevated: 206 45% 93%; /* #e1eef8 - Elevated cards, dropdowns, popovers */
-    --surface-overlay: 208 40% 88%;  /* #d2e4f2 - Hover and active pressed states */
+    /* Surface Tokens */
+    --surface-primary: 0 0% 100%;     /* #FFFFFF - Primary Glass Base */
+    --surface-secondary: 214 23% 94%; /* #ECEFF3 - Secondary Well Base */
+    --surface-elevated: 214 23% 94%;  /* #ECEFF3 - Elevated Glass Base */
+    --surface-overlay: 215 24% 90%;   /* #E0E5EC - Hover State Base */
 
-    /* Text Tokens (Deep Navy & Slate Hierarchy) */
-    --text-primary: 214 74% 8%;      /* #0b1d2d - Crisp dark text */
-    --text-secondary: 214 28% 34%;   /* #3e566d - Slate secondary text */
-    --text-muted: 214 20% 48%;       /* #627b92 - Placeholders, labels */
-    --text-disabled: 214 15% 65%;    /* #96a9bb - Inactive indicators */
+    /* Typography Hierarchy */
+    --text-primary: 223 13% 10%;      /* #17191E - Crisp Charcoal Primary Text */
+    --text-secondary: 214 9% 45%;     /* #68717D - Readable Slate Secondary Text */
+    --text-muted: 215 10% 58%;        /* #89929F - Subtle non-text / placeholders */
+    --text-disabled: 215 12% 72%;     /* #B0B8C2 - Inactive controls */
 
-    /* Border & Divider Tokens (Clearly Defined Medium-Contrast Slate Borders) */
-    --border-primary: 214 26% 64%;  /* #89a2bc - Prominent, clean medium-contrast slate card borders */
-    --border-subtle: 214 24% 73%;   /* #a4b7ca - Defined inner dividers and sub-frames (#B0BECF to #A5B5C9 range) */
-    --border-accent: 199 89% 42%;    /* Cyan/Blue focus indicator */
+    /* Hairline & Specular Glass Borders */
+    --border-primary: 216 24% 88%;    /* #D8DEE7 - Primary frost edge */
+    --border-subtle: 215 24% 91%;     /* #E3E8EF - Interior hairline dividers */
+    --border-accent: 43 100% 29%;     /* #946B00 - Warm Solar Gold Focus */
 
-    /* Brand & Accent Tokens */
-    --brand-indigo: 239 65% 55%;
-    --brand-indigo-light: 239 65% 45%;
-    --brand-cyan: 199 89% 42%;        /* High-contrast cyan in light mode */
+    /* Brand & Semantic Palette */
+    --brand-primary: 43 100% 29%;     /* #946B00 - Warm Solar Gold */
+    --btn-primary-text: 0 0% 100%;    /* #FFFFFF - Crisp AA White Ink */
+    --brand-info: 197 91% 35%;        /* #087FAD - High-Contrast Info Cyan */
+    --brand-cyan: 197 91% 35%;
+    --brand-success: 159 74% 30%;     /* #14875F - Emerald Success */
+    --brand-danger: 356 65% 54%;      /* #D63F49 - Crimson Danger */
+    --brand-warning: 43 100% 29%;     /* #946B00 - Solar Warning */
+    --brand-indigo: 197 91% 35%;
+    --brand-indigo-light: 197 91% 45%;
 
-    /* Status Colors */
-    --status-wishlist: 214 20% 48%;
-    --status-applied: 199 89% 42%;
-    --status-interview: 36 95% 40%;   /* Darker amber for contrast */
-    --status-offer: 160 84% 32%;      /* Darker emerald for contrast */
-    --status-rejected: 350 75% 50%;
+    /* Domain Application Status Tokens */
+    --status-wishlist: 214 9% 45%;    /* #68717D - Saved */
+    --status-applied: 197 91% 35%;    /* #087FAD - Applied */
+    --status-oa: 43 100% 29%;         /* #946B00 - Online Assessment */
+    --status-interview: 356 65% 54%;  /* #D63F49 - Interview */
+    --status-offer: 43 100% 29%;      /* #946B00 - Offer */
+    --status-accepted: 159 74% 30%;   /* #14875F - Accepted */
+    --status-rejected: 356 65% 54%;   /* #D63F49 - Rejected */
+
+    /* Obsidian Frost Glass Surface Recipes (Light) */
+    --glass-primary-bg: rgba(255, 255, 255, 0.62);
+    --glass-elevated-bg: rgba(255, 255, 255, 0.78);
+    --glass-floating-bg: rgba(255, 255, 255, 0.86);
+    --glass-well-bg: rgba(236, 239, 243, 0.54);
+    --glass-card-bg: rgba(255, 255, 255, 0.68);
+    --glass-card-hover-bg: rgba(255, 255, 255, 0.92);
+    --glass-border: rgba(216, 222, 231, 0.88);
+    --glass-border-top: rgba(255, 255, 255, 1);
+    --glass-border-bottom: rgba(185, 196, 210, 0.55);
+    --glass-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.60) 0%, rgba(255, 255, 255, 0.14) 48%, rgba(236, 239, 243, 0.25) 100%);
+    --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.98), inset 1px 0 0 0 rgba(255, 255, 255, 0.65);
+    --glass-shadow: 0 8px 26px -6px rgba(23, 25, 30, 0.06), 0 1px 3px 0 rgba(23, 25, 30, 0.04);
+    --glass-elevated-shadow: 0 14px 34px -8px rgba(23, 25, 30, 0.09), 0 2px 5px 0 rgba(23, 25, 30, 0.04);
+    --glass-floating-shadow: 0 24px 52px -12px rgba(23, 25, 30, 0.14), 0 4px 10px -2px rgba(23, 25, 30, 0.06);
+    color-scheme: light;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -140,19 +264,28 @@
   }
 
   body {
-    font-family: 'Evolexa Andika', 'Geist Variable', 'Inter', sans-serif;
+    font-family: 'Andika', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: hsl(var(--canvas));
     color: hsl(var(--text-primary));
     overflow-x: hidden;
   }
 
+  .font-sans,
+  .font-body {
+    font-family: 'Andika', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
   .font-display {
-    font-family: 'Evolexa Bricolage', 'Geist Variable', sans-serif;
+    font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .font-editorial {
+    font-family: 'Playfair Display', Georgia, serif;
   }
 
   .font-mono,
   .font-technical {
-    font-family: 'Evolexa Mono', 'JetBrains Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
   }
 }
 
@@ -264,91 +397,81 @@
     border-color: hsl(var(--border-subtle));
   }
 
-  /* Restored Display Typography */
-  .font-display {
-    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-  }
 
-  /* Refined Metallic Gradient Language Utilities */
+  /* Refined Text & Sheen Highlights (Obsidian Glass Accent) */
   .text-metallic {
-    background: linear-gradient(180deg, #ffffff 15%, #cbd5e1 60%, #94a3b8 100%);
+    background: linear-gradient(180deg, hsl(var(--text-primary)) 15%, hsl(var(--text-secondary)) 90%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
   .text-metallic-silver {
-    background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 40%, #94a3b8 100%);
+    background: linear-gradient(135deg, hsl(var(--brand-primary)) 0%, hsl(var(--text-primary)) 55%, hsl(var(--brand-info)) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
   .surface-metallic-panel {
-    background: linear-gradient(180deg, rgba(22, 26, 36, 0.85) 0%, rgba(12, 15, 22, 0.96) 100%);
-    border: 1px solid rgba(211, 226, 247, 0.28);
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+    background-color: var(--glass-primary-bg);
+    -webkit-backdrop-filter: blur(var(--glass-blur-primary)) saturate(140%);
+    backdrop-filter: blur(var(--glass-blur-primary)) saturate(140%);
+    border: 1px solid var(--glass-border);
+    border-top-color: var(--glass-border-top);
+    border-bottom-color: var(--glass-border-bottom);
+    box-shadow: var(--glass-highlight), var(--glass-shadow);
   }
 
   .surface-metallic-card {
-    background: linear-gradient(180deg, rgba(26, 31, 44, 0.65) 0%, rgba(14, 17, 24, 0.88) 100%);
-    border: 1px solid rgba(211, 226, 247, 0.25);
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 8px 24px -8px rgba(0, 0, 0, 0.45);
-    transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+    background-color: var(--glass-card-bg);
+    -webkit-backdrop-filter: blur(14px) saturate(135%);
+    backdrop-filter: blur(14px) saturate(135%);
+    border: 1px solid var(--glass-border);
+    border-top-color: var(--glass-border-top);
+    border-bottom-color: var(--glass-border-bottom);
+    box-shadow: var(--glass-highlight), var(--glass-shadow);
+    transition: border-color var(--t-hover) var(--ease-out), transform var(--t-hover) var(--ease-out), background-color var(--t-hover) var(--ease-out), box-shadow var(--t-hover) var(--ease-out);
   }
 
   .surface-metallic-card:hover {
-    border-color: rgba(211, 226, 247, 0.40);
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 16px 36px -10px rgba(0, 0, 0, 0.65);
+    background-color: var(--glass-card-hover-bg);
+    border-color: hsl(var(--border-accent) / 0.45);
+    box-shadow: var(--glass-highlight), var(--glass-elevated-shadow);
   }
 
   .metallic-sheen-line {
-    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.25) 50%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.22) 50%, transparent 100%);
   }
 
   .metallic-btn-primary {
-    background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
-    color: #07090d;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 14px rgba(0, 0, 0, 0.35);
-    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    background: hsl(var(--brand-primary));
+    color: hsl(var(--btn-primary-text));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 20px -4px hsl(var(--brand-primary) / 0.35);
+    transition: all var(--t-hover) var(--ease-out);
   }
 
   .metallic-btn-primary:hover {
-    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 20px rgba(255, 255, 255, 0.15);
+    background: hsl(var(--brand-primary) / 0.92);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 10px 24px -4px hsl(var(--brand-primary) / 0.45);
     transform: translateY(-1px);
   }
 
   .metallic-btn-secondary {
-    background: linear-gradient(180deg, rgba(31, 36, 50, 0.9) 0%, rgba(20, 24, 34, 0.95) 100%);
-    border: 1px solid rgba(211, 226, 247, 0.28);
-    color: #f1f5f9;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    background-color: var(--glass-elevated-bg);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid var(--glass-border);
+    border-top-color: var(--glass-border-top);
+    color: hsl(var(--text-primary));
+    box-shadow: var(--glass-highlight), var(--glass-shadow);
+    transition: all var(--t-hover) var(--ease-out);
   }
 
   .metallic-btn-secondary:hover {
-    background: linear-gradient(180deg, rgba(43, 49, 66, 0.95) 0%, rgba(27, 32, 45, 0.98) 100%);
-    border-color: rgba(211, 226, 247, 0.42);
+    background-color: var(--glass-card-hover-bg);
+    border-color: hsl(var(--brand-primary) / 0.4);
     transform: translateY(-1px);
-  }
-
-  /* Light Theme Overrides for Metallic Containers */
-  [data-theme='light'] .surface-metallic-panel,
-  [data-theme='light'] .surface-metallic-card,
-  .light .surface-metallic-panel,
-  .light .surface-metallic-card {
-    border-color: hsl(var(--border-primary)) !important;
-  }
-
-  [data-theme='light'] .surface-metallic-card:hover,
-  .light .surface-metallic-card:hover {
-    border-color: #7490ac !important;
-  }
-
-  [data-theme='light'] .metallic-btn-secondary,
-  .light .metallic-btn-secondary {
-    border-color: hsl(var(--border-primary)) !important;
   }
 }
 
@@ -471,251 +594,213 @@
   }
 }
 
-/* 3D Main Dashboard Window & Surface Elevation */
+/* ==========================================================================
+   EVOLEXA OBSIDIAN GLASS — 5-TIER TRANSLUCENT MATERIAL SYSTEM
+   Pure Black / Solar Frost Canvas + Layered Translucent Materials + Specular Edges
+   ========================================================================== */
+
+/* Material A — Ambient Illumination Orbs (Evolexa Palette Only) */
+.ambient-orb-solar {
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.16) 0%, rgba(253, 224, 71, 0.05) 45%, transparent 72%);
+}
+
+.ambient-orb-info {
+  background: radial-gradient(circle, rgba(118, 217, 245, 0.14) 0%, rgba(118, 217, 245, 0.04) 48%, transparent 74%);
+}
+
+.ambient-orb-soft {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.055) 0%, transparent 70%);
+}
+
+[data-theme='light'] .ambient-orb-solar,
+.light .ambient-orb-solar {
+  background: radial-gradient(circle, rgba(148, 107, 0, 0.11) 0%, rgba(148, 107, 0, 0.03) 48%, transparent 74%);
+}
+
+[data-theme='light'] .ambient-orb-info,
+.light .ambient-orb-info {
+  background: radial-gradient(circle, rgba(8, 127, 173, 0.11) 0%, rgba(8, 127, 173, 0.03) 48%, transparent 74%);
+}
+
+[data-theme='light'] .ambient-orb-soft,
+.light .ambient-orb-soft {
+  background: radial-gradient(circle, rgba(23, 25, 30, 0.035) 0%, transparent 70%);
+}
+
+/* Open Root Canvas (No enclosing boxed frame over app chrome) */
+.obsidian-ambient-canvas {
+  background-color: hsl(var(--canvas));
+}
+
+/* Material 1 — Open Content Viewport (Translucent, zero rectangular cage) */
 .dashboard-window {
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
-              0 1px 3px 0 rgba(0, 0, 0, 0.45);
+  background-color: transparent;
 }
 
-[data-theme='light'] .dashboard-window,
-.light .dashboard-window {
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
-              0 1px 3px 0 rgba(15, 23, 42, 0.08);
-}
-
-/* ==========================================================================
-   Evolexa Permanent 3D Box & Card Design System Standard
-   Subtle dimensional border treatment, top directional highlight, and
-   restrained depth for dashboard containers and cards.
-   ========================================================================== */
-.card-3d,
+/* Material 2 — Primary Glass (Major Workspace Containers, Decks, Panels) */
+.glass-primary,
 .dashboard-panel,
-.dashboard-workspace-deck,
-.dashboard-well {
-  border-width: 1px;
-  border-style: solid;
-  border-color: rgba(255, 255, 255, 0.07);
-  border-top-color: rgba(255, 255, 255, 0.13);
-  border-bottom-color: rgba(255, 255, 255, 0.04);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
-              0 2px 6px -1px rgba(0, 0, 0, 0.45);
-}
-
-.dashboard-panel-focal {
-  border-width: 1px;
-  border-style: solid;
-  border-color: rgba(255, 255, 255, 0.09);
-  border-top-color: rgba(255, 255, 255, 0.16);
-  border-bottom-color: rgba(255, 255, 255, 0.05);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
-              0 6px 16px -4px rgba(0, 0, 0, 0.55);
-}
-
-.card-3d-hover:hover {
-  border-top-color: rgba(34, 211, 238, 0.45);
-  border-left-color: rgba(34, 211, 238, 0.25);
-  border-right-color: rgba(34, 211, 238, 0.25);
-  border-bottom-color: rgba(34, 211, 238, 0.15);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
-              0 4px 12px -2px rgba(0, 0, 0, 0.5),
-              0 0 12px -3px rgba(34, 211, 238, 0.15);
-}
-
-/* Scoped under dashboard window to ensure precedence over generic utilities while preserving container interiors */
-.dashboard-window .card-3d,
-.dashboard-window .dashboard-panel,
-.dashboard-window .dashboard-workspace-deck,
-.dashboard-window .dashboard-well {
-  border-width: 1px;
-  border-style: solid;
-  border-color: rgba(255, 255, 255, 0.07);
-  border-top-color: rgba(255, 255, 255, 0.13);
-  border-bottom-color: rgba(255, 255, 255, 0.04);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
-              0 2px 6px -1px rgba(0, 0, 0, 0.45);
-}
-
-.dashboard-window .dashboard-panel-focal {
-  border-width: 1px;
-  border-style: solid;
-  border-color: rgba(255, 255, 255, 0.09);
-  border-top-color: rgba(255, 255, 255, 0.16);
-  border-bottom-color: rgba(255, 255, 255, 0.05);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
-              0 6px 16px -4px rgba(0, 0, 0, 0.55);
-}
-
-/* Preserve deliberate directional accent borders (status indicators, stage lines) */
-.dashboard-window .card-3d[class*='border-l-'],
-.dashboard-window .dashboard-panel[class*='border-l-'],
-.dashboard-window .dashboard-panel-focal[class*='border-l-'] {
-  border-left-width: revert;
-  border-left-color: revert;
-}
-
-/* Dashboard Reference-Inspired Surface Layering - Preserving Interior Backgrounds */
 .dashboard-workspace-deck {
-  background-color: hsl(var(--surface-secondary) / 0.72);
+  background-color: var(--glass-primary-bg);
+  background-image: var(--glass-sheen);
+  -webkit-backdrop-filter: blur(var(--glass-blur-primary)) saturate(160%);
+  backdrop-filter: blur(var(--glass-blur-primary)) saturate(160%);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--glass-border);
+  border-top-color: var(--glass-border-top);
+  border-bottom-color: var(--glass-border-bottom);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
 }
 
-.dashboard-well {
-  background-color: hsl(var(--surface-secondary) / 0.82);
-}
-
-.dashboard-panel {
-  background-color: hsl(var(--surface-elevated));
-}
-
+/* Material 3 — Elevated Glass (Focal Widgets, Detail Sheets, Active Containers) */
+.glass-elevated,
 .dashboard-panel-focal {
-  background-color: hsl(var(--surface-elevated));
+  background-color: var(--glass-elevated-bg);
+  background-image: var(--glass-sheen);
+  -webkit-backdrop-filter: blur(var(--glass-blur-elevated)) saturate(165%);
+  backdrop-filter: blur(var(--glass-blur-elevated)) saturate(165%);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--glass-border);
+  border-top-color: var(--glass-border-top);
+  border-bottom-color: var(--glass-border-bottom);
+  box-shadow: var(--glass-highlight), var(--glass-elevated-shadow);
 }
 
-/* Light Theme 3D Dimensional Border Treatment */
-[data-theme='light'] .card-3d,
-.light .card-3d,
-[data-theme='light'] .dashboard-panel,
-.light .dashboard-panel,
-[data-theme='light'] .dashboard-workspace-deck,
-.light .dashboard-workspace-deck,
+/* Material 4 — Floating Glass (Sidebar Dock, Command Bars, Popovers, Modals) */
+.glass-floating {
+  background-color: var(--glass-floating-bg);
+  background-image: var(--glass-sheen);
+  -webkit-backdrop-filter: blur(var(--glass-blur-floating)) saturate(175%);
+  backdrop-filter: blur(var(--glass-blur-floating)) saturate(175%);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--glass-border);
+  border-top-color: var(--glass-border-top);
+  border-bottom-color: var(--glass-border-bottom);
+  box-shadow: var(--glass-highlight), var(--glass-floating-shadow);
+}
+
+@media (max-width: 640px) {
+  .glass-primary,
+  .dashboard-panel,
+  .dashboard-workspace-deck,
+  .glass-elevated,
+  .dashboard-panel-focal {
+    -webkit-backdrop-filter: blur(12px) saturate(145%);
+    backdrop-filter: blur(12px) saturate(145%);
+  }
+}
+
+/* Recessed Well Glass (Journey Rail, Segmented Tab Bars, Columns) */
+.glass-well,
+.dashboard-well {
+  background-color: var(--glass-well-bg);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  backdrop-filter: blur(12px) saturate(130%);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--glass-border);
+  border-top-color: var(--glass-border-bottom);
+  border-bottom-color: var(--glass-border-top);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), var(--glass-highlight);
+}
+
+[data-theme='light'] .glass-well,
 [data-theme='light'] .dashboard-well,
-.light .dashboard-well,
-[data-theme='light'] .dashboard-window .card-3d,
-.light .dashboard-window .card-3d,
-[data-theme='light'] .dashboard-window .dashboard-panel,
-.light .dashboard-window .dashboard-panel,
-[data-theme='light'] .dashboard-window .dashboard-workspace-deck,
-.light .dashboard-window .dashboard-workspace-deck,
-[data-theme='light'] .dashboard-window .dashboard-well,
-.light .dashboard-window .dashboard-well {
-  border-width: 1px;
-  border-style: solid;
-  border-color: rgba(148, 163, 184, 0.38);
-  border-top-color: rgba(148, 163, 184, 0.24);
-  border-bottom-color: rgba(100, 116, 139, 0.48);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
-              0 1px 2px 0 rgba(15, 23, 42, 0.06),
-              0 3px 8px -1px rgba(15, 23, 42, 0.08);
+.light .glass-well,
+.light .dashboard-well {
+  box-shadow: inset 0 1px 2px rgba(23, 25, 30, 0.04), var(--glass-highlight);
 }
 
-[data-theme='light'] .dashboard-panel-focal,
-.light .dashboard-panel-focal,
-[data-theme='light'] .dashboard-window .dashboard-panel-focal,
-.light .dashboard-window .dashboard-panel-focal {
+/* Lightweight Scroll-Performant Card Glass (Used inside scrolling lists: JobCards, ListingCards, KanbanCards) */
+.glass-card,
+.card-3d {
+  background-color: var(--glass-card-bg);
   border-width: 1px;
   border-style: solid;
-  border-color: rgba(148, 163, 184, 0.42);
-  border-top-color: rgba(148, 163, 184, 0.28);
-  border-bottom-color: rgba(100, 116, 139, 0.52);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.98),
-              0 2px 4px 0 rgba(15, 23, 42, 0.08),
-              0 8px 18px -4px rgba(15, 23, 42, 0.10);
+  border-color: var(--glass-border);
+  border-top-color: var(--glass-border-top);
+  border-bottom-color: var(--glass-border-bottom);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
 }
 
+/* Material 5 — Interactive Glass States (Hover, Focus, Selected) */
+.glass-interactive,
+.card-3d-hover {
+  transition: background-color var(--t-hover) var(--ease-out),
+              border-color var(--t-hover) var(--ease-out),
+              box-shadow var(--t-hover) var(--ease-out),
+              transform var(--t-hover) var(--ease-out);
+}
+
+.glass-interactive:hover,
+.card-3d-hover:hover {
+  background-color: var(--glass-card-hover-bg);
+  border-color: hsl(var(--brand-primary) / 0.42);
+  border-top-color: hsl(var(--brand-primary) / 0.6);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14), var(--glass-elevated-shadow);
+}
+
+[data-theme='light'] .glass-interactive:hover,
 [data-theme='light'] .card-3d-hover:hover,
-.light .card-3d-hover:hover,
-[data-theme='light'] .dashboard-window .card-3d-hover:hover,
-.light .dashboard-window .card-3d-hover:hover {
-  border-color: rgba(14, 116, 144, 0.45);
-  border-top-color: rgba(14, 116, 144, 0.55);
-  border-bottom-color: rgba(14, 116, 144, 0.35);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.98),
-              0 2px 4px 0 rgba(15, 23, 42, 0.08),
-              0 6px 16px -2px rgba(15, 23, 42, 0.12),
-              0 0 12px -3px rgba(14, 116, 144, 0.20);
+.light .glass-interactive:hover,
+.light .card-3d-hover:hover {
+  border-color: hsl(var(--brand-primary) / 0.45);
+  border-top-color: hsl(var(--brand-primary) / 0.55);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.98), var(--glass-elevated-shadow);
 }
 
-/* Ensure deliberate directional accent borders (status indicators, stage lines) are preserved in Light Mode too */
-[data-theme='light'] .dashboard-window .card-3d[class*='border-l-'],
-.light .dashboard-window .card-3d[class*='border-l-'],
-[data-theme='light'] .dashboard-window .dashboard-panel[class*='border-l-'],
-.light .dashboard-window .dashboard-panel[class*='border-l-'],
-[data-theme='light'] .dashboard-window .dashboard-panel-focal[class*='border-l-'],
-.light .dashboard-window .dashboard-panel-focal[class*='border-l-'] {
+/* Preserve deliberate directional accent borders (e.g., border-l-cyan, border-l-amber, border-l-red) */
+.glass-primary[class*='border-l-'],
+.glass-elevated[class*='border-l-'],
+.glass-card[class*='border-l-'],
+.card-3d[class*='border-l-'],
+.dashboard-panel[class*='border-l-'],
+.dashboard-panel-focal[class*='border-l-'] {
   border-left-width: revert;
   border-left-color: revert;
 }
 
-[data-theme='light'] .dashboard-workspace-deck,
-.light .dashboard-workspace-deck {
-  background-color: hsl(var(--surface-secondary) / 0.85);
+/* Performance & Compatibility Fallback when backdrop-filter is unsupported */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-primary,
+  .dashboard-panel,
+  .dashboard-workspace-deck {
+    background-color: hsl(var(--surface-primary));
+  }
+  .glass-elevated,
+  .dashboard-panel-focal {
+    background-color: hsl(var(--surface-elevated));
+  }
+  .glass-floating {
+    background-color: hsl(var(--surface-primary));
+  }
+  .glass-well,
+  .dashboard-well {
+    background-color: hsl(var(--surface-secondary));
+  }
 }
 
-[data-theme='light'] .dashboard-well,
-.light .dashboard-well {
-  background-color: hsl(var(--surface-secondary) / 0.9);
+/* Theme-Adaptive Sidebar SVG Icons */
+.sidebar-icon {
+  filter: brightness(0) invert(1);
 }
 
-[data-theme='light'] .dashboard-panel,
-.light .dashboard-panel,
-[data-theme='light'] .dashboard-panel-focal,
-.light .dashboard-panel-focal {
-  background-color: hsl(var(--surface-primary));
+[data-theme='light'] .sidebar-icon,
+.light .sidebar-icon {
+  filter: brightness(0);
 }
 
-/* ==========================================================================
-   Add to Tracker & Network Primary Buttons - Standardized Light Mode Contrast Styling
-   Ensures primary action buttons display crisp white (#FFFFFF) text against
-   the blue background in Light Mode across all interaction states (default,
-   hover, active, focus), while preserving Dark Mode appearance.
-   ========================================================================== */
-[data-theme='light'] .add-to-tracker-btn,
-[data-theme='light'] .network-action-btn,
-[data-theme='light'] button.add-to-tracker-btn,
-[data-theme='light'] button.network-action-btn,
-.light .add-to-tracker-btn,
-.light .network-action-btn,
-.light button.add-to-tracker-btn,
-.light button.network-action-btn {
-  color: #ffffff !important;
+@media (prefers-reduced-motion: reduce) {
+  .glass-interactive,
+  .card-3d-hover {
+    transition: none !important;
+    transform: none !important;
+  }
 }
 
-[data-theme='light'] .add-to-tracker-btn:hover,
-[data-theme='light'] .network-action-btn:hover,
-[data-theme='light'] button.add-to-tracker-btn:hover,
-[data-theme='light'] button.network-action-btn:hover,
-.light .add-to-tracker-btn:hover,
-.light .network-action-btn:hover,
-.light button.add-to-tracker-btn:hover,
-.light button.network-action-btn:hover {
-  color: #ffffff !important;
-}
-
-[data-theme='light'] .add-to-tracker-btn:focus,
-[data-theme='light'] .network-action-btn:focus,
-[data-theme='light'] button.add-to-tracker-btn:focus,
-[data-theme='light'] button.network-action-btn:focus,
-[data-theme='light'] .add-to-tracker-btn:focus-visible,
-[data-theme='light'] .network-action-btn:focus-visible,
-[data-theme='light'] button.add-to-tracker-btn:focus-visible,
-[data-theme='light'] button.network-action-btn:focus-visible,
-.light .add-to-tracker-btn:focus,
-.light .network-action-btn:focus,
-.light button.add-to-tracker-btn:focus,
-.light button.network-action-btn:focus,
-.light .add-to-tracker-btn:focus-visible,
-.light .network-action-btn:focus-visible,
-.light button.add-to-tracker-btn:focus-visible,
-.light button.network-action-btn:focus-visible {
-  color: #ffffff !important;
-}
-
-[data-theme='light'] .add-to-tracker-btn:active,
-[data-theme='light'] .network-action-btn:active,
-[data-theme='light'] button.add-to-tracker-btn:active,
-[data-theme='light'] button.network-action-btn:active,
-.light .add-to-tracker-btn:active,
-.light .network-action-btn:active,
-.light button.add-to-tracker-btn:active,
-.light button.network-action-btn:active {
-  color: #ffffff !important;
-}
-
-[data-theme='light'] .add-to-tracker-btn span,
-[data-theme='light'] .network-action-btn span,
-.light .add-to-tracker-btn span,
-.light .network-action-btn span {
-  color: inherit !important;
-}
 
 
 

@@ -142,7 +142,7 @@ export default function CreateApplicationCTA() {
                   onChange={(e) => setCompany(e.target.value)}
                   required
                   placeholder="e.g. Northstar Labs, Fieldnote"
-                  className="w-full px-4 py-3 rounded-xl bg-[#0a0d14] text-white border border-white/[0.09] focus:border-white/30 focus:outline-none text-sm placeholder-ink-muted font-sans shadow-inner transition-colors"
+                  className="w-full px-4 py-3 rounded-xl glass-well text-white focus:border-brand focus:outline-none text-sm placeholder-ink-muted font-sans transition-colors"
                 />
               </div>
 
@@ -159,7 +159,7 @@ export default function CreateApplicationCTA() {
                   onChange={(e) => setRole(e.target.value)}
                   required
                   placeholder="e.g. Senior Software Engineer"
-                  className="w-full px-4 py-3 rounded-xl bg-[#0a0d14] text-white border border-white/[0.09] focus:border-white/30 focus:outline-none text-sm placeholder-ink-muted font-sans shadow-inner transition-colors"
+                  className="w-full px-4 py-3 rounded-xl glass-well text-white focus:border-brand focus:outline-none text-sm placeholder-ink-muted font-sans transition-colors"
                 />
               </div>
 
@@ -173,7 +173,7 @@ export default function CreateApplicationCTA() {
                   id="cta-status"
                   value={status}
                   onChange={(e) => setStatus(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-[#0a0d14] text-white border border-white/[0.09] focus:border-white/30 focus:outline-none text-sm font-sans shadow-inner transition-colors"
+                  className="w-full px-4 py-3 rounded-xl glass-well text-white focus:border-brand focus:outline-none text-sm font-sans transition-colors"
                 >
                   <option value="saved">Saved (Wishlist · Stage 01)</option>
                   <option value="applied">Applied (Submitted · Stage 02)</option>
@@ -190,7 +190,9 @@ export default function CreateApplicationCTA() {
                   className="metallic-btn-primary w-full py-3.5 px-5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 shadow-lg"
                 >
                   <span>Create Application &amp; Start Free</span>
-                  <span className="font-ui text-sm opacity-70">→</span>
+                  <svg className="w-4 h-4 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 12h14m-6-6 6 6-6 6" />
+                  </svg>
                 </button>
               </div>
 

@@ -60,22 +60,28 @@ export function ToastProvider({ children }) {
                 {toasts.map((t) => (
                     <div
                         key={t.id}
-                        className="pointer-events-auto flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-xl bg-surface/95 border border-border-primary shadow-elevated backdrop-blur-md transition-all duration-200 animate-slide-in-up"
+                        className="pointer-events-auto glass-floating flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-xl transition-all duration-200 animate-slide-in-up"
                     >
                         <div className="flex items-center gap-3 min-w-0">
                             {t.variant === "success" && (
-                                <span className="w-6 h-6 rounded-lg bg-green/15 text-green flex items-center justify-center text-xs shrink-0 font-bold border border-green/50">
-                                    ✓
+                                <span className="w-6 h-6 rounded-lg bg-green/15 text-green flex items-center justify-center shrink-0 border border-green/45">
+                                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M5 13l4 4L19 7" />
+                                    </svg>
                                 </span>
                             )}
                             {t.variant === "info" && (
-                                <span className="w-6 h-6 rounded-lg bg-cyan/15 text-cyan flex items-center justify-center text-xs shrink-0 font-bold border border-cyan/50">
-                                    ℹ
+                                <span className="w-6 h-6 rounded-lg bg-cyan/15 text-cyan flex items-center justify-center shrink-0 border border-cyan/45">
+                                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
                                 </span>
                             )}
                             {t.variant === "error" && (
-                                <span className="w-6 h-6 rounded-lg bg-red/15 text-red flex items-center justify-center text-xs shrink-0 font-bold border border-red/50">
-                                    ✕
+                                <span className="w-6 h-6 rounded-lg bg-red/15 text-red flex items-center justify-center shrink-0 border border-red/45">
+                                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
                                 </span>
                             )}
                             <p className="text-xs sm:text-sm font-sans text-ink leading-snug">
@@ -92,7 +98,7 @@ export function ToastProvider({ children }) {
                                         t.action.onClick?.();
                                         removeToast(t.id);
                                     }}
-                                    className="text-xs font-medium px-2.5 py-1 text-cyan hover:text-cyan/80"
+                                    className="text-xs font-medium px-2.5 py-1 text-brand hover:text-brand/80"
                                 >
                                     {t.action.label}
                                 </Button>
@@ -100,10 +106,12 @@ export function ToastProvider({ children }) {
                             <button
                                 type="button"
                                 onClick={() => removeToast(t.id)}
-                                className="text-muted hover:text-ink p-1 rounded-lg hover:bg-surface-secondary transition-colors text-xs"
+                                className="text-ink-secondary hover:text-ink p-1 rounded-lg hover:bg-surface-overlay/60 transition-colors cursor-pointer"
                                 aria-label="Dismiss notification"
                             >
-                                ✕
+                                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
                             </button>
                         </div>
                     </div>

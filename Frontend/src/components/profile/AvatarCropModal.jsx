@@ -300,7 +300,7 @@ export default function AvatarCropModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="avatar-crop-modal-title"
-        className="bg-surface border border-border-primary rounded-xl w-full max-w-2xl max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl animate-modal-content"
+        className="glass-floating rounded-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto p-5 sm:p-6 animate-modal-content"
       >
         {/* Modal Header */}
         <div className="flex items-center justify-between gap-4 pb-4 border-b border-border-subtle mb-5">

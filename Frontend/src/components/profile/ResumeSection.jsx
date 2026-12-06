@@ -79,9 +79,9 @@ const ActiveResumeCard = ({
   onReplaceClick,
   onRequestDelete,
 }) => (
-  <div className="p-4 sm:p-5 rounded-lg bg-surface-secondary/40 border border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <div className="p-4 sm:p-5 rounded-xl glass-well flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div className="flex items-start gap-3.5 min-w-0">
-      <div className="w-11 h-11 rounded-lg bg-surface flex items-center justify-center text-cyan shrink-0 border border-border-subtle shadow-xs">
+      <div className="w-11 h-11 rounded-lg bg-surface-secondary/75 flex items-center justify-center text-brand shrink-0 border border-border-subtle shadow-xs">
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.75" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
         </svg>
@@ -168,14 +168,14 @@ const ResumeEmptyState = ({ selectedFile, isUploading, onUpload, onCancel, onUpl
   }
 
   return (
-    <div className="p-8 sm:p-10 rounded-lg border border-dashed border-border-primary bg-surface-secondary/20 hover:bg-surface-secondary/30 transition-colors flex flex-col items-center justify-center text-center">
-      <div className="w-12 h-12 rounded-xl bg-surface-secondary border border-border-subtle flex items-center justify-center text-muted mb-3">
-        <svg className="w-6 h-6 text-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <div className="p-8 sm:p-10 rounded-xl border border-dashed border-border-primary bg-surface-secondary/25 hover:bg-surface-secondary/40 transition-colors flex flex-col items-center justify-center text-center">
+      <div className="w-12 h-12 rounded-xl glass-well flex items-center justify-center text-brand mb-3">
+        <svg className="w-6 h-6 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
         </svg>
       </div>
       <p className="text-base sm:text-lg font-bold text-ink font-display">No resume uploaded</p>
-      <p className="text-xs sm:text-sm text-muted mt-1 max-w-sm font-sans leading-relaxed">
+      <p className="text-xs sm:text-sm text-ink-secondary mt-1 max-w-sm font-sans leading-relaxed">
         Upload your resume in PDF format (up to 5 MB) to attach when tracking opportunities and applications.
       </p>
       <Button variant="outline" size="sm" onClick={onUploadClick} className="mt-4 text-xs sm:text-sm font-medium gap-1.5 h-9 px-4">
@@ -208,7 +208,7 @@ export default function ResumeSection({
       id="overview-section-resume"
       aria-label="Resume Document Management"
       className={cn(
-        "bg-surface border border-border-primary rounded-xl p-6 sm:p-8 card-3d flex flex-col gap-6",
+        "glass-primary rounded-3xl p-6 sm:p-8 flex flex-col gap-6",
         className
       )}
     >
