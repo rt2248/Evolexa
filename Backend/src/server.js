@@ -6,6 +6,8 @@ const pool = require("./configs/db");
 
 // Unit 4, 7, 9 & 10 AI Infrastructure
 const { LeaseFencingEngine } = require("./services/ai/LeaseFencingEngine");
+const { AdmissionController } = require("./services/ai/AdmissionController");
+const { DurableDispatchCommitService } = require("./services/ai/DurableDispatchCommitService");
 const { SettlementCoordinator } = require("./services/ai/SettlementCoordinator");
 const { StreamTeardownManager } = require("./services/ai/StreamTeardownManager");
 const { runStartupRecovery } = require("./services/ai/CrashRecoveryService");
@@ -17,6 +19,10 @@ const { careerAssessmentLimiter } = require("./middleware/rateLimiter");
 const { createCareerStrategistController } = require("./controller/careerStrategist.controller");
 const { CareerStrategistService } = require("./services/ai/CareerStrategistService");
 const { GroqProviderAdapter } = require("./services/ai/providers/groq/GroqProviderAdapter");
+const { CareerContextBuilder } = require("./services/ai/context/CareerContextBuilder");
+const { CareerChatService } = require("./services/ai/CareerChatService");
+const { createCareerChatController } = require("./controller/careerChat.controller");
+const { createCareerChatRouter } = require("./routes/careerChat.routes");
 
 const app = express();
 
@@ -115,6 +121,39 @@ careerStrategistRouter.post("/assessment", verifyToken, careerAssessmentLimiter,
 careerStrategistRouter.post("/", verifyToken, careerAssessmentLimiter, careerStrategistController.generateAssessment);
 
 app.use("/api/career-strategist", careerStrategistRouter);
+
+// Composed Career Strategist Chatbot Conversation Pipeline (Phase 1.11-U3)
+const admissionController = new AdmissionController({
+  leaseFencingEngine,
+  pool
+});
+const durableDispatchCommitService = new DurableDispatchCommitService({
+  leaseFencingEngine,
+  pool
+});
+const careerContextBuilder = new CareerContextBuilder({
+  pool
+});
+const chatGroqProviderAdapter = new GroqProviderAdapter({
+  streamTeardownManager: wrappedStreamManager,
+  requireAuthorization: true
+});
+const careerChatService = new CareerChatService({
+  pool,
+  careerContextBuilder,
+  admissionController,
+  durableDispatchCommitService,
+  settlementCoordinator,
+  providerAdapter: chatGroqProviderAdapter
+});
+const careerChatController = createCareerChatController({
+  careerChatService
+});
+const careerChatRouter = createCareerChatRouter({
+  controller: careerChatController
+});
+
+app.use("/api/career-strategist/conversations", careerChatRouter);
 
 // ----------------------------------------------------------------------------
 // 5. Deterministic Asynchronous Bootstrap
@@ -230,5 +269,8 @@ module.exports = {
   lifecycleCoordinator,
   leaseFencingEngine,
   streamTeardownManager,
-  settlementCoordinator
+  settlementCoordinator,
+  admissionController,
+  durableDispatchCommitService,
+  careerChatService
 };
