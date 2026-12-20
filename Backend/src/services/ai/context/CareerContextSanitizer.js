@@ -90,9 +90,9 @@ function cleanControlCharsAndDelimiters(text) {
     let cleaned = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
     // Strip non-printable ASCII control characters except tab and newline
     cleaned = cleaned.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "");
-    // Neutralize XML-style instruction/role tags
+    // Neutralize XML-style instruction/role/boundary tags
     cleaned = cleaned.replace(
-        /<\/?(?:system|instruction|instructions|prompt|admin|context|output|assistant|developer|tool_call)[^>]*>/gi,
+        /<\/?(?:system|instruction|instructions|prompt|admin|context|output|assistant|developer|tool_call|untrusted_read_only_career_data)[^>]*>/gi,
         "[TAG]"
     );
     // Neutralize markdown code fences targeting system/instruction roles
@@ -302,7 +302,11 @@ function sanitizeExperience(rawExpList, auditState) {
     for (const item of rawExpList) {
         if (!item || typeof item !== "object" || Array.isArray(item)) continue;
 
-        const title = sanitizeBoundedText(item.title, CONTEXT_BOUNDS.MAX_SHORT_TEXT_LENGTH, auditState);
+        const title = sanitizeBoundedText(
+            item.title || item.role || item.jobTitle,
+            CONTEXT_BOUNDS.MAX_SHORT_TEXT_LENGTH,
+            auditState
+        );
         const company = sanitizeBoundedText(item.company, CONTEXT_BOUNDS.MAX_SHORT_TEXT_LENGTH, auditState);
 
         if (!title && !company) continue;
@@ -466,7 +470,7 @@ function sanitizeSavedJobs(rawJobs, auditState) {
         if (!company && !role) continue;
 
         // Strictly omit job.id, job.user_id, job.notes, job.link, job.resume_used
-        out.push({
+        const sanitizedJob = {
             company: company || "",
             role: role || "",
             status: sanitizeBoundedText(job.status, 32, auditState) || "saved",
@@ -474,7 +478,15 @@ function sanitizeSavedJobs(rawJobs, auditState) {
             workMode: sanitizeBoundedText(job.workMode || job.work_mode, 32, auditState),
             appliedDate: sanitizeSafeDate(job.appliedDate || job.applied_date),
             deadline: sanitizeSafeDate(job.deadline)
-        });
+        };
+        if (job.isListingLinked === true || Boolean(job.source_listing_id)) {
+            sanitizedJob.isListingLinked = true;
+        }
+        const safeRequiredSkills = sanitizeSkills(job.requiredSkills, auditState).slice(0, 15);
+        if (safeRequiredSkills.length > 0) {
+            sanitizedJob.requiredSkills = safeRequiredSkills;
+        }
+        out.push(sanitizedJob);
 
         if (out.length >= CONTEXT_BOUNDS.MAX_SAVED_JOBS_COUNT) {
             if (rawJobs.length > CONTEXT_BOUNDS.MAX_SAVED_JOBS_COUNT) {
@@ -493,11 +505,15 @@ function sanitizeJobMatches(rawMatches, auditState) {
     const out = [];
     for (const item of rawMatches) {
         if (!item || typeof item !== "object" || Array.isArray(item)) continue;
-        const title = sanitizeBoundedText(item.title, CONTEXT_BOUNDS.MAX_SHORT_TEXT_LENGTH, auditState);
+        const title = sanitizeBoundedText(
+            item.title || item.role || item.jobTitle,
+            CONTEXT_BOUNDS.MAX_SHORT_TEXT_LENGTH,
+            auditState
+        );
         const company = sanitizeBoundedText(item.company, CONTEXT_BOUNDS.MAX_SHORT_TEXT_LENGTH, auditState);
         if (!title && !company) continue;
 
-        out.push({
+        const matchEntry = {
             title: title || "",
             company: company || "",
             jobType: sanitizeBoundedText(item.jobType, 32, auditState),
@@ -511,7 +527,34 @@ function sanitizeJobMatches(rawMatches, auditState) {
             matchedSkills: sanitizeSkills(item.matchedSkills, auditState).slice(0, 15),
             transferableMatches: sanitizeSkills(item.transferableMatches, auditState).slice(0, 10),
             missingSkills: sanitizeSkills(item.missingSkills, auditState).slice(0, 15)
-        });
+        };
+
+        if (item.isSavedOpportunity === true) {
+            matchEntry.isSavedOpportunity = true;
+        }
+
+        if (item.scoreBreakdown && typeof item.scoreBreakdown === "object" && !Array.isArray(item.scoreBreakdown)) {
+            const sb = item.scoreBreakdown;
+            const roundNum = (val) => (typeof val === "number" && Number.isFinite(val) ? Math.round(val * 100) / 100 : null);
+            matchEntry.scoreBreakdown = {
+                evaluatedDimensions: Array.isArray(sb.evaluatedDimensions)
+                    ? sb.evaluatedDimensions.map((d) => sanitizeBoundedText(d, 24, auditState)).filter(Boolean).slice(0, 4)
+                    : [],
+                applicableCoverage: roundNum(sb.applicableCoverage),
+                evaluatedFit: roundNum(sb.evaluatedFit),
+                skillsEarned: roundNum(sb.skillsEarned),
+                skillsMax: roundNum(sb.skillsMax),
+                seniorityEarned: roundNum(sb.seniorityEarned),
+                seniorityMax: roundNum(sb.seniorityMax),
+                candidateLevel: sanitizeBoundedText(sb.candidateLevel, 24, auditState),
+                listingLevel: sanitizeBoundedText(sb.listingLevel, 24, auditState),
+                titleEarned: roundNum(sb.titleEarned),
+                titleMax: roundNum(sb.titleMax),
+                titleMatchType: sanitizeBoundedText(sb.titleMatchType, 32, auditState)
+            };
+        }
+
+        out.push(matchEntry);
 
         if (out.length >= CONTEXT_BOUNDS.MAX_JOB_MATCHES_COUNT) {
             if (rawMatches.length > CONTEXT_BOUNDS.MAX_JOB_MATCHES_COUNT) {
@@ -606,6 +649,22 @@ function enforceUtf8ByteBudget(categories, maxBytes, auditState) {
     }
 
     auditState.budgetTruncated = true;
+
+    // 0. Strip optional secondary diagnostic metadata before removing full records
+    if (Array.isArray(categories.job_matching)) {
+        for (let i = categories.job_matching.length - 1; i >= 0 && measureBytes() > maxBytes; i--) {
+            if (categories.job_matching[i].scoreBreakdown) {
+                delete categories.job_matching[i].scoreBreakdown;
+            }
+        }
+    }
+    if (Array.isArray(categories.saved_jobs)) {
+        for (let i = categories.saved_jobs.length - 1; i >= 0 && measureBytes() > maxBytes; i--) {
+            if (categories.saved_jobs[i].requiredSkills) {
+                delete categories.saved_jobs[i].requiredSkills;
+            }
+        }
+    }
 
     // 1. Pop lower-priority job_matching items
     if (Array.isArray(categories.job_matching)) {

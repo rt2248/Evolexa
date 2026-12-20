@@ -6,7 +6,11 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test \"test/**/*.test.js\"",
+    "test:ai": "node --test \"test/ai/*.test.js\"",
+    "test:schema": "node src/scripts/testAiAdmissionSchemaSuite.js",
+    "db:migrate": "node src/scripts/migrateAccountSecurity.js && node src/scripts/migrateProfile.js && node src/scripts/migrateStatusHistory.js && node src/scripts/migrateAiAdmission.js && node src/scripts/migrateAiConversations.js && node src/scripts/migrateAiContextConsent.js && node src/scripts/migrateAiCareerGoals.js",
+    "db:verify": "node src/scripts/testAiAdmissionSchemaSuite.js && node --test test/ai/aiConversationPersistence.test.js"
   },
   "keywords": [],
   "author": "",

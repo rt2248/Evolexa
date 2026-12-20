@@ -6,3 +6,5 @@ export { default as PipelineDiagnosticsCard } from "./PipelineDiagnosticsCard";
 export { default as EvidenceGroundingCard } from "./EvidenceGroundingCard";
 export { default as CareerStrategistEmptyState } from "./CareerStrategistEmptyState";
 export { default as CareerChatWorkspace } from "./CareerChatWorkspace";
+export { default as ContextConsentModal } from "./ContextConsentModal";
+export { default as StrategyWorkflowModal } from "./StrategyWorkflowModal";

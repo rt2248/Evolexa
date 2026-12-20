@@ -169,19 +169,64 @@ class CareerContextBuilder {
 
     /**
      * Fetches bounded, column-projected tracked/saved jobs for the authenticated user.
+     * Optionally extracts listing-linked skills via deterministic skillMatcher,
+     * falling back cleanly if add_to_tracker columns/tables are absent.
      * Never selects jobs.notes, jobs.link, or jobs.resume_used.
      * @private
      */
     async _fetchBoundedSavedJobs(userId) {
-        const res = await this._pool.query(
-            `SELECT company, role, status, job_type, work_mode, applied_date, deadline
-             FROM jobs
-             WHERE user_id = $1::uuid
-             ORDER BY updated_at DESC, created_at DESC, id DESC
-             LIMIT $2;`,
-            [userId, CONTEXT_BOUNDS.MAX_SAVED_JOBS_COUNT]
-        );
-        return res.rows || [];
+        try {
+            const res = await this._pool.query(
+                `SELECT
+                    j.company, j.role, j.status, j.job_type, j.work_mode, j.applied_date, j.deadline,
+                    (j.source_listing_id IS NOT NULL) AS is_listing_linked,
+                    jl.requirements,
+                    COALESCE(ARRAY_AGG(DISTINCT t.name) FILTER (WHERE t.name IS NOT NULL), '{}') AS tags
+                 FROM jobs j
+                 LEFT JOIN job_listings jl ON jl.id = j.source_listing_id
+                 LEFT JOIN listing_tags lt ON lt.listing_id = jl.id
+                 LEFT JOIN tags t ON t.id = lt.tag_id
+                 WHERE j.user_id = $1::uuid
+                 GROUP BY j.id, jl.id
+                 ORDER BY j.updated_at DESC, j.created_at DESC, j.id DESC
+                 LIMIT $2;`,
+                [userId, CONTEXT_BOUNDS.MAX_SAVED_JOBS_COUNT]
+            );
+            return (res.rows || []).map((row) => {
+                const isLinked = Boolean(row.is_listing_linked);
+                const hasListingMeta =
+                    isLinked &&
+                    ((Array.isArray(row.tags) && row.tags.length > 0) ||
+                        (Array.isArray(row.requirements) && row.requirements.length > 0));
+                const requiredSkills = hasListingMeta
+                    ? parseAndClassifyListing(row.tags || [], row.requirements || []).identifiableSkills
+                    : [];
+                return {
+                    company: row.company,
+                    role: row.role,
+                    status: row.status,
+                    job_type: row.job_type,
+                    work_mode: row.work_mode,
+                    applied_date: row.applied_date,
+                    deadline: row.deadline,
+                    isListingLinked: isLinked,
+                    requiredSkills
+                };
+            });
+        } catch (err) {
+            if (err && (err.code === "42703" || err.code === "42P01")) {
+                const fallbackRes = await this._pool.query(
+                    `SELECT company, role, status, job_type, work_mode, applied_date, deadline
+                     FROM jobs
+                     WHERE user_id = $1::uuid
+                     ORDER BY updated_at DESC, created_at DESC, id DESC
+                     LIMIT $2;`,
+                    [userId, CONTEXT_BOUNDS.MAX_SAVED_JOBS_COUNT]
+                );
+                return fallbackRes.rows || [];
+            }
+            throw err;
+        }
     }
 
     /**
@@ -399,24 +444,57 @@ class CareerContextBuilder {
     }
 
     /**
-     * Fetches bounded recent listings (max 50) and scores deterministically via jobMatchingEngine.
-     * Never exposes user physical location to the matcher.
+     * Fetches bounded recent listings (and saved-linked opportunities when saved_jobs is permitted)
+     * and scores deterministically via jobMatchingEngine.
+     * Never exposes user physical location to the matcher, and never leaks saved-job linkage when denied.
      * @private
      */
-    async _fetchJobMatches(candidateProfile) {
-        const res = await this._pool.query(
-            `SELECT
-                jl.id, jl.title, jl.company, jl.job_type, jl.work_mode, jl.experience_level,
-                jl.posted_date, jl.requirements,
-                COALESCE(ARRAY_AGG(DISTINCT t.name) FILTER (WHERE t.name IS NOT NULL), '{}') AS tags
-             FROM job_listings jl
-             LEFT JOIN listing_tags lt ON lt.listing_id = jl.id
-             LEFT JOIN tags t ON t.id = lt.tag_id
-             GROUP BY jl.id
-             ORDER BY jl.posted_date DESC, jl.id ASC
-             LIMIT $1;`,
-            [MAX_MATCH_CANDIDATE_LISTINGS]
-        );
+    async _fetchJobMatches(candidateProfile, userId = null, { includeSavedOpportunities = false } = {}) {
+        const runStandardMatchesQuery = () =>
+            this._pool.query(
+                `SELECT
+                    jl.id, jl.title, jl.company, jl.job_type, jl.work_mode, jl.experience_level,
+                    jl.posted_date, jl.requirements,
+                    COALESCE(ARRAY_AGG(DISTINCT t.name) FILTER (WHERE t.name IS NOT NULL), '{}') AS tags
+                 FROM job_listings jl
+                 LEFT JOIN listing_tags lt ON lt.listing_id = jl.id
+                 LEFT JOIN tags t ON t.id = lt.tag_id
+                 GROUP BY jl.id
+                 ORDER BY jl.posted_date DESC, jl.id ASC
+                 LIMIT $1;`,
+                [MAX_MATCH_CANDIDATE_LISTINGS]
+            );
+
+        let res;
+        if (includeSavedOpportunities && userId) {
+            try {
+                res = await this._pool.query(
+                    `SELECT
+                        jl.id, jl.title, jl.company, jl.job_type, jl.work_mode, jl.experience_level,
+                        jl.posted_date, jl.requirements,
+                        COALESCE(ARRAY_AGG(DISTINCT t.name) FILTER (WHERE t.name IS NOT NULL), '{}') AS tags,
+                        EXISTS (
+                            SELECT 1 FROM jobs j
+                            WHERE j.user_id = $2::uuid AND j.source_listing_id = jl.id
+                        ) AS is_saved_opportunity
+                     FROM job_listings jl
+                     LEFT JOIN listing_tags lt ON lt.listing_id = jl.id
+                     LEFT JOIN tags t ON t.id = lt.tag_id
+                     GROUP BY jl.id
+                     ORDER BY is_saved_opportunity DESC, jl.posted_date DESC, jl.id ASC
+                     LIMIT $1;`,
+                    [MAX_MATCH_CANDIDATE_LISTINGS, userId]
+                );
+            } catch (err) {
+                if (err && (err.code === "42703" || err.code === "42P01")) {
+                    res = await runStandardMatchesQuery();
+                } else {
+                    throw err;
+                }
+            }
+        } else {
+            res = await runStandardMatchesQuery();
+        }
 
         const safeCandidate = {
             headline: candidateProfile?.headline || "",
@@ -429,6 +507,7 @@ class CareerContextBuilder {
         const scored = [];
 
         for (const row of res.rows) {
+            const isSaved = includeSavedOpportunities && Boolean(row.is_saved_opportunity);
             const listing = {
                 id: row.id,
                 title: row.title,
@@ -444,14 +523,15 @@ class CareerContextBuilder {
 
             const match = scoreListing(safeCandidate, listing);
             if (
-                match.score <= 0 ||
-                match.tier === TIERS.EXCLUDED ||
-                match.tier === TIERS.ONBOARDING_BASELINE
+                !isSaved &&
+                (match.score <= 0 ||
+                    match.tier === TIERS.EXCLUDED ||
+                    match.tier === TIERS.ONBOARDING_BASELINE)
             ) {
                 continue;
             }
 
-            scored.push({
+            const entry = {
                 id: row.id,
                 postedDate: row.posted_date,
                 rawScore: match.rawScore,
@@ -464,11 +544,33 @@ class CareerContextBuilder {
                 tier: match.tier,
                 matchedSkills: match.breakdown?.skills?.matchedSkills || [],
                 transferableMatches: match.breakdown?.skills?.transferableMatches || [],
-                missingSkills: match.breakdown?.skills?.missingSkills || []
-            });
+                missingSkills: match.breakdown?.skills?.missingSkills || [],
+                scoreBreakdown: {
+                    evaluatedDimensions: match.evidence?.evaluatedDimensions || [],
+                    applicableCoverage: match.evidence?.applicableCoverage ?? null,
+                    evaluatedFit: match.evaluatedFit ?? null,
+                    skillsEarned: match.breakdown?.skills?.earned ?? null,
+                    skillsMax: match.breakdown?.skills?.max ?? null,
+                    seniorityEarned: match.breakdown?.seniority?.earned ?? null,
+                    seniorityMax: match.breakdown?.seniority?.max ?? null,
+                    candidateLevel: match.breakdown?.seniority?.candidateLevel || null,
+                    listingLevel: match.breakdown?.seniority?.listingLevel || null,
+                    titleEarned: match.breakdown?.title?.earned ?? null,
+                    titleMax: match.breakdown?.title?.max ?? null,
+                    titleMatchType: match.breakdown?.title?.matchType || null
+                }
+            };
+            if (isSaved) {
+                entry.isSavedOpportunity = true;
+            }
+
+            scored.push(entry);
         }
 
         scored.sort((a, b) => {
+            if (Boolean(b.isSavedOpportunity) !== Boolean(a.isSavedOpportunity)) {
+                return b.isSavedOpportunity ? 1 : -1;
+            }
             if (b.rawScore !== a.rawScore) return b.rawScore - a.rawScore;
             const timeA = a.postedDate ? new Date(a.postedDate).getTime() : 0;
             const timeB = b.postedDate ? new Date(b.postedDate).getTime() : 0;
@@ -686,7 +788,9 @@ class CareerContextBuilder {
                 auditWarnings.push("CATEGORY_QUERY_FAILED:job_matching");
             } else {
                 tasks.push(
-                    this._fetchJobMatches(profileRow)
+                    this._fetchJobMatches(profileRow, validUserId, {
+                        includeSavedOpportunities: Boolean(resolvedPermissions.saved_jobs)
+                    })
                         .then((matches) => {
                             rawContextByCategory.job_matching = matches;
                         })

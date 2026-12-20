@@ -461,4 +461,38 @@ describe("Phase 1.11 — U4: careerChatService & SSE Parser Unit Suite", () => {
         err.correlationId === corrId
     );
   });
+
+  it("21. U7 does not clear user JWT session on upstream AI_AUTHENTICATION_ERROR 401", async () => {
+    const convId = "11111111-1111-4111-8111-111111111111";
+    const corrId = "22222222-2222-4222-8222-222222222222";
+    let unauthorizedCalls = 0;
+
+    globalThis.fetch = async () => ({
+      ok: false,
+      status: 401,
+      headers: new Headers(),
+      json: async () => ({
+        message: "AI provider authentication failed. Please verify API configuration.",
+        error: {
+          code: "AI_AUTHENTICATION_ERROR",
+          message: "AI provider authentication failed. Please verify API configuration.",
+        },
+      }),
+    });
+
+    await assert.rejects(
+      () =>
+        streamChatMessage({
+          conversationId: convId,
+          content: "Hello with missing server key",
+          correlationId: corrId,
+          onUnauthorized: () => {
+            unauthorizedCalls += 1;
+          },
+        }),
+      (err) => err.code === "AI_AUTHENTICATION_ERROR" && err.status === 401
+    );
+    assert.equal(unauthorizedCalls, 0);
+    assert.equal(mockStorage.token, "jwt-test-token-u4");
+  });
 });

@@ -13,6 +13,10 @@ import {
   CHAT_DEFAULT_LIST_LIMIT,
   CHAT_DEFAULT_MESSAGES_LIMIT,
 } from "../services/careerChatService.js";
+import {
+  DEFAULT_CONVERSATION_TITLE,
+  deriveConversationTitleFromPrompt,
+} from "../utils/chatFormatting.js";
 
 export const ACTIVE_TURN_PHASES = Object.freeze({
   SUBMITTING: "submitting",
@@ -102,7 +106,44 @@ export function dedupeAndOrderMessages(existing = [], incoming = []) {
     if (aSeq !== bSeq) return aSeq - bSeq;
     const aTime = a.createdAt ? new Date(a.createdAt).getTime() : 0;
     const bTime = b.createdAt ? new Date(b.createdAt).getTime() : 0;
-    return aTime - bTime;
+    if (aTime !== bTime) return aTime - bTime;
+    if (a.role !== b.role) return a.role === "user" ? -1 : 1;
+    return 0;
+  });
+}
+
+function allocateProvisionalTurnSequence(existingMessages = [], correlationId) {
+  if (correlationId) {
+    const matchedUser = existingMessages.find(
+      (m) => m.correlationId === correlationId && m.role === "user" && typeof m.turnSequence === "number"
+    );
+    if (matchedUser) {
+      return matchedUser.turnSequence;
+    }
+  }
+  let maxSeq = 0;
+  for (const msg of existingMessages) {
+    if (typeof msg?.turnSequence === "number" && msg.turnSequence > maxSeq) {
+      maxSeq = msg.turnSequence;
+    }
+  }
+  return maxSeq + 1;
+}
+
+function alignPairedUserTurnSequence(messages = [], assistantMessage) {
+  if (!assistantMessage || typeof assistantMessage.turnSequence !== "number" || !assistantMessage.correlationId) {
+    return messages;
+  }
+  const pairedUserSeq = Math.max(1, assistantMessage.turnSequence - 1);
+  return messages.map((msg) => {
+    if (
+      msg.correlationId === assistantMessage.correlationId &&
+      msg.role === "user" &&
+      (typeof msg.turnSequence !== "number" || msg.turnSequence >= assistantMessage.turnSequence)
+    ) {
+      return { ...msg, turnSequence: pairedUserSeq };
+    }
+    return msg;
   });
 }
 
@@ -298,9 +339,12 @@ export function careerChatReducer(state, action) {
 
     case CHAT_ACTION_TYPES.TURN_SUBMITTING: {
       const convId = action.conversationId;
+      const existingMsgs = state.messagesByConversation[convId] || [];
+      const provisionalSeq = allocateProvisionalTurnSequence(existingMsgs, action.correlationId);
       const optimisticUserMsg = {
         id: `optimistic-user-${action.correlationId}`,
         conversationId: convId,
+        turnSequence: provisionalSeq,
         role: "user",
         content: action.originalPrompt,
         correlationId: action.correlationId,
@@ -309,7 +353,6 @@ export function careerChatReducer(state, action) {
         isOptimistic: true,
       };
 
-      const existingMsgs = state.messagesByConversation[convId] || [];
       return {
         ...state,
         messagesByConversation: {
@@ -365,6 +408,7 @@ export function careerChatReducer(state, action) {
           ...state.activeTurn,
           phase: ACTIVE_TURN_PHASES.STREAMING,
           stageReached: "message_start",
+          contextGrounding: action.contextGrounding ?? state.activeTurn.contextGrounding ?? null,
         },
         liveAnnouncement: "Assistant is responding.",
       };
@@ -412,7 +456,14 @@ export function careerChatReducer(state, action) {
     case CHAT_ACTION_TYPES.TURN_COMPLETED: {
       const convId = action.conversationId;
       const existingMsgs = state.messagesByConversation[convId] || [];
-      const assistantMsg = action.assistantMessage;
+      const resolvedGrounding = action.contextGrounding ?? state.activeTurn?.contextGrounding ?? null;
+      const assistantMsg = action.assistantMessage
+        ? {
+            ...action.assistantMessage,
+            ...(resolvedGrounding ? { contextGrounding: resolvedGrounding } : {}),
+          }
+        : null;
+      const alignedExisting = alignPairedUserTurnSequence(existingMsgs, assistantMsg);
       const updatedConv = state.conversations.find((c) => c.id === convId);
       const nextConversations = updatedConv
         ? upsertConversationItem(
@@ -428,8 +479,8 @@ export function careerChatReducer(state, action) {
         messagesByConversation: {
           ...state.messagesByConversation,
           [convId]: assistantMsg
-            ? dedupeAndOrderMessages(existingMsgs, [assistantMsg])
-            : existingMsgs,
+            ? dedupeAndOrderMessages(alignedExisting, [assistantMsg])
+            : alignedExisting,
         },
         activeTurn: null,
         liveAnnouncement: "Response complete.",
@@ -442,7 +493,8 @@ export function careerChatReducer(state, action) {
       let nextMsgs = existingMsgs;
 
       if (action.partialMessage) {
-        nextMsgs = dedupeAndOrderMessages(existingMsgs, [action.partialMessage]);
+        const alignedExisting = alignPairedUserTurnSequence(existingMsgs, action.partialMessage);
+        nextMsgs = dedupeAndOrderMessages(alignedExisting, [action.partialMessage]);
       }
 
       return {
@@ -534,6 +586,8 @@ export function useCareerChat({ onUnauthorized } = {}) {
   const messagesAbortRef = useRef(null);
   const streamAbortRef = useRef(null);
   const streamGenRef = useRef(0);
+  const autoTitledIdsRef = useRef(new Set());
+  const manuallyRenamedIdsRef = useRef(new Set());
   const onUnauthorizedRef = useRef(onUnauthorized);
   onUnauthorizedRef.current = onUnauthorized;
 
@@ -694,6 +748,7 @@ export function useCareerChat({ onUnauthorized } = {}) {
 
   const renameActiveOrTargetConversation = useCallback(
     async (conversationId, title) => {
+      manuallyRenamedIdsRef.current.add(conversationId);
       dispatch({ type: CHAT_ACTION_TYPES.MUTATION_START, conversationId });
       try {
         const updated = await renameConversation({
@@ -907,6 +962,10 @@ export function useCareerChat({ onUnauthorized } = {}) {
 
       const trimmedPrompt = typeof content === "string" ? content.trim() : "";
       const turnCorrelationId = correlationId || generateCorrelationId();
+      const priorMessages = (stateRef.current.messagesByConversation[conversationId] || []).filter(
+        (m) => m.correlationId !== turnCorrelationId
+      );
+      const isEligibleFirstTurnForAutoTitle = priorMessages.length === 0;
 
       dispatch({
         type: CHAT_ACTION_TYPES.TURN_SUBMITTING,
@@ -934,6 +993,7 @@ export function useCareerChat({ onUnauthorized } = {}) {
               conversationId,
               correlationId: turnCorrelationId,
               userMessageId: startMeta?.userMessageId || startMeta?.messageId || null,
+              contextGrounding: startMeta?.contextGrounding || null,
             });
           },
           onDelta: (deltaMeta) => {
@@ -956,7 +1016,37 @@ export function useCareerChat({ onUnauthorized } = {}) {
           conversationId,
           correlationId: turnCorrelationId,
           assistantMessage: result.assistantMessage,
+          contextGrounding: result.contextGrounding || null,
         });
+
+        // Best-effort client-driven auto-titling for newly created default-titled conversations
+        if (isEligibleFirstTurnForAutoTitle) {
+          const convSnapshot = stateRef.current.conversations.find((c) => c.id === conversationId);
+          const nextTitle = deriveConversationTitleFromPrompt(trimmedPrompt);
+          if (
+            convSnapshot &&
+            convSnapshot.title === DEFAULT_CONVERSATION_TITLE &&
+            nextTitle &&
+            !manuallyRenamedIdsRef.current.has(conversationId) &&
+            !autoTitledIdsRef.current.has(conversationId)
+          ) {
+            autoTitledIdsRef.current.add(conversationId);
+            void renameConversation({
+              conversationId,
+              title: nextTitle,
+              onUnauthorized: onUnauthorizedRef.current,
+            })
+              .then((updated) => {
+                if (!isMountedRef.current || !updated) return;
+                // Preserve a manual rename if the user renamed while PATCH was in flight
+                if (manuallyRenamedIdsRef.current.has(conversationId)) return;
+                dispatch({ type: CHAT_ACTION_TYPES.CONVERSATION_RENAMED, conversation: updated });
+              })
+              .catch(() => {
+                // Non-blocking: auto-title failures must never surface errors or disrupt chat flow
+              });
+          }
+        }
 
         return result;
       } catch (err) {
@@ -1015,8 +1105,9 @@ export function useCareerChat({ onUnauthorized } = {}) {
   );
 
   const sendMessage = useCallback(
-    async (overridePrompt) => {
-      const targetConvId = stateRef.current.activeConversationId;
+    async (overridePrompt, overrideConversationId = null) => {
+      const targetConvId =
+        overrideConversationId || activeConversationIdRef.current || stateRef.current.activeConversationId;
       if (!targetConvId) return null;
       const draftText =
         typeof overridePrompt === "string"

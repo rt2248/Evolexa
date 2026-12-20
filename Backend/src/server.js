@@ -23,6 +23,12 @@ const { CareerContextBuilder } = require("./services/ai/context/CareerContextBui
 const { CareerChatService } = require("./services/ai/CareerChatService");
 const { createCareerChatController } = require("./controller/careerChat.controller");
 const { createCareerChatRouter } = require("./routes/careerChat.routes");
+const { createTrustedPermissionResolver } = require("./models/files/ai/aiContextConsent.model");
+const { createCareerContextConsentController } = require("./controller/careerContextConsent.controller");
+const { createCareerContextConsentRouter } = require("./routes/careerContextConsent.routes");
+const { CareerStrategyWorkflowService } = require("./services/ai/CareerStrategyWorkflowService");
+const { createCareerStrategyController } = require("./controller/careerStrategy.controller");
+const { createCareerWorkflowRouter, createCareerGoalsRouter } = require("./routes/careerStrategy.routes");
 
 const app = express();
 
@@ -144,7 +150,8 @@ const careerChatService = new CareerChatService({
   admissionController,
   durableDispatchCommitService,
   settlementCoordinator,
-  providerAdapter: chatGroqProviderAdapter
+  providerAdapter: chatGroqProviderAdapter,
+  trustedPermissionResolver: createTrustedPermissionResolver({ pool })
 });
 const careerChatController = createCareerChatController({
   careerChatService
@@ -152,8 +159,28 @@ const careerChatController = createCareerChatController({
 const careerChatRouter = createCareerChatRouter({
   controller: careerChatController
 });
+const careerContextConsentController = createCareerContextConsentController();
+const careerContextConsentRouter = createCareerContextConsentRouter({
+  controller: careerContextConsentController
+});
+const careerStrategyWorkflowService = new CareerStrategyWorkflowService({
+  pool,
+  careerContextBuilder
+});
+const careerStrategyController = createCareerStrategyController({
+  workflowService: careerStrategyWorkflowService
+});
+const careerWorkflowRouter = createCareerWorkflowRouter({
+  controller: careerStrategyController
+});
+const careerGoalsRouter = createCareerGoalsRouter({
+  controller: careerStrategyController
+});
 
 app.use("/api/career-strategist/conversations", careerChatRouter);
+app.use("/api/career-strategist/consent", careerContextConsentRouter);
+app.use("/api/career-strategist/workflows", careerWorkflowRouter);
+app.use("/api/career-strategist/goals", careerGoalsRouter);
 
 // ----------------------------------------------------------------------------
 // 5. Deterministic Asynchronous Bootstrap

@@ -15,6 +15,12 @@ import {
   dedupeAndOrderMessages,
 } from "../src/hooks/useCareerChat.js";
 import { MAX_CHAT_PROMPT_LENGTH } from "../src/services/careerChatService.js";
+import {
+  DEFAULT_CONVERSATION_TITLE,
+  deriveConversationTitleFromPrompt,
+  parseInlineMarkdown,
+  parseMarkdownBlocks,
+} from "../src/utils/chatFormatting.js";
 
 function createHookRunner(hookFn) {
   let hookStates = [];
@@ -450,6 +456,10 @@ describe("Phase 1.11 — U4: useCareerChat Hook, Reducer & Component Runtime Sui
     const ChatMessageThread = await compileJsxForTest("src/components/career_strategist/ChatMessageThread.jsx", [
       [/import\s+Button\s+from\s+["'][^"']+["'];?/g, sharedButtonStub],
       [/import\s*\{\s*ACTIVE_TURN_PHASES\s*\}\s*from\s*["'][^"']+["'];?/g, phasesStub],
+      [
+        /import\s*\{[\s\S]*?parseMarkdownBlocks[\s\S]*?\}\s*from\s*["'][^"']*chatFormatting["'];?/g,
+        'import { parseMarkdownBlocks, formatContextGroundingCaption } from "../../src/utils/chatFormatting.js";',
+      ],
       [/import\s*\{\s*cn\s*\}\s*from\s*["'][^"']+["'];?/g, cnStub],
     ]);
 
@@ -678,5 +688,295 @@ describe("Phase 1.11 — U4: useCareerChat Hook, Reducer & Component Runtime Sui
     assert.equal(getCallCount, getsBeforeInvalid);
     assert.equal(hook.current.draft, oversizedDraft);
     assert.equal(hook.current.activeTurn.phase, ACTIVE_TURN_PHASES.FAILED);
+  });
+
+  it("21. U2 Turn-1 optimistic message ordering keeps user before assistant chronologically before and after completion", async () => {
+    const corr1 = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
+    let state = careerChatReducer(initialCareerChatState, {
+      type: CHAT_ACTION_TYPES.CONVERSATION_CREATED,
+      conversation: { id: conv1, title: DEFAULT_CONVERSATION_TITLE },
+    });
+
+    state = careerChatReducer(state, {
+      type: CHAT_ACTION_TYPES.TURN_SUBMITTING,
+      conversationId: conv1,
+      correlationId: corr1,
+      originalPrompt: "First turn question",
+    });
+
+    assert.equal(state.messagesByConversation[conv1].length, 1);
+    assert.equal(state.messagesByConversation[conv1][0].role, "user");
+    assert.equal(state.messagesByConversation[conv1][0].turnSequence, 1);
+
+    state = careerChatReducer(state, {
+      type: CHAT_ACTION_TYPES.TURN_STREAM_START,
+      conversationId: conv1,
+      correlationId: corr1,
+      userMessageId: "user-real-1",
+    });
+    assert.equal(state.messagesByConversation[conv1][0].turnSequence, 1);
+    assert.equal(state.messagesByConversation[conv1][0].isOptimistic, false);
+
+    // Even if assistant completion timestamp happens to precede optimistic client clock
+    state = careerChatReducer(state, {
+      type: CHAT_ACTION_TYPES.TURN_COMPLETED,
+      conversationId: conv1,
+      correlationId: corr1,
+      assistantMessage: {
+        id: "assistant-real-1",
+        conversationId: conv1,
+        role: "assistant",
+        turnSequence: 2,
+        correlationId: corr1,
+        status: "completed",
+        content: "First turn answer",
+        createdAt: "2020-01-01T00:00:00.000Z",
+      },
+    });
+
+    const msgs = state.messagesByConversation[conv1];
+    assert.equal(msgs.length, 2);
+    assert.equal(msgs[0].role, "user");
+    assert.equal(msgs[0].turnSequence, 1);
+    assert.equal(msgs[1].role, "assistant");
+    assert.equal(msgs[1].turnSequence, 2);
+  });
+
+  it("22. U2 safe Markdown parser and ChatMessageThread render headings, lists, code copy and escape raw HTML", async () => {
+    const sampleMd = [
+      "## Next Career Steps",
+      "",
+      "Focus on **system design** and *distributed systems* using `pg` pools.",
+      "",
+      "- Practice SQL indexing",
+      "- Prepare behavioral stories",
+      "",
+      "1. Audit architecture",
+      "2. Ship improvements",
+      "",
+      "```javascript",
+      "const status = 'ready';",
+      "<script>alert('xss')</script>",
+      "```",
+    ].join("\n");
+
+    const blocks = parseMarkdownBlocks(sampleMd);
+    assert.equal(blocks[0].type, "heading");
+    assert.equal(blocks[1].type, "paragraph");
+    assert.equal(blocks[2].type, "list");
+    assert.equal(blocks[2].ordered, false);
+    assert.equal(blocks[3].type, "list");
+    assert.equal(blocks[3].ordered, true);
+    assert.equal(blocks[4].type, "code");
+    assert.equal(blocks[4].language, "javascript");
+    assert.equal(blocks[4].isClosed, true);
+
+    // Tolerate unclosed code fence during live streaming
+    const streamingBlocks = parseMarkdownBlocks("Intro\n\n```sql\nSELECT 1;");
+    assert.equal(streamingBlocks[1].type, "code");
+    assert.equal(streamingBlocks[1].isClosed, false);
+
+    // Snake_case identifiers must not accidentally turn into italics
+    const inlineSnake = parseInlineMarkdown("Check `my_var_name` and my_other_var today");
+    assert.equal(inlineSnake.some((t) => t.type === "italic"), false);
+
+    const sharedButtonStub = `const Button = ({ children, ...props }) => React.createElement("button", props, children);`;
+    const cnStub = `const cn = (...parts) => parts.filter(Boolean).join(" ");`;
+    const phasesStub = `
+      const ACTIVE_TURN_PHASES = {
+        SUBMITTING: "submitting",
+        STREAMING: "streaming",
+        RECONCILING: "reconciling",
+        INTERRUPTED: "interrupted",
+        FAILED: "failed",
+      };
+    `;
+    const ChatMessageThread = await compileJsxForTest("src/components/career_strategist/ChatMessageThread.jsx", [
+      [/import\s+Button\s+from\s+["'][^"']+["'];?/g, sharedButtonStub],
+      [/import\s*\{\s*ACTIVE_TURN_PHASES\s*\}\s*from\s*["'][^"']+["'];?/g, phasesStub],
+      [
+        /import\s*\{[\s\S]*?parseMarkdownBlocks[\s\S]*?\}\s*from\s*["'][^"']*chatFormatting["'];?/g,
+        'import { parseMarkdownBlocks, formatContextGroundingCaption } from "../../src/utils/chatFormatting.js";',
+      ],
+      [/import\s*\{\s*cn\s*\}\s*from\s*["'][^"']+["'];?/g, cnStub],
+    ]);
+
+    const html = renderToStaticMarkup(
+      React.createElement(ChatMessageThread, {
+        activeConversation: { id: conv1, title: "Formatting Check" },
+        messages: [
+          {
+            id: "a-md-1",
+            role: "assistant",
+            turnSequence: 2,
+            correlationId: "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+            content: sampleMd,
+            status: "completed",
+          },
+        ],
+      })
+    );
+
+    assert.match(html, /<h3[^>]*>Next Career Steps<\/h3>/);
+    assert.match(html, /<strong[^>]*>system design<\/strong>/);
+    assert.match(html, /<em[^>]*>distributed systems<\/em>/);
+    assert.match(html, /<ul[^>]*>.*<li[^>]*>Practice SQL indexing<\/li>.*<\/ul>/);
+    assert.match(html, /<ol[^>]*>.*<li[^>]*>Audit architecture<\/li>.*<\/ol>/);
+    assert.match(html, /aria-label="Copy code snippet"/);
+    assert.match(html, /&lt;script&gt;alert/);
+    assert.equal(html.includes("<script>"), false);
+  });
+
+  it("23. U2 auto-titles default conversations once on first turn, ignores manual renames and tolerates PATCH failure", async () => {
+    const derivedLong = deriveConversationTitleFromPrompt(
+      "  How should I prepare for a senior backend systems design interview at a fast-growing fintech startup in 4 weeks?  "
+    );
+    assert.ok(derivedLong.length <= 120);
+    assert.equal(derivedLong.endsWith("..."), true);
+
+    const patchCalls = [];
+    let shouldFailPatch = false;
+
+    globalThis.fetch = async (url, opts) => {
+      if (opts?.method === "POST" && !url.endsWith("/messages")) {
+        const body = JSON.parse(opts.body);
+        const createdTitle = body?.title || DEFAULT_CONVERSATION_TITLE;
+        return {
+          ok: true,
+          status: 201,
+          headers: new Headers(),
+          json: async () => ({ conversation: { id: conv1, title: createdTitle } }),
+        };
+      }
+      if (opts?.method === "PATCH") {
+        const body = JSON.parse(opts.body);
+        patchCalls.push({ url, title: body.title });
+        if (shouldFailPatch) {
+          return {
+            ok: false,
+            status: 500,
+            headers: new Headers({ "content-type": "application/json" }),
+            json: async () => ({ error: "PATCH failed", code: "INTERNAL_ERROR" }),
+          };
+        }
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers(),
+          json: async () => ({ conversation: { id: conv1, title: body.title } }),
+        };
+      }
+      if (url.endsWith("/messages") && opts?.method === "POST") {
+        const body = JSON.parse(opts.body);
+        return makeSseResponse([
+          `event: message_start\ndata: ${JSON.stringify({ conversationId: conv1, correlationId: body.correlationId, userMessageId: "u-auto-1" })}\n\n`,
+          `event: content_delta\ndata: ${JSON.stringify({ conversationId: conv1, correlationId: body.correlationId, chunkIndex: 0, textDelta: "Plan ready." })}\n\n`,
+          `event: message_complete\ndata: ${JSON.stringify({
+            conversationId: conv1,
+            correlationId: body.correlationId,
+            assistantMessage: { id: "a-auto-1", role: "assistant", turnSequence: 2, correlationId: body.correlationId, status: "completed", content: "Plan ready." },
+            finishReason: "stop",
+          })}\n\n`,
+        ]);
+      }
+      return {
+        ok: true,
+        status: 200,
+        headers: new Headers(),
+        json: async () => ({ conversations: [], pagination: { hasMore: false } }),
+      };
+    };
+
+    const hook = createHookRunner(() => useCareerChat());
+    await hook.current.createConversation();
+    assert.equal(hook.current.activeConversation.title, DEFAULT_CONVERSATION_TITLE);
+
+    // Turn 1 triggers single auto-title PATCH
+    hook.current.setDraft(conv1, "Target senior backend role transition");
+    await hook.current.sendMessage();
+    await new Promise((r) => setTimeout(r, 15));
+
+    assert.equal(patchCalls.length, 1);
+    assert.equal(patchCalls[0].title, "Target senior backend role transition");
+    assert.equal(hook.current.activeConversation.title, "Target senior backend role transition");
+
+    // Turn 2 must NOT emit duplicate PATCH
+    hook.current.setDraft(conv1, "Follow up question on timeline");
+    await hook.current.sendMessage();
+    await new Promise((r) => setTimeout(r, 15));
+    assert.equal(patchCalls.length, 1);
+
+    // PATCH failure must not break turn completion or surface error banner
+    shouldFailPatch = true;
+    const hookFailPatch = createHookRunner(() => useCareerChat());
+    await hookFailPatch.current.createConversation();
+    hookFailPatch.current.setDraft(conv1, "Resilience under title failure");
+    await hookFailPatch.current.sendMessage();
+    await new Promise((r) => setTimeout(r, 15));
+    assert.equal(hookFailPatch.current.activeTurn, null);
+    assert.equal(hookFailPatch.current.listError, null);
+    assert.equal(hookFailPatch.current.messages[1].content, "Plan ready.");
+
+    // Manual rename before Turn 1 prevents auto-title overwrite
+    shouldFailPatch = false;
+    const hookManual = createHookRunner(() => useCareerChat());
+    await hookManual.current.createConversation();
+    await hookManual.current.renameConversation(conv1, "Custom Manual Title");
+    const patchesBeforeTurn = patchCalls.length;
+    hookManual.current.setDraft(conv1, "Another first prompt");
+    await hookManual.current.sendMessage();
+    await new Promise((r) => setTimeout(r, 15));
+    assert.equal(patchCalls.length, patchesBeforeTurn);
+    assert.equal(hookManual.current.activeConversation.title, "Custom Manual Title");
+  });
+
+  it("24-25. U2 ConversationSidebar search input and Advisory Mode privacy indicator render without emojis", async () => {
+    const sharedButtonStub = `const Button = ({ children, isLoading, ...props }) => React.createElement("button", props, children);`;
+    const cnStub = `const cn = (...parts) => parts.filter(Boolean).join(" ");`;
+    const modalStub = `
+      const Modal = ({ isOpen, children }) => (isOpen ? React.createElement("div", null, children) : null);
+      const ModalHeader = ({ children }) => React.createElement("div", null, children);
+      const ModalTitle = ({ children }) => React.createElement("h3", null, children);
+      const ModalContent = ({ children }) => React.createElement("div", null, children);
+      const ModalFooter = ({ children }) => React.createElement("div", null, children);
+    `;
+    const serviceConstStub = `const MAX_CONVERSATION_TITLE_LENGTH = 120;`;
+
+    const ConversationSidebar = await compileJsxForTest("src/components/career_strategist/ConversationSidebar.jsx", [
+      [/import\s*\{\s*createPortal\s*\}\s*from\s*["']react-dom["'];?/g, `const createPortal = (node) => node;`],
+      [/import\s+Button\s+from\s+["'][^"']+["'];?/g, sharedButtonStub],
+      [/import\s*\{[^}]*\}\s*from\s*["']\.\.\/shared\/Modal["'];?/g, modalStub],
+      [/import\s*\{\s*MAX_CONVERSATION_TITLE_LENGTH\s*\}\s*from\s*["'][^"']+["'];?/g, serviceConstStub],
+      [/import\s*\{\s*cn\s*\}\s*from\s*["'][^"']+["'];?/g, cnStub],
+    ]);
+
+    const sidebarHtml = renderToStaticMarkup(
+      React.createElement(ConversationSidebar, {
+        conversations: [
+          { id: conv1, title: "Backend Architect Plan" },
+          { id: conv2, title: "Frontend Portfolio Review" },
+        ],
+        activeConversationId: conv1,
+      })
+    );
+    assert.match(sidebarHtml, /placeholder="Search conversations\.\.\."/);
+    assert.match(sidebarHtml, /Backend Architect Plan/);
+    assert.match(sidebarHtml, /Frontend Portfolio Review/);
+
+    const workspaceSrc = fs.readFileSync(
+      path.resolve(import.meta.dirname, "../src/components/career_strategist/CareerChatWorkspace.jsx"),
+      "utf-8"
+    );
+    assert.match(
+      workspaceSrc,
+      /General Advisory Mode — Evolexa account data is not currently shared\./
+    );
+
+    const emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+    const formattingSrc = fs.readFileSync(
+      path.resolve(import.meta.dirname, "../src/utils/chatFormatting.js"),
+      "utf-8"
+    );
+    assert.equal(emojiRegex.test(formattingSrc), false, "Zero emojis permitted in chatFormatting.js");
   });
 });

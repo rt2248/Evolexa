@@ -244,11 +244,16 @@ async function requestJson(url, { method = "GET", body, signal, onUnauthorized }
   }
 
   if (!response.ok) {
-    if (response.status === 401) {
+    const retryAfter = parseRetryAfterHeader(response.headers);
+    const normalizedError = normalizeErrorPayload(response.status, parsed, retryAfter);
+    if (
+      response.status === 401 &&
+      normalizedError.code !== "AI_AUTHENTICATION_ERROR" &&
+      normalizedError.code !== "AUTHENTICATION_ERROR"
+    ) {
       clearAuthSessionOnUnauthorized(onUnauthorized);
     }
-    const retryAfter = parseRetryAfterHeader(response.headers);
-    throw normalizeErrorPayload(response.status, parsed, retryAfter);
+    throw normalizedError;
   }
 
   return parsed || {};
@@ -732,9 +737,6 @@ export async function streamChatMessage({
   }
 
   if (!response.ok) {
-    if (response.status === 401) {
-      clearAuthSessionOnUnauthorized(onUnauthorized);
-    }
     let errorData = null;
     try {
       errorData = typeof response.json === "function" ? await response.json() : null;
@@ -742,7 +744,16 @@ export async function streamChatMessage({
       errorData = null;
     }
     const retryAfter = parseRetryAfterHeader(response.headers);
-    throw normalizeErrorPayload(response.status, errorData, retryAfter, effectiveCorrelationId);
+    const normalizedError = normalizeErrorPayload(response.status, errorData, retryAfter, effectiveCorrelationId);
+    // Do not wipe the user's Evolexa session when the server's upstream AI provider key fails auth (HTTP 401 AI_AUTHENTICATION_ERROR).
+    if (
+      response.status === 401 &&
+      normalizedError.code !== "AI_AUTHENTICATION_ERROR" &&
+      normalizedError.code !== "AUTHENTICATION_ERROR"
+    ) {
+      clearAuthSessionOnUnauthorized(onUnauthorized);
+    }
+    throw normalizedError;
   }
 
   if (!response.body || typeof response.body.getReader !== "function") {
@@ -806,6 +817,7 @@ export async function streamChatMessage({
         finishReason: completedPayload.finishReason || "stop",
         isReplay: Boolean(completedPayload.isReplay),
         correlationId: effectiveCorrelationId,
+        contextGrounding: completedPayload.contextGrounding || null,
         sawDone,
       };
     }
@@ -845,6 +857,7 @@ export async function streamChatMessage({
       finishReason: completedPayload.finishReason || "stop",
       isReplay: Boolean(completedPayload.isReplay),
       correlationId: effectiveCorrelationId,
+      contextGrounding: completedPayload.contextGrounding || null,
       sawDone,
     };
   }

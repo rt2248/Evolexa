@@ -1,6 +1,10 @@
 import React, { useRef, useState, useEffect, useCallback, memo } from "react";
 import Button from "../shared/Button";
 import { ACTIVE_TURN_PHASES } from "../../hooks/useCareerChat";
+import {
+  parseMarkdownBlocks,
+  formatContextGroundingCaption,
+} from "../../utils/chatFormatting";
 import { cn } from "../../utils/cn";
 
 function formatMessageTime(isoDate) {
@@ -14,11 +18,172 @@ function formatMessageTime(isoDate) {
   }
 }
 
+function renderInlineNodes(nodes, keyPrefix) {
+  return nodes.map((node, index) => {
+    const key = `${keyPrefix}-${index}`;
+    switch (node.type) {
+      case "code":
+        return (
+          <code
+            key={key}
+            className="px-1.5 py-0.5 rounded bg-surface-secondary border border-border-subtle/70 font-mono text-[0.84em] text-ink break-words"
+          >
+            {node.text}
+          </code>
+        );
+      case "bold":
+        return (
+          <strong key={key} className="font-semibold text-ink">
+            {node.text}
+          </strong>
+        );
+      case "italic":
+        return (
+          <em key={key} className="italic">
+            {node.text}
+          </em>
+        );
+      default:
+        return <React.Fragment key={key}>{node.text}</React.Fragment>;
+    }
+  });
+}
+
+function CodeBlock({ language, content }) {
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const handleCopy = async () => {
+    if (!content) return;
+    try {
+      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(content);
+      } else if (typeof document !== "undefined") {
+        const textarea = document.createElement("textarea");
+        textarea.value = content;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+      }
+      setCopied(true);
+      if (timerRef.current) clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <div className="my-2.5 rounded-lg overflow-hidden border border-border-primary bg-surface-secondary/90">
+      <div className="flex items-center justify-between gap-2 px-3 py-1.5 border-b border-border-subtle/70 bg-surface-elevated/60">
+        <span className="text-[11px] font-mono text-ink-secondary uppercase tracking-wider">
+          {language || "code"}
+        </span>
+        <button
+          type="button"
+          onClick={handleCopy}
+          aria-label={copied ? "Code copied to clipboard" : "Copy code snippet"}
+          className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-medium text-ink-secondary hover:text-ink hover:bg-surface-overlay/70 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+        >
+          {copied ? (
+            <>
+              <svg className="w-3.5 h-3.5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span className="text-brand">Copied</span>
+            </>
+          ) : (
+            <>
+              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.9" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>Copy</span>
+            </>
+          )}
+        </button>
+      </div>
+      <pre className="p-3 overflow-x-auto custom-scrollbar text-xs sm:text-[13px] leading-relaxed font-mono text-ink">
+        <code>{content}</code>
+      </pre>
+    </div>
+  );
+}
+
+const MarkdownMessageContent = memo(function MarkdownMessageContent({ content }) {
+  const blocks = parseMarkdownBlocks(content);
+
+  if (blocks.length === 0) {
+    return null;
+  }
+
+  return (
+    <div className="space-y-2.5 text-sm text-ink leading-relaxed break-words">
+      {blocks.map((block, index) => {
+        const key = `md-block-${index}`;
+        if (block.type === "heading") {
+          const Tag = block.level <= 2 ? `h${Math.max(2, block.level + 1)}` : "h4";
+          const sizeClass =
+            block.level === 1
+              ? "text-base sm:text-lg font-display font-semibold text-ink tracking-tight pt-1"
+              : block.level === 2
+              ? "text-sm sm:text-base font-display font-semibold text-ink tracking-tight pt-0.5"
+              : "text-sm font-display font-semibold text-ink";
+          return (
+            <Tag key={key} className={sizeClass}>
+              {renderInlineNodes(block.children, key)}
+            </Tag>
+          );
+        }
+
+        if (block.type === "code") {
+          return <CodeBlock key={key} language={block.language} content={block.content} />;
+        }
+
+        if (block.type === "list") {
+          const ListTag = block.ordered ? "ol" : "ul";
+          return (
+            <ListTag
+              key={key}
+              className={cn(
+                "pl-5 space-y-1.5",
+                block.ordered ? "list-decimal" : "list-disc"
+              )}
+            >
+              {block.items.map((itemNodes, itemIndex) => (
+                <li key={`${key}-item-${itemIndex}`} className="leading-relaxed">
+                  {renderInlineNodes(itemNodes, `${key}-item-${itemIndex}`)}
+                </li>
+              ))}
+            </ListTag>
+          );
+        }
+
+        return (
+          <p key={key} className="whitespace-pre-wrap leading-relaxed">
+            {renderInlineNodes(block.children, key)}
+          </p>
+        );
+      })}
+    </div>
+  );
+});
+
 const PersistedMessageRow = memo(function PersistedMessageRow({ message }) {
   const isUser = message.role === "user";
   const isInterrupted = !isUser && message.status === "aborted";
   const isFailed = !isUser && message.status === "failed";
   const timeLabel = formatMessageTime(message.createdAt);
+  const groundingCaption = !isUser ? formatContextGroundingCaption(message.contextGrounding) : null;
 
   if (isUser) {
     return (
@@ -64,12 +229,16 @@ const PersistedMessageRow = memo(function PersistedMessageRow({ message }) {
         </div>
 
         {message.content ? (
-          <div className="text-sm text-ink leading-relaxed whitespace-pre-wrap break-words">
-            {message.content}
-          </div>
+          <MarkdownMessageContent content={message.content} />
         ) : (
           <p className="text-sm italic text-ink-secondary">
             No response content was saved before interruption.
+          </p>
+        )}
+
+        {groundingCaption && (
+          <p className="text-[11px] font-mono text-ink-secondary pt-0.5">
+            {groundingCaption}
           </p>
         )}
       </div>
@@ -91,6 +260,7 @@ export default function ChatMessageThread({
   onReplayTurn,
   onCheckStatus,
   onAbandonTurn,
+  onOpenWorkflow,
   className,
 }) {
   const scrollContainerRef = useRef(null);
@@ -219,13 +389,40 @@ export default function ChatMessageThread({
             <div className="h-24 w-3/4 rounded-lg bg-surface-secondary/50 animate-pulse" />
           </div>
         ) : messages.length === 0 && !activeTurn ? (
-          <div className="py-12 max-w-xl mx-auto text-center space-y-2">
-            <h3 className="font-display text-lg font-semibold text-ink">
-              {activeConversation.title}
-            </h3>
-            <p className="text-sm text-ink-secondary leading-relaxed">
-              Submit a question below to begin your session.
-            </p>
+          <div className="py-12 max-w-2xl mx-auto text-center space-y-5">
+            <div className="space-y-2">
+              <h3 className="font-display text-lg font-semibold text-ink">
+                {activeConversation.title}
+              </h3>
+              <p className="text-sm text-ink-secondary leading-relaxed">
+                Submit a question below, or launch a structured strategy workflow.
+              </p>
+            </div>
+
+            {onOpenWorkflow && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left max-w-xl mx-auto pt-1">
+                {[
+                  { id: "transition_plan", label: "Transition Plan", hint: "Map skills to a target role" },
+                  { id: "interview_prep", label: "Interview Prep", hint: "6-stage technical & STAR practice" },
+                  { id: "skill_roadmap", label: "Skill Roadmap", hint: "Prioritize missing vs. undocumented skills" },
+                  { id: "application_strategy", label: "Application Strategy", hint: "Prioritize saved roles & scores" },
+                ].map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => onOpenWorkflow(item.id)}
+                    className="px-3.5 py-2.5 rounded-lg border border-border-subtle/80 bg-surface-secondary/40 hover:bg-surface-elevated/70 hover:border-brand/45 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+                  >
+                    <span className="block text-xs font-display font-semibold text-ink">
+                      {item.label}
+                    </span>
+                    <span className="block text-[11px] text-ink-secondary mt-0.5">
+                      {item.hint}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         ) : (
           messages.map((msg) => (
@@ -273,12 +470,16 @@ export default function ChatMessageThread({
               </div>
 
               {activeTurn.streamedText ? (
-                <div className="text-sm text-ink leading-relaxed whitespace-pre-wrap break-words">
-                  {activeTurn.streamedText}
-                </div>
+                <MarkdownMessageContent content={activeTurn.streamedText} />
               ) : activeTurn.phase === ACTIVE_TURN_PHASES.SUBMITTING ? (
                 <p className="text-sm text-ink-secondary">Preparing response...</p>
               ) : null}
+
+              {formatContextGroundingCaption(activeTurn.contextGrounding) && (
+                <p className="text-[11px] font-mono text-ink-secondary pt-0.5">
+                  {formatContextGroundingCaption(activeTurn.contextGrounding)}
+                </p>
+              )}
             </div>
           </div>
         )}

@@ -274,7 +274,8 @@ function createCareerChatController({
               messageId: startMeta.messageId || null,
               isReplay: Boolean(startMeta.isReplay),
               attemptId: startMeta.attemptId,
-              usageRequestId: startMeta.usageRequestId
+              usageRequestId: startMeta.usageRequestId,
+              contextGrounding: startMeta.contextGrounding || null
             });
           },
           onDelta: async (deltaMeta) => {
@@ -295,7 +296,8 @@ function createCareerChatController({
         correlationId,
         assistantMessage: result.assistantMessage,
         finishReason: result.finishReason,
-        isReplay: Boolean(result.isReplay)
+        isReplay: Boolean(result.isReplay),
+        contextGrounding: result.contextGrounding || null
       });
       writeSseEvent("done", {
         conversationId: result.conversation.id,

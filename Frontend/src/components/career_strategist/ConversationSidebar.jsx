@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
 import Button from "../shared/Button";
 import {
   Modal,
@@ -33,9 +34,17 @@ export default function ConversationSidebar({
   const [editingTitle, setEditingTitle] = useState("");
   const [renameError, setRenameError] = useState("");
   const [confirmDeleteTarget, setConfirmDeleteTarget] = useState(null);
+  const [searchQuery, setSearchQuery] = useState("");
 
   const editInputRef = useRef(null);
   const deleteTriggerRef = useRef(null);
+
+  const normalizedSearch = searchQuery.trim().toLowerCase();
+  const visibleConversations = normalizedSearch
+    ? conversations.filter((conv) =>
+        (conv.title || "").toLowerCase().includes(normalizedSearch)
+      )
+    : conversations;
 
   useEffect(() => {
     if (editingId && editInputRef.current) {
@@ -159,6 +168,52 @@ export default function ConversationSidebar({
         </div>
       )}
 
+      {/* Search Filter */}
+      {conversations.length > 0 && (
+        <div className="px-3 py-2 border-b border-border-subtle/50 shrink-0">
+          <div className="relative flex items-center">
+            <svg
+              className="w-3.5 h-3.5 text-ink-secondary absolute left-2.5 pointer-events-none"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="1.9"
+                d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"
+              />
+            </svg>
+            <label htmlFor="conversation-sidebar-search" className="sr-only">
+              Search conversations
+            </label>
+            <input
+              id="conversation-sidebar-search"
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search conversations..."
+              aria-label="Search conversations"
+              className="w-full h-8 pl-8 pr-7 text-xs bg-surface-secondary/75 text-ink placeholder:text-ink-secondary/75 rounded-md border border-border-subtle/80 focus:outline-none focus:border-brand/60 focus:ring-2 focus:ring-brand/25 transition-colors"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                aria-label="Clear search"
+                className="absolute right-1.5 min-h-[24px] min-w-[24px] inline-flex items-center justify-center rounded text-ink-secondary hover:text-ink hover:bg-surface-overlay/70 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+              >
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* Scrollable Conversation List */}
       <div className="flex-1 overflow-y-auto custom-scrollbar divide-y divide-border-subtle/45">
         {isLoadingList && conversations.length === 0 ? (
@@ -174,8 +229,23 @@ export default function ConversationSidebar({
               Create a conversation to start asking career strategy questions.
             </p>
           </div>
+        ) : visibleConversations.length === 0 ? (
+          <div className="p-6 text-center space-y-2.5">
+            <p className="text-sm font-medium text-ink">No matching conversations</p>
+            <p className="text-xs text-ink-secondary leading-relaxed break-words">
+              No saved titles match &ldquo;{searchQuery.trim()}&rdquo;.
+            </p>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setSearchQuery("")}
+              className="text-xs"
+            >
+              Clear search
+            </Button>
+          </div>
         ) : (
-          conversations.map((conv) => {
+          visibleConversations.map((conv) => {
             const isActive = conv.id === activeConversationId;
             const isMutating = Boolean(mutatingIds[conv.id]);
             const isEditing = editingId === conv.id;
@@ -313,43 +383,48 @@ export default function ConversationSidebar({
         )}
       </div>
 
-      {/* Delete Confirmation Modal */}
-      <Modal
-        isOpen={Boolean(confirmDeleteTarget)}
-        onClose={closeDeleteModal}
-        size="sm"
-      >
-        <ModalHeader onClose={closeDeleteModal}>
-          <ModalTitle>Delete Conversation</ModalTitle>
-        </ModalHeader>
-        <ModalContent>
-          <p className="text-sm text-ink-secondary leading-relaxed">
-            Delete{" "}
-            <span className="font-semibold text-ink">
-              {confirmDeleteTarget?.title || "this conversation"}
-            </span>
-            ? All messages in this thread will be permanently removed.
-          </p>
-        </ModalContent>
-        <ModalFooter>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={closeDeleteModal}
-            disabled={confirmDeleteTarget ? Boolean(mutatingIds[confirmDeleteTarget.id]) : false}
-          >
-            Cancel
-          </Button>
-          <Button
-            variant="destructive"
-            size="sm"
-            onClick={handleConfirmDelete}
-            isLoading={confirmDeleteTarget ? Boolean(mutatingIds[confirmDeleteTarget.id]) : false}
-          >
-            Delete Conversation
-          </Button>
-        </ModalFooter>
-      </Modal>
+      {/* Delete Confirmation Modal (portaled outside glass backdrop-filter ancestors) */}
+      {typeof document !== "undefined"
+        ? createPortal(
+            <Modal
+              isOpen={Boolean(confirmDeleteTarget)}
+              onClose={closeDeleteModal}
+              size="sm"
+            >
+              <ModalHeader onClose={closeDeleteModal}>
+                <ModalTitle>Delete Conversation</ModalTitle>
+              </ModalHeader>
+              <ModalContent>
+                <p className="text-sm text-ink-secondary leading-relaxed">
+                  Delete{" "}
+                  <span className="font-semibold text-ink">
+                    {confirmDeleteTarget?.title || "this conversation"}
+                  </span>
+                  ? All messages in this thread will be permanently removed.
+                </p>
+              </ModalContent>
+              <ModalFooter>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={closeDeleteModal}
+                  disabled={confirmDeleteTarget ? Boolean(mutatingIds[confirmDeleteTarget.id]) : false}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  variant="destructive"
+                  size="sm"
+                  onClick={handleConfirmDelete}
+                  isLoading={confirmDeleteTarget ? Boolean(mutatingIds[confirmDeleteTarget.id]) : false}
+                >
+                  Delete Conversation
+                </Button>
+              </ModalFooter>
+            </Modal>,
+            document.body
+          )
+        : null}
     </aside>
   );
 }
