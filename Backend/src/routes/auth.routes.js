@@ -1,13 +1,17 @@
 const express = require("express");
 const router = express.Router();
 
-const { signup, login, getMe, changePassword } = require("../controller/auth.controller");
+const { signup, login, getMe, changePassword, googleAuthStart, googleAuthCallback } = require("../controller/auth.controller");
 const verifyToken = require("../middleware/auth.middleware");
-const { signupLimiter, loginLimiter, changePasswordLimiter } = require("../middleware/rateLimiter");
+const { signupLimiter, loginLimiter, changePasswordLimiter, googleAuthLimiter } = require("../middleware/rateLimiter");
 
 // Public authentication routes (rate limited by IP)
 router.post("/signup", signupLimiter, signup);
 router.post("/login", loginLimiter, login);
+
+// Public Google OAuth 2.0 Authorization Code flow routes
+router.get("/google", googleAuthLimiter, googleAuthStart);
+router.get("/google/callback", googleAuthLimiter, googleAuthCallback);
 
 // Authenticated user identity route
 router.get("/me", verifyToken, getMe);

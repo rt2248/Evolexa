@@ -3,6 +3,7 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const pool = require("./configs/db");
+const { runSchemaMigrations } = require("./services/db/migrationRunner");
 
 // Unit 4, 7, 9 & 10 AI Infrastructure
 const { LeaseFencingEngine } = require("./services/ai/LeaseFencingEngine");
@@ -209,6 +210,23 @@ async function startServer(options = {}) {
     return null;
   }
 
+  // Step 1.5: Automatic Tracked Schema Migrations (enabled on CLI start unless AUTO_MIGRATE=false)
+  if (options.autoMigrate === true || typeof options.runMigrationsFn === "function") {
+    try {
+      const migrateResult = await (options.runMigrationsFn || runSchemaMigrations)({
+        pool: effectivePool
+      });
+      console.log(
+        `[STARTUP] Schema migrations verified: ${migrateResult.applied.length} applied, ` +
+        `${migrateResult.baselined.length} baselined, ${migrateResult.skipped.length} up to date.`
+      );
+    } catch (migErr) {
+      console.error("[STARTUP_FATAL] Schema migration failed:", migErr.message);
+      await effectiveCoordinator.abortStartup(migErr, { stage: "SCHEMA_MIGRATION" });
+      return null;
+    }
+  }
+
   // Step 2: Unit 4 Lease Fencing Bootstrap (STANDBY)
   try {
     await effectiveLeaseEngine.initialize();
@@ -284,7 +302,7 @@ async function startServer(options = {}) {
 
 // Auto-start when executed directly from CLI
 if (require.main === module) {
-  startServer().catch((err) => {
+  startServer({ autoMigrate: process.env.AUTO_MIGRATE !== "false" }).catch((err) => {
     console.error("[FATAL] Unhandled server bootstrap error:", err);
     process.exit(1);
   });

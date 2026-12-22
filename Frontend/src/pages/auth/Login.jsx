@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 
 import StarField from '../../components/signup_page/StarField';
 import WelcomeLine from '../../components/signup_page/WelcomeLine';
@@ -15,8 +15,21 @@ import codeSarthi from '../../assets/logos/platforms/codesarthi.svg';
 import arrowBack from '../../assets/icons/navigation/arrow-back.svg';
 import { getApiUrl } from '../../utils/config';
 
+const OAUTH_ERROR_MESSAGES = {
+    google_denied: 'Google sign-in was cancelled.',
+    missing_code: 'Google sign-in did not return an authorization code.',
+    invalid_state: 'Your sign-in session expired or failed verification. Please try again.',
+    email_unverified: 'Please verify your email address with Google before signing in.',
+    account_conflict: 'This email is already linked to a different Google account.',
+    token_exchange_failed: 'Could not complete Google authentication. Please try again.',
+    not_configured: 'Google Sign-In is not configured on the server yet.',
+    invalid_callback: 'Invalid sign-in response received. Please try again.',
+    server_error: 'Something went wrong during Google sign-in. Please try again.',
+};
+
 const Login = () => {
     const navigate = useNavigate();
+    const [searchParams, setSearchParams] = useSearchParams();
     const { theme } = useAppTheme();
     const [apiError, setApiError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -28,6 +41,21 @@ const Login = () => {
         reset,
         formState: { errors },
     } = useForm();
+
+    useEffect(() => {
+        const oauthError = searchParams.get('oauth_error');
+        if (oauthError) {
+            setApiError(OAUTH_ERROR_MESSAGES[oauthError] || 'Google sign-in failed. Please try again.');
+            setIsLoading(false);
+            setSearchParams({}, { replace: true });
+        }
+    }, [searchParams, setSearchParams]);
+
+    const handleGoogleLogin = () => {
+        setApiError('');
+        setIsLoading(true);
+        window.location.assign(getApiUrl('/api/auth/google'));
+    };
 
     const onSubmit = async (data) => {
         setApiError('');
@@ -200,9 +228,14 @@ const Login = () => {
                                 <div className="flex-1 h-px bg-border-subtle" />
                             </div>
 
-                            <Link to="/" className="w-full flex items-center justify-center py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-surface-secondary/70 hover:bg-surface-elevated border border-border-primary text-ink transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50">
+                            <button
+                                type="button"
+                                onClick={handleGoogleLogin}
+                                disabled={isSubmitting || isLoading}
+                                className="w-full flex items-center justify-center py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-surface-secondary/70 hover:bg-surface-elevated border border-border-primary text-ink cursor-pointer transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-50 disabled:pointer-events-none"
+                            >
                                 <img src={googleIcon} alt="" className="mr-2 h-4 w-4" /> Continue with Google
-                            </Link>
+                            </button>
 
                             <Link to="/" className="w-full flex items-center justify-center py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-surface-secondary/70 hover:bg-surface-elevated border border-border-primary text-ink transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50">
                                 <img src={codeSarthi} alt="" className="mr-2 h-4 w-4 sidebar-icon" /> Continue with CodeSarthi

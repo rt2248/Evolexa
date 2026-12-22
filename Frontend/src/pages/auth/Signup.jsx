@@ -29,6 +29,12 @@ const SignUp = () => {
         formState: { errors },
     } = useForm();
 
+    const handleGoogleLogin = () => {
+        setApiError('');
+        setIsLoading(true);
+        window.location.assign(getApiUrl('/api/auth/google'));
+    };
+
     const onSubmit = async (data) => {
         setApiError('');
         setIsSubmitting(true);
@@ -263,9 +269,14 @@ const SignUp = () => {
                                 <div className="flex-1 h-px bg-border-subtle" />
                             </div>
 
-                            <Link to="/" className="w-full flex items-center justify-center py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-surface-secondary/70 hover:bg-surface-elevated border border-border-primary text-ink transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50">
+                            <button
+                                type="button"
+                                onClick={handleGoogleLogin}
+                                disabled={isSubmitting || isLoading}
+                                className="w-full flex items-center justify-center py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-surface-secondary/70 hover:bg-surface-elevated border border-border-primary text-ink cursor-pointer transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-50 disabled:pointer-events-none"
+                            >
                                 <img src={googleIcon} alt="" className="mr-2 h-4 w-4" /> Continue with Google
-                            </Link>
+                            </button>
 
                             <Link to="/" className="w-full flex items-center justify-center py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-surface-secondary/70 hover:bg-surface-elevated border border-border-primary text-ink transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50">
                                 <img src={codeSarthi} alt="" className="mr-2 h-4 w-4 sidebar-icon" /> Continue with CodeSarthi

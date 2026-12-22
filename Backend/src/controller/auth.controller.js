@@ -1,14 +1,35 @@
+const crypto = require("crypto");
 const jwt = require("jsonwebtoken");
 const { hashPassword, comparePassword } = require("../utils/hash");
 const { validatePassword } = require("../utils/passwordPolicy");
 const {
     findUserbyEmail,
     findUserbyUsername,
+    findUserByGoogleId,
     findUserById,
     getUserAuthDetailsById,
     createUser,
+    createGoogleUser,
+    linkGoogleAccountToUser,
     updateUserPasswordAndInvalidateSessions,
 } = require("../models/files/user.model");
+const {
+    OAUTH_STATE_COOKIE,
+    OAUTH_PKCE_COOKIE,
+    parseCookies,
+    generatePkcePair,
+    createSignedState,
+    verifySignedState,
+    getRequestProtocol,
+    getFrontendUrl,
+    getRedirectUri,
+    buildOAuthCookie,
+    buildGoogleAuthorizationUrl,
+    exchangeCodeForTokens,
+    verifyGoogleIdTokenPayload,
+    buildUsernameBase,
+    appendRandomSuffix,
+} = require("../services/auth/googleOAuth");
 
 /**
  * User Registration
@@ -118,6 +139,10 @@ const login = async (req, res) => {
             return res.status(401).json({ message: "Invalid credentials" });
         }
 
+        if (!user.password_hash) {
+            return res.status(401).json({ message: "This account uses Google Sign-In. Please continue with Google." });
+        }
+
         const passwordMatch = await comparePassword(password, user.password_hash);
         if (!passwordMatch) {
             return res.status(401).json({ message: "Invalid credentials" });
@@ -171,6 +196,8 @@ const getMe = async (req, res) => {
                 username: user.user_name,
                 createdAt: user.created_at,
                 passwordChangedAt: user.password_changed_at || null,
+                authProvider: user.auth_provider || "local",
+                hasPassword: user.has_password !== undefined ? Boolean(user.has_password) : true,
             },
         });
     } catch (error) {
@@ -226,6 +253,10 @@ const changePassword = async (req, res) => {
             return res.status(404).json({ message: "User account not found" });
         }
 
+        if (!user.password_hash) {
+            return res.status(400).json({ message: "This account signs in with Google and does not have a password set." });
+        }
+
         // 6. Verify current password
         const isCurrentMatch = await comparePassword(currentPassword, user.password_hash);
         if (!isCurrentMatch) {
@@ -268,9 +299,178 @@ const changePassword = async (req, res) => {
     }
 };
 
+/**
+ * GET /api/auth/google
+ * Initiates the server-side Google OAuth 2.0 Authorization Code flow with PKCE and CSRF state.
+ */
+const googleAuthStart = (req, res) => {
+    const frontendUrl = getFrontendUrl();
+    const clientId = (process.env.GOOGLE_CLIENT_ID || "").trim();
+    const clientSecret = (process.env.GOOGLE_CLIENT_SECRET || "").trim();
+
+    if (!clientId || !clientSecret || !process.env.JWT_SECRET) {
+        console.error("Google OAuth start error: missing GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, or JWT_SECRET");
+        return res.redirect(`${frontendUrl}/login?oauth_error=not_configured`);
+    }
+
+    const nonce = crypto.randomBytes(24).toString("base64url");
+    const state = createSignedState(nonce);
+    const { codeVerifier, codeChallenge } = generatePkcePair();
+    const redirectUri = getRedirectUri(req);
+    const secure = process.env.NODE_ENV === "production" || getRequestProtocol(req) === "https";
+
+    res.setHeader("Set-Cookie", [
+        buildOAuthCookie(OAUTH_STATE_COOKIE, nonce, { maxAgeSeconds: 600, secure }),
+        buildOAuthCookie(OAUTH_PKCE_COOKIE, codeVerifier, { maxAgeSeconds: 600, secure }),
+    ]);
+
+    const authUrl = buildGoogleAuthorizationUrl({
+        clientId,
+        redirectUri,
+        state,
+        codeChallenge,
+    });
+
+    return res.redirect(authUrl);
+};
+
+/**
+ * GET /api/auth/google/callback
+ * Verifies CSRF state + PKCE, exchanges the Google authorization code server-side,
+ * finds/links/creates the user, issues Evolexa's JWT, and redirects back via URL fragment.
+ */
+const googleAuthCallback = async (req, res) => {
+    const frontendUrl = getFrontendUrl();
+    const secure = process.env.NODE_ENV === "production" || getRequestProtocol(req) === "https";
+
+    // Always clear one-time OAuth cookies immediately to prevent replay
+    res.setHeader("Set-Cookie", [
+        buildOAuthCookie(OAUTH_STATE_COOKIE, "", { maxAgeSeconds: 0, secure }),
+        buildOAuthCookie(OAUTH_PKCE_COOKIE, "", { maxAgeSeconds: 0, secure }),
+    ]);
+
+    const redirectWithError = (code) => res.redirect(`${frontendUrl}/login?oauth_error=${encodeURIComponent(code)}`);
+
+    if (req.query.error) {
+        return redirectWithError("google_denied");
+    }
+
+    const code = typeof req.query.code === "string" ? req.query.code.trim() : "";
+    const stateParam = typeof req.query.state === "string" ? req.query.state : "";
+
+    if (!code) {
+        return redirectWithError("missing_code");
+    }
+
+    const clientId = (process.env.GOOGLE_CLIENT_ID || "").trim();
+    const clientSecret = (process.env.GOOGLE_CLIENT_SECRET || "").trim();
+    if (!clientId || !clientSecret || !process.env.JWT_SECRET) {
+        return redirectWithError("not_configured");
+    }
+
+    const cookies = parseCookies(req.headers.cookie);
+    const cookieNonce = cookies[OAUTH_STATE_COOKIE];
+    const codeVerifier = cookies[OAUTH_PKCE_COOKIE];
+
+    const stateCheck = verifySignedState(stateParam, cookieNonce);
+    if (!stateCheck.valid || !codeVerifier) {
+        return redirectWithError("invalid_state");
+    }
+
+    try {
+        const redirectUri = getRedirectUri(req);
+        const tokens = await exchangeCodeForTokens({
+            code,
+            codeVerifier,
+            clientId,
+            clientSecret,
+            redirectUri,
+        });
+
+        const profile = verifyGoogleIdTokenPayload(tokens.id_token, { expectedClientId: clientId });
+
+        let user = await findUserByGoogleId(profile.googleId);
+
+        if (!user) {
+            const existingByEmail = await findUserbyEmail(profile.email);
+            if (existingByEmail) {
+                if (existingByEmail.google_id && existingByEmail.google_id !== profile.googleId) {
+                    return redirectWithError("account_conflict");
+                }
+                user = (await linkGoogleAccountToUser(existingByEmail.id, profile.googleId)) || existingByEmail;
+            } else {
+                const usernameBase = buildUsernameBase(profile.email);
+                let created = null;
+
+                for (let attempt = 0; attempt < 6; attempt++) {
+                    const candidateUsername = attempt === 0 ? usernameBase : appendRandomSuffix(usernameBase);
+                    try {
+                        created = await createGoogleUser({
+                            firstName: profile.firstName,
+                            lastName: profile.lastName,
+                            email: profile.email,
+                            userName: candidateUsername,
+                            googleId: profile.googleId,
+                        });
+                        break;
+                    } catch (insertErr) {
+                        if (insertErr.code !== "23505") throw insertErr;
+                        const detail = String(insertErr.detail || "");
+                        const constraint = String(insertErr.constraint || "");
+                        if (detail.includes("email") || constraint.includes("email")) {
+                            const racedUser = await findUserbyEmail(profile.email);
+                            if (racedUser && (!racedUser.google_id || racedUser.google_id === profile.googleId)) {
+                                created = racedUser.google_id
+                                    ? racedUser
+                                    : (await linkGoogleAccountToUser(racedUser.id, profile.googleId)) || racedUser;
+                                break;
+                            }
+                            return redirectWithError("account_conflict");
+                        }
+                        if (detail.includes("google_id") || constraint.includes("google_id")) {
+                            created = await findUserByGoogleId(profile.googleId);
+                            if (created) break;
+                        }
+                        // Otherwise username collided; retry with random suffix
+                    }
+                }
+
+                if (!created) {
+                    return redirectWithError("server_error");
+                }
+                user = created;
+            }
+        }
+
+        const appToken = jwt.sign(
+            {
+                userId: user.id,
+                email: user.email,
+                tokenVersion: user.token_version || 1,
+            },
+            process.env.JWT_SECRET,
+            { expiresIn: "7d" }
+        );
+
+        // Return token in URL fragment so it is never sent to servers or Referer headers
+        return res.redirect(`${frontendUrl}/oauth/callback#token=${encodeURIComponent(appToken)}`);
+    } catch (error) {
+        console.error("Google OAuth callback error:", error.message);
+        if (error.code === "EMAIL_UNVERIFIED") {
+            return redirectWithError("email_unverified");
+        }
+        if (error.code === "TOKEN_EXCHANGE_FAILED") {
+            return redirectWithError("token_exchange_failed");
+        }
+        return redirectWithError("server_error");
+    }
+};
+
 module.exports = {
     signup,
     login,
     getMe,
     changePassword,
+    googleAuthStart,
+    googleAuthCallback,
 };

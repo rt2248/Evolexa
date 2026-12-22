@@ -4,6 +4,7 @@ import { Routes, Route } from 'react-router-dom'
 import LandingPage from '../pages/LandingPage'
 import SignUp from '../pages/auth/Signup'
 import Login from '../pages/auth/Login'
+import OAuthCallback from '../pages/auth/OAuthCallback'
 import Dashboard from '../pages/dashboard/Dashboard'
 import Profile from '../pages/dashboard/Profile'
 import Applications from '../pages/dashboard/Applications'
@@ -21,6 +22,7 @@ const AppRoutes = () => {
       <Route path='/' element={<LandingPage />} />
       <Route path='/signup' element={<SignUp />} />
       <Route path='/login' element={<Login />} />
+      <Route path='/oauth/callback' element={<OAuthCallback />} />
 
       <Route element={
         <ProtectedRoutes>

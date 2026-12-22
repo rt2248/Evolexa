@@ -58,9 +58,19 @@ const careerAssessmentLimiter = rateLimit({
     message: { message: "Too many career assessment requests. Please try again after 15 minutes." },
 });
 
+// 5. Google OAuth Limiter: Max 30 OAuth flow requests per 15 minutes per IP
+const googleAuthLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    max: 30,
+    standardHeaders: "draft-7",
+    legacyHeaders: false,
+    message: { message: "Too many Google sign-in attempts. Please try again later." },
+});
+
 module.exports = {
     loginLimiter,
     signupLimiter,
     changePasswordLimiter,
     careerAssessmentLimiter,
+    googleAuthLimiter,
 };
