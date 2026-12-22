@@ -66,7 +66,8 @@ All official brand marks and external identity providers are centralized under `
 | `evolexa` | `brand` | `Frontend/src/assets/logos/brand/evolexa.svg` | SVG | `121 x 89` (viewBox `0 0 121 89`) | Official vector logomark; fill adapts via CSS | Brand mark identity |
 | `job-tracker` | `brand` | `Frontend/src/assets/logos/brand/job-tracker.png` | PNG | `512 x 512` (Raster) | Legacy product logo mark | Preserved historical branding asset |
 | `google` | `platforms` | `Frontend/src/assets/logos/platforms/google.svg` | SVG | `48 x 48` (viewBox `-0.5 0 48 48`) | Multi-color official Google G mark | OAuth continue button (`Login.jsx`, `Signup.jsx`) |
-| `codesarthi` | `platforms` | `Frontend/src/assets/logos/platforms/codesarthi.svg` | SVG | `1000 x 1000` (Vector + embedded) | Dark/Light media query responsive | OAuth continue button (`Login.jsx`, `Signup.jsx`) |
+| `github` | `platforms` | `Frontend/src/assets/logos/platforms/github.svg` | SVG | `24 x 24` (viewBox `0 0 24 24`) | Monochrome Invertocat mark; adapts via `.sidebar-icon` | OAuth continue button (`Login.jsx`, `Signup.jsx`) |
+| `codesarthi` | `platforms` | `Frontend/src/assets/logos/platforms/codesarthi.svg` | SVG | `1000 x 1000` (Vector + embedded) | Dark/Light media query responsive | Legacy preserved asset (replaced by GitHub on auth screens) |
 
 ---
 

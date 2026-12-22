@@ -11,7 +11,7 @@ import ThemeToggleButton from '../../components/shared/ThemeToggleButton';
 import AmbientBackdrop from '../../components/shared/AmbientBackdrop';
 import './auth-page.css';
 import googleIcon from '../../assets/logos/platforms/google.svg';
-import codeSarthi from '../../assets/logos/platforms/codesarthi.svg';
+import githubIcon from '../../assets/logos/platforms/github.svg';
 import arrowBack from '../../assets/icons/navigation/arrow-back.svg';
 import { getApiUrl } from '../../utils/config';
 
@@ -237,9 +237,14 @@ const Login = () => {
                                 <img src={googleIcon} alt="" className="mr-2 h-4 w-4" /> Continue with Google
                             </button>
 
-                            <Link to="/" className="w-full flex items-center justify-center py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-surface-secondary/70 hover:bg-surface-elevated border border-border-primary text-ink transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50">
-                                <img src={codeSarthi} alt="" className="mr-2 h-4 w-4 sidebar-icon" /> Continue with CodeSarthi
-                            </Link>
+                            <button
+                                type="button"
+                                disabled
+                                title="GitHub sign-in coming soon"
+                                className="w-full flex items-center justify-center py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-surface-secondary/70 border border-border-primary text-ink opacity-70 cursor-not-allowed transition-all"
+                            >
+                                <img src={githubIcon} alt="" className="mr-2 h-4 w-4 sidebar-icon" /> Continue with GitHub
+                            </button>
 
                             <Link to="/signup" className="mt-2 text-sm text-ink-secondary hover:text-brand hover:underline font-mono transition-colors">
                                 Create new account
