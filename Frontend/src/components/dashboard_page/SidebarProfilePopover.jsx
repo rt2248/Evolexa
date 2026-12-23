@@ -119,11 +119,11 @@ const SidebarProfilePopover = ({
               onClick={() => onSelectTab(item.id)}
               aria-current={isActive ? "page" : undefined}
               className={cn(
-                "group flex items-center gap-2 px-2 py-1.5 rounded-lg text-left text-sm font-medium transition-all duration-150 outline-none cursor-pointer border select-none min-h-[32px]",
+                "group flex items-center gap-2 px-2 py-1.5 rounded-lg text-left text-sm font-medium transition-colors duration-150 outline-none cursor-pointer select-none min-h-[32px]",
                 "focus-visible:ring-2 focus-visible:ring-brand/50",
                 isActive
-                  ? "bg-brand/15 text-brand font-semibold border-brand/40 shadow-xs"
-                  : "text-ink-secondary hover:text-ink hover:bg-surface-overlay/60 border-transparent"
+                  ? "bg-brand/15 text-brand font-semibold"
+                  : "text-ink-secondary hover:text-ink hover:bg-surface-overlay/60"
               )}
             >
               <span

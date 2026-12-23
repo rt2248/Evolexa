@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState, useCallback } from "react"
+import React, { useRef, useEffect, useLayoutEffect, useState, useCallback } from "react"
 import { useNavigate, useLocation } from "react-router-dom"
 import dashboardIcon from "../../assets/icons/navigation/dashboard.svg"
 import appsIcon from "../../assets/icons/applications/apps.svg"
@@ -46,6 +46,122 @@ const SideBar = ({
     const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false)
     const profileMenuRef = useRef(null)
     const profileButtonRef = useRef(null)
+
+    // Sliding active-page indicator & speed-blitz transition state
+    const navRef = useRef(null)
+    const pillRef = useRef(null)
+    const navItemRefs = useRef([])
+    const prevActiveIndexRef = useRef(-1)
+    const seqRef = useRef(0)
+    const activeIndex = navItems.findIndex((item) => item.link === location.pathname)
+    const [activeIndicator, setActiveIndicator] = useState({
+        top: 0,
+        height: 0,
+        visible: false,
+        blitz: null,
+    })
+
+    useLayoutEffect(() => {
+        if (activeIndex === -1) {
+            prevActiveIndexRef.current = -1
+            setActiveIndicator((prev) => ({ ...prev, visible: false, blitz: null }))
+            return
+        }
+
+        const el = navItemRefs.current[activeIndex]
+        if (!el) return
+
+        const toTop = el.offsetTop
+        const toHeight = el.offsetHeight
+        const prevIndex = prevActiveIndexRef.current
+        prevActiveIndexRef.current = activeIndex
+
+        if (prevIndex !== -1 && prevIndex !== activeIndex) {
+            const prevEl = navItemRefs.current[prevIndex]
+            let fromTop = prevEl ? prevEl.offsetTop : toTop
+            let fromHeight = prevEl ? prevEl.offsetHeight : toHeight
+
+            // If a rapid switch occurs mid-flight, launch from the pill's current rendered position
+            if (pillRef.current && typeof window !== "undefined") {
+                const computed = window.getComputedStyle(pillRef.current)
+                const matrix = new DOMMatrixReadOnly(computed.transform)
+                const liveTop = matrix.m42
+                const liveHeight = parseFloat(computed.height)
+                if (Number.isFinite(liveTop) && Math.abs(liveTop - toTop) > 2) {
+                    fromTop = liveTop
+                }
+                if (Number.isFinite(liveHeight) && liveHeight > 0) {
+                    fromHeight = liveHeight
+                }
+            }
+
+            const delta = toTop - fromTop
+            const distance = Math.abs(delta)
+            const direction = delta >= 0 ? 1 : -1
+            const durationMs = Math.round(Math.min(Math.max(290 + distance * 0.45, 320), 460))
+            const stretchExtra = Math.min(distance * 0.62, 128)
+            const stretchHeight = Math.round(Math.max(fromHeight, toHeight) + stretchExtra)
+            const midTop = direction > 0
+                ? fromTop + distance * 0.24
+                : toTop + distance * 0.14
+            const overshoot = direction * Math.min(Math.max(distance * 0.04, 2.5), 5.5)
+            const overshootTop = toTop + overshoot
+            const squashHeight = Math.max(toHeight - 3, 28)
+            const trailTop = Math.min(fromTop, toTop)
+            const trailHeight = distance + Math.max(fromHeight, toHeight)
+
+            seqRef.current += 1
+            setActiveIndicator({
+                top: toTop,
+                height: toHeight,
+                visible: true,
+                blitz: {
+                    seq: seqRef.current,
+                    fromIndex: prevIndex,
+                    toIndex: activeIndex,
+                    fromTop,
+                    toTop,
+                    fromHeight,
+                    toHeight,
+                    midTop,
+                    stretchHeight,
+                    overshootTop,
+                    squashHeight,
+                    trailTop,
+                    trailHeight,
+                    direction,
+                    durationMs,
+                },
+            })
+        } else {
+            setActiveIndicator({
+                top: toTop,
+                height: toHeight,
+                visible: true,
+                blitz: null,
+            })
+        }
+
+        if (typeof ResizeObserver === "undefined") return
+        const observer = new ResizeObserver(() => {
+            const currentEl = navItemRefs.current[activeIndex]
+            if (!currentEl) return
+            setActiveIndicator((prev) => {
+                if (prev.top === currentEl.offsetTop && prev.height === currentEl.offsetHeight) {
+                    return prev
+                }
+                return {
+                    ...prev,
+                    top: currentEl.offsetTop,
+                    height: currentEl.offsetHeight,
+                    blitz: null,
+                }
+            })
+        })
+        if (navRef.current) observer.observe(navRef.current)
+        observer.observe(el)
+        return () => observer.disconnect()
+    }, [activeIndex])
 
     // Fetch authenticated profile details for avatar & display identity
     useEffect(() => {
@@ -284,7 +400,7 @@ const SideBar = ({
                 aria-expanded={isSidebarOpen}
                 className={cn(
                     "fixed inset-y-0 left-0 z-50 flex flex-col justify-start items-center",
-                    "glass-floating text-ink transition-all duration-300 ease-in-out shrink-0 select-none",
+                    "glass-floating sidebar-shell text-ink transition-all duration-300 ease-in-out shrink-0 select-none",
                     "md:m-3 md:rounded-3xl md:h-[calc(100vh-1.5rem)]",
                     isSidebarOpen
                         ? "w-64 translate-x-0"
@@ -319,51 +435,174 @@ const SideBar = ({
 
                 {/* Navigation Links List */}
                 <nav
-                    className="links overflow-y-auto custom-scrollbar my-4 flex flex-col justify-start w-full gap-1.5 px-2.5"
+                    ref={navRef}
+                    className="links overflow-y-auto overflow-x-hidden custom-scrollbar my-2 w-full"
                     aria-label="Main Navigation"
                 >
-                    {navItems.map((item) => {
-                        const isActive = location.pathname === item.link
-
-                        return (
-                            <button
-                                key={item.title}
-                                type="button"
-                                onClick={() => handleNavigation(item)}
-                                title={!isSidebarOpen ? item.title : undefined}
-                                aria-label={item.title}
-                                aria-current={isActive ? "page" : undefined}
-                                className={cn(
-                                    "group relative py-2.5 px-3 flex items-center gap-3 text-sm sm:text-base rounded-xl text-left transition-all outline-none border focus-visible:ring-2 focus-visible:ring-brand/50 hover:cursor-pointer",
-                                    !isSidebarOpen && "md:justify-center md:px-0",
-                                    isActive
-                                        ? "bg-brand/15 text-brand font-display font-semibold border-brand/35 shadow-xs"
-                                        : "text-ink-secondary font-sans font-medium border-transparent hover:text-ink hover:bg-surface-overlay/55"
-                                )}
+                    <div className="relative flex flex-col justify-start w-full gap-1.5 px-2.5 py-2 overflow-hidden">
+                        {/* Transient Speed-Blitz Effects (Trail, Speedlines, Impact Ripple) */}
+                        {activeIndicator.visible && activeIndicator.blitz && (
+                            <div
+                                key={`fx-${activeIndicator.blitz.seq}`}
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-0 overflow-hidden z-0"
+                                style={{
+                                    "--blitz-duration": `${activeIndicator.blitz.durationMs}ms`,
+                                    "--blitz-grad-dir": activeIndicator.blitz.direction > 0 ? "to bottom" : "to top",
+                                }}
                             >
-                                <img
-                                    src={item.icon}
-                                    alt=""
-                                    className={cn(
-                                        "sidebar-icon h-5 w-5 shrink-0 transition-opacity",
-                                        isActive ? "opacity-100" : "opacity-65 group-hover:opacity-100"
-                                    )}
+                                {/* Motion-blur ghost corridor */}
+                                <div
+                                    className="sidebar-blitz-trail absolute left-2.5 right-2.5 rounded-xl"
+                                    style={{
+                                        top: `${activeIndicator.blitz.trailTop}px`,
+                                        height: `${activeIndicator.blitz.trailHeight}px`,
+                                        transformOrigin: activeIndicator.blitz.direction > 0 ? "center bottom" : "center top",
+                                    }}
                                 />
-                                {isSidebarOpen && (
-                                    <span className="whitespace-nowrap truncate">{item.title}</span>
+
+                                {/* Left & Right kinetic speedlines */}
+                                <div
+                                    className="sidebar-blitz-speedline absolute left-[11px] w-[1.5px] rounded-full"
+                                    style={{
+                                        top: `${activeIndicator.blitz.trailTop}px`,
+                                        height: `${activeIndicator.blitz.trailHeight}px`,
+                                        transformOrigin: activeIndicator.blitz.direction > 0 ? "center bottom" : "center top",
+                                        "--line-delay": "0ms",
+                                    }}
+                                />
+                                <div
+                                    className="sidebar-blitz-speedline absolute right-[11px] w-[1.5px] rounded-full"
+                                    style={{
+                                        top: `${activeIndicator.blitz.trailTop}px`,
+                                        height: `${activeIndicator.blitz.trailHeight}px`,
+                                        transformOrigin: activeIndicator.blitz.direction > 0 ? "center bottom" : "center top",
+                                        "--line-delay": "28ms",
+                                    }}
+                                />
+
+                                {/* Landing impact ripple */}
+                                <div
+                                    className="sidebar-blitz-ripple absolute left-2.5 right-2.5 rounded-xl"
+                                    style={{
+                                        top: `${activeIndicator.blitz.toTop}px`,
+                                        height: `${activeIndicator.blitz.toHeight}px`,
+                                    }}
+                                />
+                            </div>
+                        )}
+
+                        {/* Elastic Active Page Selector Pill + Subtle Ambient Glow + Specular Sheen */}
+                        <div
+                            ref={pillRef}
+                            key={activeIndicator.blitz ? `pill-${activeIndicator.blitz.seq}` : "pill-static"}
+                            aria-hidden="true"
+                            className={cn(
+                                "pointer-events-none absolute top-0 left-2.5 right-2.5 z-0 rounded-xl",
+                                activeIndicator.blitz ? "sidebar-blitz-pill" : "sidebar-blitz-pill-idle",
+                                activeIndicator.visible ? "opacity-100" : "opacity-0"
+                            )}
+                            style={
+                                activeIndicator.blitz
+                                    ? {
+                                          transform: `translate3d(0, ${activeIndicator.blitz.toTop}px, 0)`,
+                                          height: `${activeIndicator.blitz.toHeight}px`,
+                                          "--blitz-duration": `${activeIndicator.blitz.durationMs}ms`,
+                                          "--blitz-from-y": `${activeIndicator.blitz.fromTop}px`,
+                                          "--blitz-mid-y": `${activeIndicator.blitz.midTop}px`,
+                                          "--blitz-overshoot-y": `${activeIndicator.blitz.overshootTop}px`,
+                                          "--blitz-to-y": `${activeIndicator.blitz.toTop}px`,
+                                          "--blitz-from-h": `${activeIndicator.blitz.fromHeight}px`,
+                                          "--blitz-stretch-h": `${activeIndicator.blitz.stretchHeight}px`,
+                                          "--blitz-squash-h": `${activeIndicator.blitz.squashHeight}px`,
+                                          "--blitz-to-h": `${activeIndicator.blitz.toHeight}px`,
+                                      }
+                                    : {
+                                          transform: `translate3d(0, ${activeIndicator.top}px, 0)`,
+                                          height: `${activeIndicator.height}px`,
+                                      }
+                            }
+                        >
+                            {/* Subtle ambient halo */}
+                            <div
+                                className={cn(
+                                    "sidebar-blitz-halo absolute -inset-x-1 -inset-y-1.5 rounded-2xl",
+                                    activeIndicator.blitz && "sidebar-blitz-halo-burst"
                                 )}
-                                {isActive && (
+                            />
+                            {/* Solid theme-yellow pill body */}
+                            <div className="sidebar-blitz-surface w-full h-full rounded-xl">
+                                {activeIndicator.blitz && (
+                                    <div className="sidebar-blitz-sheen absolute inset-0" />
+                                )}
+                            </div>
+                        </div>
+
+                        {navItems.map((item, index) => {
+                            const isActive = index === activeIndex
+                            const blitz = activeIndicator.blitz
+                            const minIdx = blitz ? Math.min(blitz.fromIndex, blitz.toIndex) : -1
+                            const maxIdx = blitz ? Math.max(blitz.fromIndex, blitz.toIndex) : -1
+                            const isPassed = Boolean(blitz && index > minIdx && index < maxIdx)
+                            const passDelay = isPassed
+                                ? Math.abs(index - blitz.fromIndex) * 26
+                                : 0
+
+                            return (
+                                <button
+                                    key={item.title}
+                                    ref={(el) => { navItemRefs.current[index] = el }}
+                                    type="button"
+                                    onClick={() => handleNavigation(item)}
+                                    title={!isSidebarOpen ? item.title : undefined}
+                                    aria-label={item.title}
+                                    aria-current={isActive ? "page" : undefined}
+                                    className={cn(
+                                        "group relative z-10 py-2.5 px-3 flex items-center text-sm sm:text-base rounded-xl text-left transition-colors duration-200 outline-none border border-transparent focus-visible:ring-2 focus-visible:ring-brand/50 hover:cursor-pointer",
+                                        !isSidebarOpen && "md:justify-center md:px-0",
+                                        isActive
+                                            ? "bg-transparent text-brand-foreground font-display font-semibold"
+                                            : "text-ink-secondary font-sans font-medium hover:text-ink hover:bg-surface-overlay/55"
+                                    )}
+                                >
                                     <span
-                                        aria-hidden="true"
+                                        key={isPassed ? `pass-${blitz.seq}` : "item-inner"}
+                                        style={
+                                            isPassed
+                                                ? {
+                                                      "--pass-delay": `${passDelay}ms`,
+                                                      "--pass-nudge": `${blitz.direction * 2.5}px`,
+                                                  }
+                                                : isActive && blitz
+                                                  ? { "--icon-nudge": `${-blitz.direction * 4}px` }
+                                                  : undefined
+                                        }
                                         className={cn(
-                                            "rounded-full bg-brand shrink-0",
-                                            isSidebarOpen ? "ml-auto w-1.5 h-1.5" : "absolute left-1 top-1/2 -translate-y-1/2 w-1 h-4"
+                                            "flex items-center gap-3 min-w-0 w-full",
+                                            !isSidebarOpen && "md:justify-center",
+                                            isPassed && "sidebar-item-pass"
                                         )}
-                                    />
-                                )}
-                            </button>
-                        )
-                    })}
+                                    >
+                                        <img
+                                            key={isActive && blitz ? `icon-${blitz.seq}` : "icon"}
+                                            src={item.icon}
+                                            alt=""
+                                            className={cn(
+                                                "h-5 w-5 shrink-0 transition-[filter,opacity] duration-200",
+                                                isActive
+                                                    ? "sidebar-icon-active opacity-100"
+                                                    : "sidebar-icon opacity-65 group-hover:opacity-100",
+                                                isActive && blitz && "sidebar-icon-blitz"
+                                            )}
+                                        />
+                                        {isSidebarOpen && (
+                                            <span className="whitespace-nowrap truncate">{item.title}</span>
+                                        )}
+                                    </span>
+                                </button>
+                            )
+                        })}
+                    </div>
                 </nav>
 
                 {/* Footer User Info Indicator & Profile Popover Trigger */}
@@ -390,11 +629,11 @@ const SideBar = ({
                         aria-label="User Profile & Account Menu"
                         title={!isSidebarOpen ? fullName : undefined}
                         className={cn(
-                            "w-full flex items-center rounded-xl transition-all duration-150 outline-none cursor-pointer border border-transparent focus-visible:ring-2 focus-visible:ring-brand/50 select-none",
+                            "w-full flex items-center rounded-xl transition-colors duration-150 outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-brand/50 select-none",
                             isSidebarOpen
-                                ? "gap-2.5 p-2 hover:bg-surface-overlay/60 hover:border-border-primary/60 text-left"
+                                ? "gap-2.5 p-2 hover:bg-surface-overlay/60 text-left"
                                 : "justify-center p-1.5 hover:bg-surface-overlay/60",
-                            isProfileMenuOpen && "bg-surface-elevated/85 border-brand/40 ring-1 ring-brand/25"
+                            isProfileMenuOpen && "bg-surface-elevated/85"
                         )}
                     >
                         <UserAvatar

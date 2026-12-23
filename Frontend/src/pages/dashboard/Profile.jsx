@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef, useCallback } from "react"
+import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from "react"
+import { flushSync } from "react-dom"
 import { useNavigate, useSearchParams } from "react-router-dom"
 import LogoutModal from "../../components/dashboard_page/LogoutModal"
 import DeleteResumeModal from "../../components/profile/DeleteResumeModal"
@@ -50,7 +51,7 @@ const TAB_ORDER = {
 }
 
 const ProfileHeader = () => (
-  <div className="flex items-start justify-between gap-4 pb-4 border-b border-border-subtle">
+  <div className="flex items-start justify-between gap-4">
     <div>
       <h1 className="font-display text-2xl sm:text-3xl text-ink font-bold tracking-tight">
         Profile & Account
@@ -73,11 +74,145 @@ const Profile = () => {
   const initialTab = ["overview", "edit", "account"].includes(tabFromUrl) ? tabFromUrl : "overview"
   const [activeTab, setActiveTab] = useState(initialTab)
   const [slideDirection, setSlideDirection] = useState("forward")
-  const [hasNavigated, setHasNavigated] = useState(false)
+  const [useFallbackSlide, setUseFallbackSlide] = useState(false)
   const [editFormResetKey, setEditFormResetKey] = useState(0)
   const [isDirty, setIsDirty] = useState(false)
   const [pendingTab, setPendingTab] = useState(null)
   const [showUnsavedModal, setShowUnsavedModal] = useState(false)
+  const transitionSeqRef = useRef(0)
+  const activeTransitionRef = useRef(null)
+  const prevTabFromUrlRef = useRef(tabFromUrl)
+
+  // Navbar sliding underline indicator state & refs
+  const navTrackRef = useRef(null)
+  const tabButtonRefs = useRef({})
+  const [navIndicator, setNavIndicator] = useState({
+    left: 0,
+    width: 0,
+    ready: false,
+    animate: false,
+  })
+  const hasMeasuredNavRef = useRef(false)
+
+  const measureNavIndicator = useCallback((tabId, shouldAnimate) => {
+    const btn = tabButtonRefs.current[tabId]
+    if (!btn) return null
+    return {
+      left: btn.offsetLeft,
+      width: btn.offsetWidth,
+      ready: true,
+      animate: shouldAnimate,
+    }
+  }, [])
+
+  useLayoutEffect(() => {
+    const next = measureNavIndicator(activeTab, hasMeasuredNavRef.current)
+    hasMeasuredNavRef.current = true
+    if (next) {
+      setNavIndicator((prev) =>
+        prev.ready && prev.left === next.left && prev.width === next.width
+          ? prev
+          : next
+      )
+    }
+
+    if (typeof ResizeObserver === "undefined") return
+    const observer = new ResizeObserver(() => {
+      const resized = measureNavIndicator(activeTab, false)
+      if (resized) {
+        setNavIndicator((prev) =>
+          prev.ready && prev.left === resized.left && prev.width === resized.width
+            ? prev
+            : resized
+        )
+      }
+    })
+    if (navTrackRef.current) observer.observe(navTrackRef.current)
+    const activeBtn = tabButtonRefs.current[activeTab]
+    if (activeBtn) observer.observe(activeBtn)
+    return () => observer.disconnect()
+  }, [activeTab, measureNavIndicator])
+
+  // Switch tab with native CSS View Transitions API (unified track push-slide)
+  const performTabSwitch = useCallback(
+    (targetTab, { resetEditForm = false, syncUrl = true } = {}) => {
+      if (targetTab === activeTab) return
+
+      const nextOrder = TAB_ORDER[targetTab] ?? 0
+      const currentOrder = TAB_ORDER[activeTab] ?? 0
+      const direction = nextOrder >= currentOrder ? "forward" : "backward"
+      const prefersReduced =
+        typeof window !== "undefined" &&
+        window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches
+      const canUseVT =
+        typeof document !== "undefined" &&
+        typeof document.startViewTransition === "function" &&
+        !prefersReduced
+      // When View Transitions run, snap indicator inside flushSync so ::view-transition-group morphs it cleanly
+      const nextIndicator = measureNavIndicator(targetTab, !canUseVT)
+
+      const commitTabDOM = () => {
+        setSlideDirection(direction)
+        if (nextIndicator) {
+          setNavIndicator(nextIndicator)
+        }
+        if (resetEditForm) {
+          setEditFormResetKey((k) => k + 1)
+        }
+        setActiveTab(targetTab)
+      }
+
+      const commitUrl = () => {
+        if (syncUrl && searchParams.get("tab") !== targetTab) {
+          prevTabFromUrlRef.current = targetTab
+          setSearchParams({ tab: targetTab }, { replace: true })
+        }
+      }
+
+      if (canUseVT) {
+        if (activeTransitionRef.current) {
+          try {
+            activeTransitionRef.current.skipTransition()
+          } catch {
+            // Safe to ignore if already finished
+          }
+        }
+        const seq = ++transitionSeqRef.current
+        document.documentElement.dataset.profileDir = direction
+
+        const transition = document.startViewTransition(() => {
+          flushSync(commitTabDOM)
+        })
+        activeTransitionRef.current = transition
+
+        transition.finished.finally(() => {
+          if (transitionSeqRef.current === seq) {
+            delete document.documentElement.dataset.profileDir
+            activeTransitionRef.current = null
+            commitUrl()
+          }
+        })
+      } else {
+        setUseFallbackSlide(true)
+        commitTabDOM()
+        commitUrl()
+      }
+    },
+    [activeTab, measureNavIndicator, searchParams, setSearchParams]
+  )
+
+  useEffect(() => {
+    return () => {
+      if (activeTransitionRef.current) {
+        try {
+          activeTransitionRef.current.skipTransition()
+        } catch {
+          // Ignore
+        }
+      }
+      delete document.documentElement.dataset.profileDir
+    }
+  }, [])
 
   // Modals state
   const [showLogoutModal, setShowLogoutModal] = useState(false)
@@ -166,21 +301,23 @@ const Profile = () => {
     fetchResume()
   }, [fetchProfileData, fetchResume])
 
-  // Sync tab with URL query parameter
+  // Sync tab with URL query parameter only when URL actually changes (prevents bounce-back during deferred URL commit)
   useEffect(() => {
-    if (tabFromUrl && ["overview", "edit", "account"].includes(tabFromUrl) && tabFromUrl !== activeTab) {
+    if (tabFromUrl === prevTabFromUrlRef.current) return
+    prevTabFromUrlRef.current = tabFromUrl
+    if (
+      tabFromUrl &&
+      ["overview", "edit", "account"].includes(tabFromUrl) &&
+      tabFromUrl !== activeTab
+    ) {
       if (activeTab === "edit" && isDirty) {
         setPendingTab(tabFromUrl)
         setShowUnsavedModal(true)
         return
       }
-      const nextOrder = TAB_ORDER[tabFromUrl] ?? 0
-      const currentOrder = TAB_ORDER[activeTab] ?? 0
-      setSlideDirection(nextOrder >= currentOrder ? "forward" : "backward")
-      setHasNavigated(true)
-      setActiveTab(tabFromUrl)
+      performTabSwitch(tabFromUrl, { syncUrl: false })
     }
-  }, [tabFromUrl, activeTab, isDirty])
+  }, [tabFromUrl, activeTab, isDirty, performTabSwitch])
 
   // Tab change with dirty state guard
   const handleTabChange = useCallback((targetTab) => {
@@ -192,30 +329,15 @@ const Profile = () => {
       return
     }
 
-    const nextOrder = TAB_ORDER[targetTab] ?? 0
-    const currentOrder = TAB_ORDER[activeTab] ?? 0
-    setSlideDirection(nextOrder >= currentOrder ? "forward" : "backward")
-    setHasNavigated(true)
-    setActiveTab(targetTab)
-    if (searchParams.get("tab") !== targetTab) {
-      setSearchParams({ tab: targetTab }, { replace: true })
-    }
-  }, [activeTab, isDirty, searchParams, setSearchParams])
+    performTabSwitch(targetTab)
+  }, [activeTab, isDirty, performTabSwitch])
 
   const handleConfirmDiscard = () => {
     setIsDirty(false)
     setShowUnsavedModal(false)
     const target = pendingTab || "overview"
-    const nextOrder = TAB_ORDER[target] ?? 0
-    const currentOrder = TAB_ORDER[activeTab] ?? 0
-    setSlideDirection(nextOrder >= currentOrder ? "forward" : "backward")
-    setHasNavigated(true)
-    setEditFormResetKey((k) => k + 1)
-    setActiveTab(target)
-    if (searchParams.get("tab") !== target) {
-      setSearchParams({ tab: target }, { replace: true })
-    }
     setPendingTab(null)
+    performTabSwitch(target, { resetEditForm: true })
   }
 
   const handleCancelDiscard = () => {
@@ -255,14 +377,7 @@ const Profile = () => {
           setResume(data.profile.resume)
         }
         setIsDirty(false)
-        const nextOrder = TAB_ORDER["overview"] ?? 0
-        const currentOrder = TAB_ORDER[activeTab] ?? 0
-        setSlideDirection(nextOrder >= currentOrder ? "forward" : "backward")
-        setHasNavigated(true)
-        setActiveTab("overview")
-        if (searchParams.get("tab") !== "overview") {
-          setSearchParams({ tab: "overview" }, { replace: true })
-        }
+        performTabSwitch("overview")
       } else {
         toast.error(data.message || "Failed to update profile.")
       }
@@ -279,7 +394,7 @@ const Profile = () => {
       setPendingTab("overview")
       setShowUnsavedModal(true)
     } else {
-      setActiveTab("overview")
+      performTabSwitch("overview")
     }
   }
 
@@ -436,40 +551,47 @@ const Profile = () => {
     navigate("/login")
   }
 
-  const isOverviewTab = activeTab === "overview"
-
   return (
     <>
       <main
-        className={cn(
-          "flex-1 min-h-0 flex flex-col px-4 pt-4 sm:px-6 sm:pt-6 lg:px-8 lg:pt-8 custom-scrollbar",
-          isOverviewTab
-            ? "overflow-y-auto lg:overflow-hidden pb-4 sm:pb-6 lg:pb-4"
-            : "overflow-y-auto pb-4 sm:pb-6 lg:pb-8"
-        )}
+        className="flex-1 min-h-0 flex flex-col px-4 pt-4 sm:px-6 sm:pt-6 lg:px-8 lg:pt-8 pb-4 sm:pb-6 lg:pb-4 overflow-y-auto lg:overflow-hidden custom-scrollbar"
       >
-        <div
-          className={cn(
-            "w-full mx-auto flex flex-col gap-5 sm:gap-6",
-            isOverviewTab ? "max-w-6xl lg:flex-1 lg:min-h-0" : "max-w-5xl"
-          )}
-        >
+        <div className="w-full max-w-6xl mx-auto flex flex-col gap-5 sm:gap-6 lg:flex-1 lg:min-h-0">
           <div className="shrink-0">
             <ProfileHeader />
           </div>
 
-          {/* Profile Navigation Menu */}
-          <div
-            className="shrink-0 flex items-center gap-1 sm:gap-1.5 w-full glass-well rounded-xl p-1.5 overflow-x-auto custom-scrollbar flex-nowrap"
+          {/* Profile Horizontal Navbar — Open Hairline Track + Sliding Solar Underline */}
+          <nav
+            ref={navTrackRef}
+            className="shrink-0 relative flex items-center gap-6 sm:gap-9 w-full border-b border-border-subtle/80 overflow-x-auto overflow-y-hidden custom-scrollbar flex-nowrap"
             role="tablist"
             aria-label="Profile navigation sections"
           >
+            {/* Sliding Active Beam + Upward Ambient Veil */}
+            <div
+              aria-hidden="true"
+              className={cn(
+                "profile-nav-indicator pointer-events-none absolute bottom-0 left-0 z-0",
+                navIndicator.animate && "transition-[transform,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                navIndicator.ready ? "opacity-100" : "opacity-0"
+              )}
+              style={{
+                transform: `translate3d(${navIndicator.left}px, 0, 0)`,
+                width: `${navIndicator.width}px`,
+              }}
+            >
+              <div className="profile-nav-veil h-9 w-full" />
+              <div className="profile-nav-beam h-[2.5px] w-full rounded-t-full" />
+            </div>
+
             {PROFILE_NAV_ITEMS.map((item) => {
               const isActive = activeTab === item.id
 
               return (
                 <button
                   key={item.id}
+                  ref={(el) => { tabButtonRefs.current[item.id] = el }}
                   role="tab"
                   id={`profile-tab-${item.id}`}
                   aria-selected={isActive}
@@ -477,16 +599,18 @@ const Profile = () => {
                   type="button"
                   onClick={() => handleTabChange(item.id)}
                   className={cn(
-                    "group flex items-center gap-2 px-3.5 py-2 rounded-lg text-left transition-all duration-150 outline-none cursor-pointer select-none",
-                    "focus-visible:ring-2 focus-visible:ring-brand/40",
+                    "group relative z-10 flex items-center gap-2 pb-3.5 pt-2 whitespace-nowrap text-left transition-colors duration-200 outline-none cursor-pointer select-none",
+                    "focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:rounded-md",
+                    "after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-ink/25 after:origin-center after:scale-x-0 after:transition-transform after:duration-200",
+                    !isActive && "hover:after:scale-x-100",
                     isActive
-                      ? "bg-surface-elevated/90 text-brand border border-brand/35 font-semibold shadow-xs"
-                      : "text-ink-secondary hover:text-ink hover:bg-surface/40 border border-transparent font-medium"
+                      ? "text-ink font-display font-semibold"
+                      : "text-ink-secondary hover:text-ink font-display font-medium"
                   )}
                 >
                   <span
                     className={cn(
-                      "shrink-0 transition-colors",
+                      "shrink-0 transition-colors duration-200",
                       isActive
                         ? "text-brand"
                         : "text-ink-secondary group-hover:text-ink"
@@ -495,20 +619,21 @@ const Profile = () => {
                     {item.icon}
                   </span>
 
-                  <span className="text-sm sm:text-base tracking-tight truncate font-sans">
-                    {item.label}
+                  <span className="inline-grid text-sm sm:text-base tracking-tight">
+                    <span className="col-start-1 row-start-1 font-semibold invisible pointer-events-none select-none" aria-hidden="true">
+                      {item.label}
+                    </span>
+                    <span className="col-start-1 row-start-1">
+                      {item.label}
+                    </span>
                   </span>
-
-                  {isActive && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-brand shrink-0" aria-hidden="true" />
-                  )}
                 </button>
               )
             })}
-          </div>
+          </nav>
 
-          {/* Tab Content with Directional Sliding Transition (Persistent panels to prevent unmounting/stutter) */}
-          <div className={cn("w-full profile-tab-viewport", isOverviewTab ? "lg:flex-1 lg:min-h-0" : "")}>
+          {/* Tab Content with CSS View Transitions Slide-Out / Slide-In (Consistent max-w-6xl frame) */}
+          <div className="w-full profile-tab-viewport lg:flex-1 lg:min-h-0">
             {/* 1. Overview Tab */}
             <div
               id="profile-panel-overview"
@@ -518,7 +643,7 @@ const Profile = () => {
               className={cn(
                 "w-full profile-tab-panel lg:h-full",
                 activeTab === "overview"
-                  ? (hasNavigated
+                  ? (useFallbackSlide
                       ? (slideDirection === "forward"
                           ? "animate-profile-slide-forward"
                           : "animate-profile-slide-backward")
@@ -552,7 +677,7 @@ const Profile = () => {
                       if (el) {
                         el.scrollIntoView({ behavior: "smooth", block: "start" })
                       }
-                    }, 250)
+                    }, 360)
                   }
                 }}
               />
@@ -565,9 +690,9 @@ const Profile = () => {
               aria-labelledby="profile-tab-edit"
               aria-hidden={activeTab !== "edit"}
               className={cn(
-                "w-full profile-tab-panel",
+                "w-full profile-tab-panel lg:h-full lg:overflow-y-auto custom-scrollbar lg:pr-2 lg:pb-8",
                 activeTab === "edit"
-                  ? (hasNavigated
+                  ? (useFallbackSlide
                       ? (slideDirection === "forward"
                           ? "animate-profile-slide-forward"
                           : "animate-profile-slide-backward")
@@ -597,9 +722,9 @@ const Profile = () => {
               aria-labelledby="profile-tab-account"
               aria-hidden={activeTab !== "account"}
               className={cn(
-                "w-full profile-tab-panel",
+                "w-full profile-tab-panel lg:h-full lg:overflow-y-auto custom-scrollbar lg:pr-2 lg:pb-8",
                 activeTab === "account"
-                  ? (hasNavigated
+                  ? (useFallbackSlide
                       ? (slideDirection === "forward"
                           ? "animate-profile-slide-forward"
                           : "animate-profile-slide-backward")

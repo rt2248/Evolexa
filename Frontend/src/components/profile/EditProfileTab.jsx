@@ -402,7 +402,7 @@ const EditProfileTab = ({
 
   return (
     <>
-      <form onSubmit={handleSubmit} className="max-w-4xl mx-auto flex flex-col gap-6">
+      <form onSubmit={handleSubmit} className="w-full flex flex-col gap-6">
       {/* Unsaved Changes Banner */}
       {isDirty && (
         <div className="p-3.5 rounded-xl bg-amber/10 border border-amber/50 flex items-center justify-between gap-3 text-xs sm:text-sm text-amber animate-fadeIn">

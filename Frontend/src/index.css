@@ -540,12 +540,151 @@
   }
 }
 
-/* Profile section slide transitions - GPU & Compositor Optimized */
+/* Profile section slide transitions — CSS View Transitions API (Unified Track Push-Slide) */
 .profile-tab-viewport {
   position: relative;
   width: 100%;
   overflow: hidden;
-  contain: layout paint;
+  contain: layout style;
+}
+
+html[data-profile-dir] .profile-tab-viewport {
+  view-transition-name: profile-panel;
+}
+
+html[data-profile-dir] .profile-nav-indicator {
+  view-transition-name: profile-nav-beam;
+}
+
+/* Keep sidebar and header static while navbar beam and panel animate natively */
+html[data-profile-dir]::view-transition-old(root),
+html[data-profile-dir]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-profile-dir]::view-transition-group(profile-nav-beam) {
+  animation-duration: 360ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-profile-dir]::view-transition-old(profile-nav-beam),
+html[data-profile-dir]::view-transition-new(profile-nav-beam) {
+  height: 100%;
+  width: 100%;
+  mix-blend-mode: normal;
+}
+
+html[data-profile-dir]::view-transition-group(profile-panel) {
+  overflow: clip;
+  animation-duration: 360ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-profile-dir]::view-transition-image-pair(profile-panel) {
+  isolation: isolate;
+}
+
+html[data-profile-dir]::view-transition-old(profile-panel),
+html[data-profile-dir]::view-transition-new(profile-panel) {
+  mix-blend-mode: normal;
+  height: 100%;
+  width: 100%;
+  animation-duration: 360ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+}
+
+html[data-profile-dir="forward"]::view-transition-old(profile-panel) {
+  animation-name: profile-vt-out-left;
+}
+html[data-profile-dir="forward"]::view-transition-new(profile-panel) {
+  animation-name: profile-vt-in-right;
+}
+
+html[data-profile-dir="backward"]::view-transition-old(profile-panel) {
+  animation-name: profile-vt-out-right;
+}
+html[data-profile-dir="backward"]::view-transition-new(profile-panel) {
+  animation-name: profile-vt-in-left;
+}
+
+@keyframes profile-vt-out-left {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0.4;
+    transform: translate3d(-104%, 0, 0);
+  }
+}
+
+@keyframes profile-vt-in-right {
+  from {
+    opacity: 0.92;
+    transform: translate3d(104%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes profile-vt-out-right {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0.4;
+    transform: translate3d(104%, 0, 0);
+  }
+}
+
+@keyframes profile-vt-in-left {
+  from {
+    opacity: 0.92;
+    transform: translate3d(-104%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Profile Navbar Sliding Solar Underline + Ambient Veil */
+.profile-nav-indicator {
+  will-change: transform, width;
+}
+
+.profile-nav-beam {
+  background: hsl(var(--brand-primary));
+  box-shadow: 0 -2px 10px hsl(var(--brand-primary) / 0.45);
+}
+
+[data-theme='light'] .profile-nav-beam,
+.light .profile-nav-beam {
+  box-shadow: 0 -1px 6px hsl(var(--brand-primary) / 0.25);
+}
+
+.profile-nav-veil {
+  background: linear-gradient(
+    to top,
+    hsl(var(--brand-primary) / 0.14) 0%,
+    hsl(var(--brand-primary) / 0.04) 48%,
+    transparent 100%
+  );
+}
+
+[data-theme='light'] .profile-nav-veil,
+.light .profile-nav-veil {
+  background: linear-gradient(
+    to top,
+    hsl(var(--brand-primary) / 0.10) 0%,
+    hsl(var(--brand-primary) / 0.02) 48%,
+    transparent 100%
+  );
 }
 
 .profile-tab-panel {
@@ -558,7 +697,7 @@
 @keyframes profile-slide-forward {
   0% {
     opacity: 0;
-    transform: translate3d(20px, 0, 0);
+    transform: translate3d(32px, 0, 0);
   }
   100% {
     opacity: 1;
@@ -569,7 +708,7 @@
 @keyframes profile-slide-backward {
   0% {
     opacity: 0;
-    transform: translate3d(-20px, 0, 0);
+    transform: translate3d(-32px, 0, 0);
   }
   100% {
     opacity: 1;
@@ -578,11 +717,11 @@
 }
 
 .animate-profile-slide-forward {
-  animation: profile-slide-forward 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: profile-slide-forward 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-profile-slide-backward {
-  animation: profile-slide-backward 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: profile-slide-backward 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -591,6 +730,13 @@
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+  .profile-nav-indicator {
+    transition: none !important;
+  }
+  html[data-profile-dir]::view-transition-old(profile-panel),
+  html[data-profile-dir]::view-transition-new(profile-panel) {
+    animation: none !important;
   }
 }
 
@@ -680,6 +826,11 @@
   border-top-color: var(--glass-border-top);
   border-bottom-color: var(--glass-border-bottom);
   box-shadow: var(--glass-highlight), var(--glass-floating-shadow);
+}
+
+/* Sidebar dock shell: keep crisp inner glass rim without casting a heavy shadow band over page content */
+.glass-floating.sidebar-shell {
+  box-shadow: var(--glass-highlight);
 }
 
 @media (max-width: 640px) {
@@ -793,11 +944,293 @@
   filter: brightness(0);
 }
 
+.sidebar-icon-active {
+  filter: brightness(0);
+}
+
+[data-theme='light'] .sidebar-icon-active,
+.light .sidebar-icon-active {
+  filter: brightness(0) invert(1);
+}
+
+/* ==========================================================================
+   SIDEBAR SPEED-BLITZ NAVIGATION TRANSITIONS
+   Elastic liquid travel, kinetic ghost trails, solar filament & impact pulse
+   ========================================================================== */
+.sidebar-blitz-pill {
+  will-change: transform, height;
+  animation: sidebar-blitz-travel var(--blitz-duration, 380ms) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sidebar-blitz-pill-idle {
+  transition: opacity 180ms ease-out;
+}
+
+.sidebar-blitz-halo {
+  background: radial-gradient(
+    ellipse at center,
+    hsl(var(--brand-primary) / 0.42) 0%,
+    hsl(var(--brand-primary) / 0.14) 52%,
+    transparent 76%
+  );
+  filter: blur(9px);
+  opacity: 0.18;
+}
+
+[data-theme='light'] .sidebar-blitz-halo,
+.light .sidebar-blitz-halo {
+  background: radial-gradient(
+    ellipse at center,
+    hsl(var(--brand-primary) / 0.24) 0%,
+    hsl(var(--brand-primary) / 0.08) 55%,
+    transparent 78%
+  );
+  opacity: 0.14;
+}
+
+.sidebar-blitz-halo-burst {
+  animation: sidebar-halo-surge var(--blitz-duration, 380ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sidebar-blitz-surface {
+  position: relative;
+  overflow: hidden;
+  background: hsl(var(--brand-primary));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 4px 12px -6px hsl(var(--brand-primary) / 0.32);
+}
+
+[data-theme='light'] .sidebar-blitz-surface,
+.light .sidebar-blitz-surface {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 4px 12px -6px hsl(var(--brand-primary) / 0.26);
+}
+
+.sidebar-blitz-sheen {
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    transparent 34%,
+    rgba(255, 255, 255, 0.58) 49%,
+    rgba(255, 255, 255, 0.18) 57%,
+    transparent 72%,
+    transparent 100%
+  );
+  animation: sidebar-sheen-sweep calc(var(--blitz-duration, 380ms) * 1.12) cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+}
+
+.sidebar-blitz-trail {
+  background: linear-gradient(
+    var(--blitz-grad-dir, to bottom),
+    transparent 0%,
+    hsl(var(--brand-primary) / 0.05) 28%,
+    hsl(var(--brand-primary) / 0.28) 76%,
+    hsl(var(--brand-primary) / 0.44) 100%
+  );
+  filter: blur(5px);
+  animation: sidebar-trail-flash var(--blitz-duration, 380ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[data-theme='light'] .sidebar-blitz-trail,
+.light .sidebar-blitz-trail {
+  background: linear-gradient(
+    var(--blitz-grad-dir, to bottom),
+    transparent 0%,
+    hsl(var(--brand-primary) / 0.04) 30%,
+    hsl(var(--brand-primary) / 0.18) 78%,
+    hsl(var(--brand-primary) / 0.30) 100%
+  );
+  filter: blur(4px);
+}
+
+.sidebar-blitz-speedline {
+  background: linear-gradient(
+    var(--blitz-grad-dir, to bottom),
+    transparent 0%,
+    hsl(var(--brand-primary) / 0.2) 32%,
+    hsl(var(--brand-primary) / 0.95) 85%,
+    #ffffff 100%
+  );
+  animation: sidebar-speedline-zip calc(var(--blitz-duration, 380ms) * 0.88) cubic-bezier(0.16, 1, 0.3, 1) var(--line-delay, 0ms) both;
+}
+
+[data-theme='light'] .sidebar-blitz-speedline,
+.light .sidebar-blitz-speedline {
+  background: linear-gradient(
+    var(--blitz-grad-dir, to bottom),
+    transparent 0%,
+    hsl(var(--brand-primary) / 0.16) 32%,
+    hsl(var(--brand-primary) / 0.72) 85%,
+    hsl(var(--brand-primary)) 100%
+  );
+}
+
+.sidebar-blitz-ripple {
+  border: 1.5px solid hsl(var(--brand-primary) / 0.6);
+  animation: sidebar-impact-ripple calc(var(--blitz-duration, 380ms) * 0.72) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--blitz-duration, 380ms) * 0.48) both;
+}
+
+.sidebar-item-pass {
+  animation: sidebar-pass-wave 280ms cubic-bezier(0.22, 1, 0.36, 1) var(--pass-delay, 0ms) both;
+}
+
+.sidebar-icon-blitz {
+  animation: sidebar-icon-pop 340ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+}
+
+@keyframes sidebar-blitz-travel {
+  0% {
+    transform: translate3d(0, var(--blitz-from-y), 0) scaleX(1);
+    height: var(--blitz-from-h);
+  }
+  30% {
+    transform: translate3d(0, var(--blitz-mid-y), 0) scaleX(0.955);
+    height: var(--blitz-stretch-h);
+  }
+  70% {
+    transform: translate3d(0, var(--blitz-overshoot-y), 0) scaleX(1.028);
+    height: var(--blitz-squash-h);
+  }
+  100% {
+    transform: translate3d(0, var(--blitz-to-y), 0) scaleX(1);
+    height: var(--blitz-to-h);
+  }
+}
+
+@keyframes sidebar-halo-surge {
+  0% {
+    opacity: 0.18;
+    transform: scale(0.96, 0.92);
+  }
+  28% {
+    opacity: 0.42;
+    transform: scale(1.04, 1.16);
+  }
+  68% {
+    opacity: 0.28;
+    transform: scale(1.02, 1.04);
+  }
+  100% {
+    opacity: 0.18;
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes sidebar-sheen-sweep {
+  0% {
+    transform: translate3d(-110%, 0, 0);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(125%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes sidebar-trail-flash {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.18);
+  }
+  22% {
+    opacity: 0.72;
+    transform: scaleY(1);
+  }
+  58% {
+    opacity: 0.42;
+    transform: scaleY(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes sidebar-speedline-zip {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.1);
+  }
+  24% {
+    opacity: 1;
+    transform: scaleY(0.88);
+  }
+  65% {
+    opacity: 0.6;
+    transform: scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes sidebar-impact-ripple {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.98, 0.94);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.03, 1.18);
+  }
+}
+
+@keyframes sidebar-pass-wave {
+  0% {
+    color: hsl(var(--text-secondary));
+    transform: translate3d(0, 0, 0);
+  }
+  38% {
+    color: hsl(var(--brand-primary));
+    transform: translate3d(0, var(--pass-nudge, 2px), 0);
+  }
+  100% {
+    color: hsl(var(--text-secondary));
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sidebar-icon-pop {
+  0% {
+    transform: translate3d(0, var(--icon-nudge, 3px), 0) scale(0.84);
+  }
+  58% {
+    transform: translate3d(0, 0, 0) scale(1.18);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .glass-interactive,
   .card-3d-hover {
     transition: none !important;
     transform: none !important;
+  }
+  .sidebar-blitz-pill,
+  .sidebar-blitz-pill-idle,
+  .sidebar-blitz-halo-burst,
+  .sidebar-blitz-sheen,
+  .sidebar-blitz-trail,
+  .sidebar-blitz-speedline,
+  .sidebar-blitz-ripple,
+  .sidebar-item-pass,
+  .sidebar-icon-blitz {
+    animation: none !important;
+    transition: none !important;
+  }
+  .sidebar-blitz-trail,
+  .sidebar-blitz-speedline,
+  .sidebar-blitz-ripple,
+  .sidebar-blitz-sheen {
+    opacity: 0 !important;
   }
 }
 

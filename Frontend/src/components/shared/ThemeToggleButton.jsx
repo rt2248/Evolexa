@@ -14,18 +14,18 @@ export default function ThemeToggleButton({ className }) {
       title={isDark ? "Switch to light theme" : "Switch to dark theme"}
       className={cn(
         "group relative inline-flex items-center justify-center w-10 h-10 rounded-xl",
-        "bg-surface/40 hover:bg-surface-elevated/75 border border-border-primary/70 backdrop-blur-md transition-colors shrink-0",
+        "bg-transparent transition-transform duration-200 ease-out hover:scale-125 motion-reduce:transition-none motion-reduce:transform-none shrink-0",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50",
         "cursor-pointer select-none",
         className
       )}
     >
-      <div className="relative w-[20px] h-[20px] flex items-center justify-center transition-transform duration-200 ease-out group-hover:scale-110 motion-reduce:transform-none">
+      <div className="relative w-[20px] h-[20px] flex items-center justify-center">
         {/* Sun Icon (visible in dark mode, transitions out when entering light mode) */}
         <svg
           className={cn(
             "absolute inset-0 w-[20px] h-[20px] text-brand",
-            "stroke-[1.75] group-hover:stroke-[2.15]",
+            "stroke-[1.75]",
             "transition-all duration-300 ease-in-out motion-reduce:transition-none motion-reduce:transform-none",
             isDark
               ? "rotate-0 scale-100 opacity-100"
@@ -47,8 +47,8 @@ export default function ThemeToggleButton({ className }) {
         {/* Moon Icon (visible in light mode, transitions out when entering dark mode) */}
         <svg
           className={cn(
-            "absolute inset-0 w-[20px] h-[20px] text-ink group-hover:text-brand",
-            "stroke-[1.75] group-hover:stroke-[2.15]",
+            "absolute inset-0 w-[20px] h-[20px] text-ink",
+            "stroke-[1.75]",
             "transition-all duration-300 ease-in-out motion-reduce:transition-none motion-reduce:transform-none",
             isDark
               ? "-rotate-90 scale-0 opacity-0 pointer-events-none"
