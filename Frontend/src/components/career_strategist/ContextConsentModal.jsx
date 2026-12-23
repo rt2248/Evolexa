@@ -1,5 +1,6 @@
 import React from "react";
 import Button from "../shared/Button";
+import ToggleSwitch from "../shared/ToggleSwitch";
 import {
   Modal,
   ModalHeader,
@@ -114,31 +115,12 @@ export default function ContextConsentModal({
                     </p>
                   </div>
 
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={isEnabled}
-                    aria-label={`${isEnabled ? "Disable" : "Enable"} ${cat.label} sharing`}
+                  <ToggleSwitch
+                    checked={isEnabled}
                     disabled={isDisabled}
                     onClick={() => onToggleCategory?.(cat.key, !isEnabled)}
-                    className={cn(
-                      "relative inline-flex h-6 w-11 shrink-0 rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50",
-                      isDisabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer",
-                      isEnabled
-                        ? "bg-brand border-brand"
-                        : "bg-surface-secondary border-border-primary"
-                    )}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "pointer-events-none inline-block h-4 w-4 rounded-full shadow transition-transform mt-[3px]",
-                        isEnabled
-                          ? "translate-x-[22px] bg-brand-foreground"
-                          : "translate-x-[3px] bg-ink-secondary"
-                      )}
-                    />
-                  </button>
+                    ariaLabel={`${isEnabled ? "Disable" : "Enable"} ${cat.label} sharing`}
+                  />
                 </div>
               );
             })}

@@ -10,6 +10,7 @@ import DashboardMetricStrip from "../../components/dashboard_page/DashboardMetri
 import NextBestActionCard from "../../components/dashboard_page/NextBestActionCard"
 import UpcomingDeadlinesCard from "../../components/dashboard_page/UpcomingDeadlinesCard"
 import PipelineJourneyBar from "../../components/dashboard_page/PipelineJourneyBar"
+import Loader from "../../components/shared/Loader"
 import { useJobs } from "../../hooks/useJobs"
 import useInsights from "../../hooks/useInsights"
 import { useToast } from "../../hooks/useToast"
@@ -360,8 +361,10 @@ const Dashboard = () => {
           {/* Loading State */}
           {isLoading && (
             <div className="flex-1 flex flex-col items-center justify-center p-8 text-center">
-              <div className="w-8 h-8 rounded-full border-2 border-cyan border-t-transparent animate-spin mb-3" />
-              <p className="text-muted text-base font-sans">Loading application pipeline...</p>
+              <Loader
+                size="md"
+                label="Loading application pipeline..."
+              />
             </div>
           )}
 

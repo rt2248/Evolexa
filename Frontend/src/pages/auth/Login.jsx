@@ -1,3 +1,4 @@
+import BrandLogo from "../../components/shared/BrandLogo";
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
@@ -9,6 +10,7 @@ import PasswordField from '../../components/signup_page/PasswordField';
 import useAppTheme from '../../hooks/useAppTheme';
 import ThemeToggleButton from '../../components/shared/ThemeToggleButton';
 import AmbientBackdrop from '../../components/shared/AmbientBackdrop';
+import Loader from '../../components/shared/Loader';
 import './auth-page.css';
 import googleIcon from '../../assets/logos/platforms/google.svg';
 import githubIcon from '../../assets/logos/platforms/github.svg';
@@ -94,17 +96,10 @@ const Login = () => {
             {isLoading && (
                 <div className="auth-loading-overlay fixed inset-0 z-50 flex flex-col items-center justify-center p-4 animate-modal-backdrop">
                     <div className="flex flex-col items-center max-w-sm w-full text-center animate-modal-content">
-                        {/* Spinning indicator with brand initials */}
-                        <div className="relative flex items-center justify-center mb-6">
-                            <div className="w-16 h-16 rounded-full border-2 border-border-subtle border-t-brand animate-spin" />
-                            <div className="absolute font-display font-bold text-sm text-brand select-none">
-                                EX
-                            </div>
-                        </div>
+                        {/* Signature branded orbital loader */}
+                        <Loader size="xl" branded className="mb-6" ariaLabel="Verifying credentials" />
 
-                        <span className="font-display font-bold text-2xl text-ink tracking-tight select-none mb-2">
-                            Evolexa
-                        </span>
+                        <BrandLogo className="mb-2 h-10 w-10" />
                         <p className="text-ink font-sans text-sm font-medium mb-1">
                             Verifying your credentials...
                         </p>
@@ -123,12 +118,7 @@ const Login = () => {
                 <div className="my-auto py-12">
                     <div className="flex flex-col gap-3">
                         <div className="flex items-center gap-3">
-                            <span className="w-9 h-9 rounded-lg bg-brand text-brand-foreground flex items-center justify-center font-display font-bold text-sm tracking-tight select-none shadow-sm">
-                                EX
-                            </span>
-                            <span className="text-ink font-bold tracking-tight font-display text-4xl xl:text-5xl select-none">
-                                Evolexa
-                            </span>
+                            <BrandLogo className="h-14 w-14" />
                         </div>
                         <span className="text-ink font-display font-bold text-2xl xl:text-3xl tracking-tight leading-snug mt-2">
                             <WelcomeLine />
@@ -159,7 +149,7 @@ const Login = () => {
                         <img src={arrowBack} className="auth-back-icon h-4 w-4" alt="Back" /> Home
                     </Link>
                     <div className="flex items-center gap-2">
-                        <span className="text-ink font-bold font-display text-xl">Evolexa</span>
+                        <BrandLogo className="h-8 w-8" />
                         <ThemeToggleButton />
                     </div>
                 </div>

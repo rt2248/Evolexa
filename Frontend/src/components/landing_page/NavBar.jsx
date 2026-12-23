@@ -1,3 +1,4 @@
+import BrandLogo from "../shared/BrandLogo";
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -31,12 +32,7 @@ export default function NavBar({ theme, onToggleTheme }) {
             className="flex items-center gap-2.5 group landing-brand"
             aria-label="Evolexa Home"
           >
-            <div className="landing-mark w-7 h-7 rounded font-display font-black text-sm flex items-center justify-center tracking-tighter shadow-sm group-hover:scale-105 transition-transform">
-              EX
-            </div>
-            <span className="font-display font-bold text-lg tracking-tight">
-              Evolexa
-            </span>
+            <BrandLogo className="h-9 w-9" />
           </Link>
 
           {/* Desktop Navigation Links */}

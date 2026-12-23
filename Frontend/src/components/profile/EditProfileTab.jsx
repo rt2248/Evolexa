@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback, useMemo } from "react"
 import Input from "../shared/Input"
 import Button from "../shared/Button"
+import ToggleSwitch from "../shared/ToggleSwitch"
 import UserAvatar from "../shared/UserAvatar"
 import AvatarPreviewModal from "./AvatarPreviewModal"
 import AvatarCropModal from "./AvatarCropModal"
@@ -904,22 +905,11 @@ const EditProfileTab = ({
                 When enabled, anonymous visitors can view your developer profile at your public link.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => handleFieldChange("isPublicProfile", !formData.isPublicProfile)}
-              className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer shrink-0 ${
-                formData.isPublicProfile ? "bg-brand" : "bg-surface-secondary border border-border-primary"
-              }`}
-              role="switch"
-              aria-checked={formData.isPublicProfile}
-              aria-label="Toggle Public Profile Mode"
-            >
-              <span
-                className={`w-4 h-4 rounded-full bg-white shadow-xs block transition-transform absolute top-1 ${
-                  formData.isPublicProfile ? "left-6" : "left-1"
-                }`}
-              />
-            </button>
+            <ToggleSwitch
+              checked={Boolean(formData.isPublicProfile)}
+              onChange={(next) => handleFieldChange("isPublicProfile", next)}
+              ariaLabel="Toggle Public Profile Mode"
+            />
           </div>
 
           {/* Granular Visibility Settings (active when public) */}
@@ -952,21 +942,15 @@ const EditProfileTab = ({
                       <span className="font-semibold text-sm text-ink block font-sans">{label}</span>
                       <span className="text-xs text-ink-secondary block mt-0.5 font-sans">{desc}</span>
                     </div>
-                    <button
-                      type="button"
-                      className={`w-9 h-5 rounded-full transition-colors relative cursor-pointer shrink-0 ${
-                        isChecked ? "bg-brand" : "bg-surface-secondary border border-border-primary"
-                      }`}
-                      role="switch"
-                      aria-checked={isChecked}
-                      aria-label={`Toggle ${label} visibility`}
-                    >
-                      <span
-                        className={`w-3.5 h-3.5 rounded-full bg-white shadow-xs block transition-transform absolute top-0.5 ${
-                          isChecked ? "left-5" : "left-0.5"
-                        }`}
-                      />
-                    </button>
+                    <ToggleSwitch
+                      checked={isChecked}
+                      size="sm"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        handleVisibilityToggle(key)
+                      }}
+                      ariaLabel={`Toggle ${label} visibility`}
+                    />
                   </div>
                 )
               })}

@@ -1,3 +1,4 @@
+import BrandLogo from "../shared/BrandLogo";
 import React, { useRef, useEffect, useLayoutEffect, useState, useCallback } from "react"
 import { useNavigate, useLocation } from "react-router-dom"
 import dashboardIcon from "../../assets/icons/navigation/dashboard.svg"
@@ -410,11 +411,9 @@ const SideBar = ({
                 {/* Logo */}
                 <div className="logo overflow-hidden flex items-center justify-between px-4 h-16 w-full border-b border-border-subtle/80 shrink-0 md:rounded-t-3xl">
                     <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-xl bg-brand text-brand-foreground flex items-center justify-center shrink-0 shadow-sm">
-                            <span className="font-display font-bold text-sm tracking-tight">EX</span>
-                        </div>
+                        <BrandLogo className="h-8 w-8" />
                         {isSidebarOpen && (
-                            <span className="font-display font-bold text-xl text-ink tracking-tight truncate">
+                            <span aria-hidden="true" className="font-display text-2xl font-bold tracking-[-0.06em] text-ink">
                                 Evolexa
                             </span>
                         )}

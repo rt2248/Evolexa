@@ -5,6 +5,7 @@ import Button from "../../components/shared/Button";
 import ThemeToggleButton from "../../components/shared/ThemeToggleButton";
 import StatusBadge from "../../components/applications_page/StatusBadge";
 import DashboardMetricStrip from "../../components/dashboard_page/DashboardMetricStrip";
+import Loader from "../../components/shared/Loader";
 import {
   SubmissionActivityChart,
   PipelineDistributionChart,
@@ -135,13 +136,11 @@ export default function Insights() {
       {/* Loading Skeleton */}
       {isLoading && (
         <div className="flex flex-col items-center justify-center p-16 text-center my-auto" aria-busy="true">
-          <div className="w-9 h-9 rounded-full border-2 border-cyan border-t-transparent animate-spin mb-4" />
-          <p className="text-ink font-display text-lg sm:text-xl font-semibold">
-            Aggregating Opportunity Analytics...
-          </p>
-          <p className="text-muted text-sm font-sans mt-1.5">
-            Analyzing status histories, calculating stage inactivity, and evaluating skill fit.
-          </p>
+          <Loader
+            size="lg"
+            label="Aggregating Opportunity Analytics..."
+            sublabel="Analyzing status histories, calculating stage inactivity, and evaluating skill fit."
+          />
         </div>
       )}
 

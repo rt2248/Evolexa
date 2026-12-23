@@ -104,12 +104,12 @@ export default function DashboardMetricStrip({
     <section
       aria-label="Key Pipeline Metrics"
       className={cn(
-        "glass-primary rounded-3xl overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 divide-y sm:divide-y-0 lg:divide-x divide-border-subtle/50",
+        "glass-primary rounded-3xl overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x divide-border-subtle/50",
         className
       )}
     >
       {/* 1. Primary Focal Zone: In Pipeline & Interviews */}
-      <div className="lg:col-span-4 px-5 py-5 sm:px-6 sm:py-6 bg-brand/[0.035] flex flex-col justify-between gap-4">
+      <div className="px-5 py-5 sm:px-6 sm:py-6 bg-brand/[0.035] flex flex-col justify-between gap-4 border-b sm:border-r lg:border-b-0 lg:border-r-0 border-border-subtle/50">
         <div className="flex items-center justify-between gap-2">
           <span className="text-[13px] sm:text-[15px] font-sans font-semibold text-ink">
             Active Pipeline
@@ -167,7 +167,7 @@ export default function DashboardMetricStrip({
       </div>
 
       {/* 2. Offers & Accepted */}
-      <div className="lg:col-span-3 px-5 py-5 sm:px-6 sm:py-6 flex flex-col justify-between gap-4 sm:border-r lg:border-r-0 border-border-subtle/50">
+      <div className="px-5 py-5 sm:px-6 sm:py-6 flex flex-col justify-between gap-4 border-b lg:border-b-0 border-border-subtle/50">
         <div className="flex items-center justify-between gap-2">
           <span className="text-[13px] sm:text-[15px] font-sans font-semibold text-ink-secondary">
             Offers &amp; Accepted
@@ -212,7 +212,7 @@ export default function DashboardMetricStrip({
       </div>
 
       {/* 3. Submitted Applications */}
-      <div className="lg:col-span-3 px-5 py-5 sm:px-6 sm:py-6 flex flex-col justify-between gap-4">
+      <div className="px-5 py-5 sm:px-6 sm:py-6 flex flex-col justify-between gap-4 border-b sm:border-b-0 sm:border-r lg:border-r-0 border-border-subtle/50">
         <div className="flex items-center justify-between gap-2">
           <span className="text-[13px] sm:text-[15px] font-sans font-semibold text-ink-secondary">
             Submitted
@@ -252,7 +252,7 @@ export default function DashboardMetricStrip({
       </div>
 
       {/* 4. Total Applications */}
-      <div className="lg:col-span-2 px-5 py-5 sm:px-6 sm:py-6 flex flex-col justify-between gap-4">
+      <div className="px-5 py-5 sm:px-6 sm:py-6 flex flex-col justify-between gap-4">
         <div className="flex items-center justify-between gap-2">
           <span className="text-[13px] sm:text-[15px] font-sans font-semibold text-ink-secondary">
             Total Tracked

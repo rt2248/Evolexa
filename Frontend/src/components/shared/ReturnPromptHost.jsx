@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useSettings } from "../../hooks/useSettings";
 import { useTrackListing } from "../../hooks/useTrackListing";
 import Button from "./Button";
+import Loader from "./Loader";
 import {
     MIN_AWAY_TIME_MS,
     DISMISS_COOLDOWN_MS,
@@ -257,7 +258,7 @@ export default function ReturnPromptHost() {
                     >
                         {isSubmitting ? (
                             <>
-                                <span className="w-3.5 h-3.5 rounded-full border-2 border-current border-t-transparent animate-spin" />
+                                <Loader size="xs" ariaLabel="Adding" />
                                 Adding...
                             </>
                         ) : (

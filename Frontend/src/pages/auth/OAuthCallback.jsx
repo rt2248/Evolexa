@@ -1,6 +1,8 @@
+import BrandLogo from "../../components/shared/BrandLogo";
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import useAppTheme from '../../hooks/useAppTheme';
+import Loader from '../../components/shared/Loader';
 import './auth-page.css';
 
 const OAuthCallback = () => {
@@ -34,15 +36,8 @@ const OAuthCallback = () => {
             data-theme={theme}
         >
             <div className="flex flex-col items-center max-w-sm w-full text-center">
-                <div className="relative flex items-center justify-center mb-6">
-                    <div className="w-16 h-16 rounded-full border-2 border-border-subtle border-t-brand animate-spin" />
-                    <div className="absolute font-display font-bold text-sm text-brand select-none">
-                        EX
-                    </div>
-                </div>
-                <span className="font-display font-bold text-2xl text-ink tracking-tight select-none mb-2">
-                    Evolexa
-                </span>
+                <Loader size="xl" branded className="mb-6" ariaLabel="Completing sign-in" />
+                <BrandLogo className="mb-2 h-10 w-10" />
                 <p className="text-ink font-sans text-sm font-medium mb-1">
                     Completing Google sign-in...
                 </p>

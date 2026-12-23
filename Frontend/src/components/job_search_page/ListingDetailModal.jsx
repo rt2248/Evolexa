@@ -5,6 +5,7 @@ import WorkModeBadge from "./WorkModeBadge";
 import ExperienceLevelBadge from "./ExperienceLevelBadge";
 import Modal, { ModalHeader, ModalTitle, ModalContent, ModalFooter } from "../shared/Modal";
 import Button from "../shared/Button";
+import Loader from "../shared/Loader";
 import { useTrackListing } from "../../hooks/useTrackListing";
 import { recordExternalListingClick } from "../../utils/promptStorage";
 import { formatDate } from "../../utils/formatDate";
@@ -105,7 +106,7 @@ function ListingDetailModal({ listing, onClose }) {
                     >
                         {inFlight ? (
                             <>
-                                <span className="w-3.5 h-3.5 rounded-full border-2 border-cyan border-t-transparent animate-spin" />
+                                <Loader size="xs" ariaLabel="Adding" />
                                 Adding...
                             </>
                         ) : (

@@ -1,5 +1,6 @@
 import React, { forwardRef } from 'react';
 import Button from './Button';
+import Loader from './Loader';
 import { cn } from '../../utils/cn';
 
 /**
@@ -41,10 +42,7 @@ const AddToTrackerButton = forwardRef(
       >
         {inFlight ? (
           <>
-            <span
-              className="w-3.5 h-3.5 rounded-full border-2 border-current border-t-transparent animate-spin shrink-0"
-              aria-hidden="true"
-            />
+            <Loader size="xs" ariaLabel="Adding" />
             <span>Adding...</span>
           </>
         ) : (

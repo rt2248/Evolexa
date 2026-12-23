@@ -2,6 +2,8 @@ import React, { useState, useMemo, useRef } from "react";
 import useAppTheme from "../../hooks/useAppTheme";
 import { cn } from "../../utils/cn";
 import EmptyStateVisual from "./EmptyStateVisual";
+import SlidingTabs from "../shared/SlidingTabs";
+import Loader from "../shared/Loader";
 
 /**
  * Formats an ISO YYYY-MM-DD date string into human-friendly format
@@ -214,7 +216,7 @@ export default function SubmissionActivityChart({
           <div className="h-7 w-48 bg-surface-secondary rounded-lg" />
         </div>
         <div className="h-44 w-full bg-surface-secondary/40 rounded-lg flex items-center justify-center">
-          <div className="w-6 h-6 border-2 border-cyan border-t-transparent rounded-full animate-spin" />
+          <Loader size="md" ariaLabel="Loading submission activity" />
         </div>
       </div>
     );
@@ -258,42 +260,23 @@ export default function SubmissionActivityChart({
           )}
         </div>
 
-        {/* Range Selector Pills */}
-        <div
-          className="inline-flex items-center p-0.5 rounded-lg glass-well self-start sm:self-auto"
-          role="tablist"
-          aria-label="Time period selection"
-        >
-          {[
-            { key: "30d", label: "30 Days" },
-            { key: "90d", label: "90 Days" },
-            { key: "all", label: "All Time" },
-          ].map((tab) => {
-            const isSelected = selectedRange === tab.key;
-            return (
-              <button
-                key={tab.key}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => onRangeChange && onRangeChange(tab.key)}
-                className={cn(
-                  "px-3 font-sans font-medium rounded-md transition-all select-none cursor-pointer",
-                  comfortable ? "py-2 text-[13px] sm:text-sm" : "py-1.5 text-xs sm:text-sm",
-                  "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand/70",
-                  isSelected
-                    ? "bg-surface-elevated/90 text-brand font-semibold shadow-sm border border-brand/35"
-                    : "text-ink-secondary hover:text-ink hover:bg-surface-overlay/50"
-                )}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
+        {/* Range Selector Sliding Golden Tabs */}
+        <SlidingTabs
+          value={selectedRange}
+          onChange={(key) => onRangeChange && onRangeChange(key)}
+          ariaLabel="Time period selection"
+          size={comfortable ? "md" : "sm"}
+          className="self-start sm:self-auto"
+          items={[
+            { value: "30d", label: "30 Days" },
+            { value: "90d", label: "90 Days" },
+            { value: "all", label: "All Time" },
+          ]}
+        />
       </div>
 
       {/* Main Chart Graphic / Zero State */}
+      <div key={selectedRange} className="flex-1 flex flex-col min-h-0 animate-tab-content-pop">
       {totalSubmissions === 0 && dailySeries.length === 0 ? (
         <EmptyStateVisual
           iconType="activity"
@@ -521,6 +504,7 @@ export default function SubmissionActivityChart({
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

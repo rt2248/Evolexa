@@ -1,5 +1,6 @@
 import React from "react"
 import { cn } from "../../utils/cn"
+import ToggleSwitch from "../shared/ToggleSwitch"
 
 const OpportunityPreferencesCard = ({ returnPromptsEnabled, onToggleReturnPrompts, className }) => {
   return (
@@ -30,25 +31,11 @@ const OpportunityPreferencesCard = ({ returnPromptsEnabled, onToggleReturnPrompt
           </span>
         </div>
 
-        <button
-          type="button"
-          role="switch"
-          aria-checked={returnPromptsEnabled}
-          aria-label="Toggle return-triggered prompts"
+        <ToggleSwitch
+          checked={returnPromptsEnabled}
           onClick={onToggleReturnPrompts}
-          className={cn(
-            "relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-brand/40",
-            returnPromptsEnabled ? "bg-brand" : "bg-surface-secondary border border-border-primary"
-          )}
-        >
-          <span
-            aria-hidden="true"
-            className={cn(
-              "pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out",
-              returnPromptsEnabled ? "translate-x-5" : "translate-x-0"
-            )}
-          />
-        </button>
+          ariaLabel="Toggle return-triggered prompts"
+        />
       </div>
     </section>
   )

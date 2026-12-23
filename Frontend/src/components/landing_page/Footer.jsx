@@ -1,3 +1,4 @@
+import BrandLogo from "../shared/BrandLogo";
 import React from 'react'
 import { Link } from 'react-router-dom'
 
@@ -13,12 +14,7 @@ export default function Footer() {
           <div className="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-4">
             <div>
               <div className="flex items-center gap-2.5 mb-3">
-                <div aria-hidden="true" className="w-7 h-7 rounded-lg bg-brand text-brand-foreground font-display font-bold text-xs flex items-center justify-center shadow-xs">
-                  EX
-                </div>
-                <span className="font-display font-bold text-lg text-ink tracking-tight">
-                  Evolexa
-                </span>
+                <BrandLogo className="h-9 w-9" />
               </div>
               <p className="text-sm text-ink-secondary leading-relaxed font-sans max-w-sm">
                 A calm, structured environment to manage job applications, technical fit, and outreach context.

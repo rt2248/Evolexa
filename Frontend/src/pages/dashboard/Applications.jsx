@@ -6,6 +6,7 @@ import Input from "../../components/shared/Input"
 import Select from "../../components/shared/Select"
 import Button from "../../components/shared/Button"
 import ThemeToggleButton from "../../components/shared/ThemeToggleButton"
+import Loader from "../../components/shared/Loader"
 import { useJobs } from "../../hooks/useJobs"
 
 const Applications = () => {
@@ -159,8 +160,7 @@ const Applications = () => {
           {/* Loading State */}
           {isLoading && (
             <div className="flex flex-col items-center justify-center p-12 text-center">
-              <div className="w-8 h-8 rounded-full border-2 border-cyan border-t-transparent animate-spin mb-3" />
-              <p className="text-muted text-base font-sans">Loading applications...</p>
+              <Loader size="md" label="Loading applications..." />
             </div>
           )}
 

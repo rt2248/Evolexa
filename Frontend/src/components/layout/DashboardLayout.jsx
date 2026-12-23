@@ -1,3 +1,4 @@
+import BrandLogo from "../shared/BrandLogo";
 import React, { useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import SideBar from "../dashboard_page/SideBar";
@@ -39,12 +40,7 @@ export default function DashboardLayout() {
               </svg>
             </button>
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-brand text-brand-foreground flex items-center justify-center font-display font-bold text-xs shadow-sm">
-                EX
-              </div>
-              <span className="font-display font-bold text-base text-ink tracking-tight">
-                Evolexa
-              </span>
+              <BrandLogo className="h-8 w-8" />
             </div>
           </div>
           <ThemeToggleButton className="w-9 h-9" />

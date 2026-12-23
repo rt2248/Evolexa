@@ -1,10 +1,11 @@
 import React from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 
 import LandingPage from '../pages/LandingPage'
 import SignUp from '../pages/auth/Signup'
 import Login from '../pages/auth/Login'
 import OAuthCallback from '../pages/auth/OAuthCallback'
+import NotFound from '../pages/NotFound'
 import Dashboard from '../pages/dashboard/Dashboard'
 import Profile from '../pages/dashboard/Profile'
 import Applications from '../pages/dashboard/Applications'
@@ -20,6 +21,7 @@ const AppRoutes = () => {
   return (
     <Routes>
       <Route path='/' element={<LandingPage />} />
+      <Route path='/auth' element={<Navigate to='/login' replace />} />
       <Route path='/signup' element={<SignUp />} />
       <Route path='/login' element={<Login />} />
       <Route path='/oauth/callback' element={<OAuthCallback />} />
@@ -37,6 +39,8 @@ const AppRoutes = () => {
         <Route path='/insights' element={<Insights />} />
         <Route path='/career-strategist' element={<CareerStrategist />} />
       </Route>
+
+      <Route path='*' element={<NotFound />} />
     </Routes>
   )
 }

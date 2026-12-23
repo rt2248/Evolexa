@@ -1,3 +1,4 @@
+import BrandLogo from "../shared/BrandLogo";
 import React, { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
@@ -133,7 +134,7 @@ export default function Hero() {
                 <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-ink-muted">Your applications</p>
                 <h2 className="mt-1 truncate font-display text-lg font-semibold tracking-tight text-white sm:text-xl">The next step, in view.</h2>
               </div>
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand text-brand-foreground text-sm font-display font-bold shadow-xs" aria-hidden="true">EX</div>
+              <BrandLogo className="h-9 w-9" />
             </div>
 
             <div className="p-4 sm:p-6">

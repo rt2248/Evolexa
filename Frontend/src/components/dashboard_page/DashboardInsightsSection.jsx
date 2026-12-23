@@ -4,6 +4,7 @@ import useInsights from "../../hooks/useInsights";
 import Button from "../shared/Button";
 import { SubmissionActivityChart } from "../insights";
 import PipelineConversionFunnel from "./PipelineConversionFunnel";
+import SlidingTabs from "../shared/SlidingTabs";
 import { cn } from "../../utils/cn";
 
 function DashboardInsightsView({
@@ -196,44 +197,31 @@ function DashboardInsightsView({
 
               {/* Right (5 Cols): Conversion Funnel / Radar & Alerts Unified Column */}
               <div className="lg:col-span-5 lg:pl-6 flex flex-col gap-5 pt-4 lg:pt-0 border-t lg:border-t-0 border-border-subtle/60">
-                <div
-                  role="tablist"
-                  aria-label="Insights perspective"
-                  className="grid grid-cols-2 p-1 rounded-xl glass-well shrink-0"
-                >
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={activeRightTab === "funnel"}
-                    onClick={() => setActiveRightTab("funnel")}
-                    className={cn(
-                      "py-2 px-3 rounded-md text-[13px] sm:text-sm font-sans font-semibold transition-all cursor-pointer text-center select-none",
-                      activeRightTab === "funnel"
-                        ? "bg-surface-elevated/90 text-brand shadow-xs border border-brand/35 font-bold"
-                        : "text-ink-secondary hover:text-ink"
-                    )}
-                  >
-                    Conversion Funnel
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={activeRightTab === "radar"}
-                    onClick={() => setActiveRightTab("radar")}
-                    className={cn(
-                      "py-2 px-3 rounded-md text-[13px] sm:text-sm font-sans font-semibold transition-all cursor-pointer text-center select-none flex items-center justify-center gap-1.5",
-                      activeRightTab === "radar"
-                        ? "bg-surface-elevated/90 text-brand shadow-xs border border-brand/35 font-bold"
-                        : "text-ink-secondary hover:text-ink"
-                    )}
-                  >
-                    <span>Radar &amp; Alerts</span>
-                    {staleAlerts.staleCount > 0 && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-brand" />
-                    )}
-                  </button>
-                </div>
+                <SlidingTabs
+                  value={activeRightTab}
+                  onChange={setActiveRightTab}
+                  ariaLabel="Insights perspective"
+                  fullWidth
+                  className="shrink-0"
+                  items={[
+                    { value: "funnel", label: "Conversion Funnel" },
+                    {
+                      value: "radar",
+                      label: "Radar & Alerts",
+                      hasDot: staleAlerts.staleCount > 0,
+                    },
+                  ]}
+                />
 
+                <div
+                  key={activeRightTab}
+                  className={cn(
+                    "flex-1 flex flex-col min-h-0",
+                    activeRightTab === "radar"
+                      ? "animate-tab-in-right"
+                      : "animate-tab-in-left"
+                  )}
+                >
                 {activeRightTab === "funnel" ? (
                   <PipelineConversionFunnel jobsList={jobsList} embedded />
                 ) : (
@@ -354,6 +342,7 @@ function DashboardInsightsView({
                     </div>
                   </div>
                 )}
+                </div>
               </div>
             </div>
           </div>

@@ -63,7 +63,9 @@ All official brand marks and external identity providers are centralized under `
 
 | Logo Name | Category | File Path | Format | Native Dimensions | Variants / Notes | Current Usage |
 |---|---|---|---|---|---|---|
-| `evolexa` | `brand` | `Frontend/src/assets/logos/brand/evolexa.svg` | SVG | `121 x 89` (viewBox `0 0 121 89`) | Official vector logomark; fill adapts via CSS | Brand mark identity |
+| `evolexa` | `brand` | `Frontend/src/assets/logos/brand/evolexa.svg` | SVG | `121 x 89` (viewBox `0 0 121 89`) | Legacy vector logomark; fill adapts via CSS | Legacy brand mark identity |
+| `evolexa-logo-black` | `brand` | `Frontend/src/assets/logos/brand/evolexa-logo-black.png` | PNG | `1024 x 1024` (32-bit RGBA) | Pure `#000000` on transparent background (Razor Bevel × Aero Taper) | Light theme brand mark (Cloudinary-ready) |
+| `evolexa-logo-white` | `brand` | `Frontend/src/assets/logos/brand/evolexa-logo-white.png` | PNG | `1024 x 1024` (32-bit RGBA) | Pure `#FFFFFF` on transparent background (Razor Bevel × Aero Taper) | Dark theme brand mark (Cloudinary-ready) |
 | `job-tracker` | `brand` | `Frontend/src/assets/logos/brand/job-tracker.png` | PNG | `512 x 512` (Raster) | Legacy product logo mark | Preserved historical branding asset |
 | `google` | `platforms` | `Frontend/src/assets/logos/platforms/google.svg` | SVG | `48 x 48` (viewBox `-0.5 0 48 48`) | Multi-color official Google G mark | OAuth continue button (`Login.jsx`, `Signup.jsx`) |
 | `github` | `platforms` | `Frontend/src/assets/logos/platforms/github.svg` | SVG | `24 x 24` (viewBox `0 0 24 24`) | Monochrome Invertocat mark; adapts via `.sidebar-icon` | OAuth continue button (`Login.jsx`, `Signup.jsx`) |
@@ -121,9 +123,11 @@ Evolexa does not load bulky third-party icon libraries (e.g., `lucide-react` or 
 
 ## 6. External / Remote Asset Audit
 
-- **Third-Party Image CDN Dependencies:** None. No images or icons are fetched from external hosting providers at runtime.
+- **Third-Party Image CDN Dependencies:** Evolexa brand logos are loaded from the supplied Cloudinary PNG URLs.
+  - Light theme: https://res.cloudinary.com/sfgdruev/image/upload/v1798036905/evolexa-logo-black.png
+  - Dark theme: https://res.cloudinary.com/sfgdruev/image/upload/v1798036906/evolexa-logo-white.png
 - **Remote Fonts:** Google Fonts `@import` declared in `index.css` (`Inter`, `Plus Jakarta Sans`, `Cinzel`, `Manrope`).
-- **Data Integrity:** All visual assets are self-contained within the client bundle and offline-capable.
+- **Data Integrity:** Other visual assets remain bundled locally.
 
 ---
 

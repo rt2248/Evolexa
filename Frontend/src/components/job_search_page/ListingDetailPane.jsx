@@ -1,3 +1,4 @@
+import BrandLogo from "../shared/BrandLogo";
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import JobTypeBadge from "../shared/JobTypeBadge";
@@ -5,6 +6,7 @@ import WorkModeBadge from "./WorkModeBadge";
 import ExperienceLevelBadge from "./ExperienceLevelBadge";
 import MatchScoreBadge from "./MatchScoreBadge";
 import Button from "../shared/Button";
+import Loader from "../shared/Loader";
 import { useTrackListing } from "../../hooks/useTrackListing";
 import { recordExternalListingClick } from "../../utils/promptStorage";
 import { formatDate } from "../../utils/formatDate";
@@ -19,9 +21,7 @@ export default function ListingDetailPane({ listing, onBack, className }) {
     if (!listing) {
         return (
             <div className={cn("h-full flex flex-col items-center justify-center p-8 text-center glass-elevated rounded-3xl", className)}>
-                <div className="w-12 h-12 rounded-xl glass-well flex items-center justify-center text-brand mb-4 font-mono text-lg font-bold">
-                    EX
-                </div>
+                <BrandLogo className="mb-4 h-12 w-12" />
                 <h3 className="font-display text-lg sm:text-xl font-bold text-ink mb-1.5">
                     Select a Job Opportunity
                 </h3>
@@ -253,7 +253,7 @@ export default function ListingDetailPane({ listing, onBack, className }) {
                         >
                             {inFlight ? (
                                 <>
-                                    <span className="w-3.5 h-3.5 rounded-full border-2 border-brand border-t-transparent animate-spin" aria-hidden="true" />
+                                    <Loader size="xs" ariaLabel="Adding" />
                                     <span>Adding...</span>
                                 </>
                             ) : (
