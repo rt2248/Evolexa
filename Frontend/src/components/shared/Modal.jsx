@@ -60,7 +60,7 @@ function Modal({
         role="dialog"
         aria-modal="true"
         className={cn(
-          'glass-floating rounded-2xl w-full max-h-[85vh] overflow-y-auto p-5 sm:p-6 animate-modal-content',
+          'glass-floating rounded-2xl w-full max-h-[85vh] overflow-y-auto custom-scrollbar p-5 sm:p-6 animate-modal-content',
           sizeClasses[size] || sizeClasses.md,
           className
         )}
@@ -81,7 +81,7 @@ function ModalHeader({ className, children, onClose }) {
         <button
           type="button"
           onClick={onClose}
-          className="text-ink-secondary hover:text-ink p-1.5 rounded-lg hover:bg-surface-overlay/60 transition-colors hover:cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+          className="bg-transparent text-ink-secondary hover:text-ink p-1.5 rounded-lg transition-all duration-200 ease-out hover:scale-125 motion-reduce:transition-none motion-reduce:transform-none hover:cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
           aria-label="Close dialog"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

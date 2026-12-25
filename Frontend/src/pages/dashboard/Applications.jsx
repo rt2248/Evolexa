@@ -126,7 +126,7 @@ const Applications = () => {
               </div>
 
               {/* Quick Stage Filter Chips */}
-              <div className="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pt-1">
+              <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-rail pt-1">
                 {[
                   { value: "", label: "All", count: jobs.length },
                   { value: "saved", label: "Saved", count: jobs.filter((j) => j.status === "saved").length },

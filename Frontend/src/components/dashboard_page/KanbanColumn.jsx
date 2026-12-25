@@ -74,7 +74,7 @@ function KanbanColumn({ status, jobs = [], onCardClick, onDropCard, draggingCard
             </div>
 
             {/* Column Cards Container */}
-            <div className="flex flex-col gap-3 px-3 py-3.5 overflow-y-auto custom-scrollbar flex-1 min-h-[150px]">
+            <div className="flex flex-col gap-3 px-3 py-3.5 overflow-y-auto scrollbar-subtle flex-1 min-h-[150px]">
                 {jobs.length === 0 ? (
                     <div className={cn(
                         "flex flex-col items-center justify-center py-8 px-4 rounded-lg border border-dashed text-center transition-all my-auto",

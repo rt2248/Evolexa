@@ -7,6 +7,7 @@ import networknodeIcon from "../../assets/icons/navigation/network-node.svg"
 import searchIcon from "../../assets/icons/actions/search.svg"
 import insightsIcon from "../../assets/icons/analytics/insights.svg"
 import careerStrategistIcon from "../../assets/icons/navigation/career-strategist.svg"
+import docsIcon from "../../assets/icons/navigation/docs.svg"
 import SidebarProfilePopover from "./SidebarProfilePopover"
 import UserAvatar from "../shared/UserAvatar"
 import { getApiUrl } from "../../utils/config"
@@ -19,6 +20,7 @@ const navItems = [
     { title: "Insights", icon: insightsIcon, link: "/insights" },
     { title: "Career Strategist", icon: careerStrategistIcon, link: "/career-strategist" },
     { title: "Network", icon: networknodeIcon, link: "/network" },
+    { title: "Docs", icon: docsIcon, link: "/docs" },
 ]
 
 const getInitials = (user) => {
@@ -410,19 +412,18 @@ const SideBar = ({
             >
                 {/* Logo */}
                 <div className="logo overflow-hidden flex items-center justify-between px-4 h-16 w-full border-b border-border-subtle/80 shrink-0 md:rounded-t-3xl">
-                    <div className="flex items-center gap-2.5">
-                        <BrandLogo className="h-8 w-8" />
-                        {isSidebarOpen && (
-                            <span aria-hidden="true" className="font-display text-2xl font-bold tracking-[-0.06em] text-ink">
-                                Evolexa
-                            </span>
+                    <div className="flex items-center">
+                        {isSidebarOpen ? (
+                            <BrandLogo variant="wordmark" className="h-5" />
+                        ) : (
+                            <BrandLogo className="h-8 w-8" />
                         )}
                     </div>
                     {onClose && (
                         <button
                             type="button"
                             onClick={onClose}
-                            className="md:hidden text-ink-secondary hover:text-ink p-1.5 rounded-lg hover:bg-surface-overlay/60 transition-colors cursor-pointer"
+                            className="md:hidden bg-transparent text-ink-secondary hover:text-ink p-1.5 rounded-lg transition-all duration-200 ease-out hover:scale-125 motion-reduce:transition-none motion-reduce:transform-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
                             aria-label="Close Sidebar"
                         >
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -435,7 +436,7 @@ const SideBar = ({
                 {/* Navigation Links List */}
                 <nav
                     ref={navRef}
-                    className="links overflow-y-auto overflow-x-hidden custom-scrollbar my-2 w-full"
+                    className="links overflow-y-auto overflow-x-hidden scrollbar-subtle my-2 w-full"
                     aria-label="Main Navigation"
                 >
                     <div className="relative flex flex-col justify-start w-full gap-1.5 px-2.5 py-2 overflow-hidden">

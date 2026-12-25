@@ -41,6 +41,7 @@ All standalone icons are stored as optimized, security-audited SVG vector files.
 | Icon Name | Category | File Path | Format | ViewBox / Dimensions | Current Usage |
 |---|---|---|---|---|---|
 | `dashboard` | `navigation` | `Frontend/src/assets/icons/navigation/dashboard.svg` | SVG | `0 -960 960 960` | Main dashboard navigation (`SideBar.jsx`) |
+| `docs` | `navigation` | `Frontend/src/assets/icons/navigation/docs.svg` | SVG | `0 -960 960 960` | Product & technical documentation navigation (`SideBar.jsx`) |
 | `arrow-back` | `navigation` | `Frontend/src/assets/icons/navigation/arrow-back.svg` | SVG | `0 -960 960 960` | Return to home header navigation (`Login.jsx`, `Signup.jsx`) |
 | `network-node` | `navigation` | `Frontend/src/assets/icons/navigation/network-node.svg` | SVG | `0 -960 960 960` | Professional network navigation (`SideBar.jsx`) |
 | `sidebar` | `navigation` | `Frontend/src/assets/icons/navigation/sidebar.svg` | SVG | `0 -960 960 960` | Sidebar toggle control (Reusable asset) |
@@ -66,6 +67,8 @@ All official brand marks and external identity providers are centralized under `
 | `evolexa` | `brand` | `Frontend/src/assets/logos/brand/evolexa.svg` | SVG | `121 x 89` (viewBox `0 0 121 89`) | Legacy vector logomark; fill adapts via CSS | Legacy brand mark identity |
 | `evolexa-logo-black` | `brand` | `Frontend/src/assets/logos/brand/evolexa-logo-black.png` | PNG | `1024 x 1024` (32-bit RGBA) | Pure `#000000` on transparent background (Razor Bevel × Aero Taper) | Light theme brand mark (Cloudinary-ready) |
 | `evolexa-logo-white` | `brand` | `Frontend/src/assets/logos/brand/evolexa-logo-white.png` | PNG | `1024 x 1024` (32-bit RGBA) | Pure `#FFFFFF` on transparent background (Razor Bevel × Aero Taper) | Dark theme brand mark (Cloudinary-ready) |
+| `evolexa-wordmark-black` | `brand` | `Frontend/src/assets/logos/brand/evolexa-wordmark-black.png` | PNG | `2048 x 512` (32-bit RGBA) | Pure `#000000` on transparent background (Razor Bevel × Aero Taper `E` + Playfair Display Bold Italic `volexa`) | Light theme wordmark (`BrandLogo.jsx` via Cloudinary) |
+| `evolexa-wordmark-white` | `brand` | `Frontend/src/assets/logos/brand/evolexa-wordmark-white.png` | PNG | `2048 x 512` (32-bit RGBA) | Pure `#FFFFFF` on transparent background (Razor Bevel × Aero Taper `E` + Playfair Display Bold Italic `volexa`) | Dark theme wordmark (`BrandLogo.jsx` via Cloudinary) |
 | `job-tracker` | `brand` | `Frontend/src/assets/logos/brand/job-tracker.png` | PNG | `512 x 512` (Raster) | Legacy product logo mark | Preserved historical branding asset |
 | `google` | `platforms` | `Frontend/src/assets/logos/platforms/google.svg` | SVG | `48 x 48` (viewBox `-0.5 0 48 48`) | Multi-color official Google G mark | OAuth continue button (`Login.jsx`, `Signup.jsx`) |
 | `github` | `platforms` | `Frontend/src/assets/logos/platforms/github.svg` | SVG | `24 x 24` (viewBox `0 0 24 24`) | Monochrome Invertocat mark; adapts via `.sidebar-icon` | OAuth continue button (`Login.jsx`, `Signup.jsx`) |

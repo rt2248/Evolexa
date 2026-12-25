@@ -26,13 +26,13 @@ export default function NavBar({ theme, onToggleTheme }) {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           
-          {/* Brand Wordmark - Identity Preserved */}
+          {/* Brand Wordmark */}
           <Link
             to="/"
-            className="flex items-center gap-2.5 group landing-brand"
+            className="flex items-center group landing-brand rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
             aria-label="Evolexa Home"
           >
-            <BrandLogo className="h-9 w-9" />
+            <BrandLogo variant="wordmark" className="h-5 sm:h-[21px]" />
           </Link>
 
           {/* Desktop Navigation Links */}
@@ -61,6 +61,12 @@ export default function NavBar({ theme, onToggleTheme }) {
             >
               Capabilities
             </a>
+            <Link
+              to="/docs"
+              className="landing-nav-link bg-transparent text-white/70 hover:text-white transition-colors relative py-1 hover:after:w-full after:w-0 after:h-[1px] after:bg-current after:opacity-40 after:absolute after:bottom-0 after:left-0 after:transition-all"
+            >
+              Docs
+            </Link>
           </div>
 
           {/* Desktop Auth Actions */}
@@ -147,6 +153,13 @@ export default function NavBar({ theme, onToggleTheme }) {
             >
               Capabilities
             </a>
+            <Link
+              to="/docs"
+              onClick={() => setMobileMenuOpen(false)}
+              className="landing-mobile-link text-base font-medium text-ink-secondary hover:text-white transition-colors py-1"
+            >
+              Docs
+            </Link>
 
             <div className="pt-4 flex flex-col gap-3">
               <button type="button" onClick={onToggleTheme} className="landing-theme-toggle w-full justify-center" aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`} aria-pressed={theme === 'light'}>

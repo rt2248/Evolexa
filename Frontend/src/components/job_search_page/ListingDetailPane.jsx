@@ -49,7 +49,7 @@ export default function ListingDetailPane({ listing, onBack, className }) {
                         <button
                             type="button"
                             onClick={onBack}
-                            className="inline-flex items-center gap-2 text-sm font-medium text-ink-secondary hover:text-ink cursor-pointer transition-colors"
+                            className="inline-flex items-center gap-2 text-sm font-medium text-ink-secondary hover:text-ink hover:font-bold hover:scale-110 origin-left cursor-pointer transition-all duration-200 ease-out motion-reduce:transition-none motion-reduce:transform-none"
                             aria-label="Back to job listings list"
                         >
                             <img src={arrowBack} className="w-4 h-4 opacity-80" alt="" aria-hidden="true" />

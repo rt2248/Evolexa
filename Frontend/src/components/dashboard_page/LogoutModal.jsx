@@ -37,7 +37,7 @@ const LogoutModal = ({ isOpen, onClose, onConfirm }) => {
                 {/* Close X Button */}
                 <button
                     onClick={onClose}
-                    className="absolute top-4 right-4 p-1.5 rounded-lg text-ink-secondary hover:text-ink hover:bg-surface-overlay/60 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 cursor-pointer"
+                    className="absolute top-4 right-4 p-1.5 rounded-lg bg-transparent text-ink-secondary hover:text-ink transition-all duration-200 ease-out hover:scale-125 motion-reduce:transition-none motion-reduce:transform-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 cursor-pointer"
                     aria-label="Close modal"
                 >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

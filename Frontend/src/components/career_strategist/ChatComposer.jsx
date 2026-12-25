@@ -101,7 +101,7 @@ export default function ChatComposer({
               "w-full min-h-[44px] max-h-[160px] resize-none rounded-lg px-3.5 py-2.5 text-sm leading-relaxed",
               "bg-surface-secondary/75 text-ink placeholder:text-ink-secondary/75 border border-border-primary",
               "focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/25",
-              "disabled:opacity-50 disabled:cursor-not-allowed transition-colors custom-scrollbar",
+              "disabled:opacity-50 disabled:cursor-not-allowed transition-colors scrollbar-subtle",
               isOverLimit && "border-red focus:border-red focus:ring-red/30"
             )}
           />

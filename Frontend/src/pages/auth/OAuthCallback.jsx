@@ -37,7 +37,7 @@ const OAuthCallback = () => {
         >
             <div className="flex flex-col items-center max-w-sm w-full text-center">
                 <Loader size="xl" branded className="mb-6" ariaLabel="Completing sign-in" />
-                <BrandLogo className="mb-2 h-10 w-10" />
+                <BrandLogo variant="wordmark" className="mb-3 h-[22px]" />
                 <p className="text-ink font-sans text-sm font-medium mb-1">
                     Completing Google sign-in...
                 </p>

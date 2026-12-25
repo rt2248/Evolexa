@@ -139,7 +139,7 @@ export default function ConversationSidebar({
               type="button"
               onClick={onCloseMobileDrawer}
               aria-label="Close conversations drawer"
-              className="lg:hidden min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-lg text-ink-secondary hover:text-ink hover:bg-surface-overlay/60 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+              className="lg:hidden min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-lg bg-transparent text-ink-secondary hover:text-ink transition-all duration-200 ease-out hover:scale-125 motion-reduce:transition-none motion-reduce:transform-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -215,7 +215,7 @@ export default function ConversationSidebar({
       )}
 
       {/* Scrollable Conversation List */}
-      <div className="flex-1 overflow-y-auto custom-scrollbar divide-y divide-border-subtle/45">
+      <div className="flex-1 overflow-y-auto scrollbar-subtle divide-y divide-border-subtle/45">
         {isLoadingList && conversations.length === 0 ? (
           <div className="p-4 space-y-3" aria-busy="true" aria-label="Loading conversations">
             <div className="h-10 rounded bg-surface-secondary/70 animate-pulse" />

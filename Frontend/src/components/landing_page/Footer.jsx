@@ -13,8 +13,8 @@ export default function Footer() {
           {/* Column 1: Brand Statement */}
           <div className="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2.5 mb-3">
-                <BrandLogo className="h-9 w-9" />
+              <div className="flex items-center mb-4">
+                <BrandLogo variant="wordmark" className="h-[22px]" />
               </div>
               <p className="text-sm text-ink-secondary leading-relaxed font-sans max-w-sm">
                 A calm, structured environment to manage job applications, technical fit, and outreach context.
@@ -48,6 +48,9 @@ export default function Footer() {
               </Link>
               <Link to="/profile" className="text-ink-secondary hover:text-brand transition-colors">
                 Profile
+              </Link>
+              <Link to="/docs" className="text-ink-secondary hover:text-brand transition-colors">
+                Docs
               </Link>
             </div>
           </div>

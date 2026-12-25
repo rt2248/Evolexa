@@ -564,7 +564,7 @@ const Profile = () => {
           {/* Profile Horizontal Navbar — Open Hairline Track + Sliding Solar Underline */}
           <nav
             ref={navTrackRef}
-            className="shrink-0 relative flex items-center gap-6 sm:gap-9 w-full border-b border-border-subtle/80 overflow-x-auto overflow-y-hidden custom-scrollbar flex-nowrap"
+            className="shrink-0 relative flex items-center gap-6 sm:gap-9 w-full border-b border-border-subtle/80 overflow-x-auto overflow-y-hidden scrollbar-rail flex-nowrap"
             role="tablist"
             aria-label="Profile navigation sections"
           >

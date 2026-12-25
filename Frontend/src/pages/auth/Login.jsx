@@ -3,18 +3,11 @@ import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 
-import StarField from '../../components/signup_page/StarField';
-import WelcomeLine from '../../components/signup_page/WelcomeLine';
 import FieldError from '../../components/signup_page/FieldError';
 import PasswordField from '../../components/signup_page/PasswordField';
-import useAppTheme from '../../hooks/useAppTheme';
-import ThemeToggleButton from '../../components/shared/ThemeToggleButton';
-import AmbientBackdrop from '../../components/shared/AmbientBackdrop';
 import Loader from '../../components/shared/Loader';
-import './auth-page.css';
 import googleIcon from '../../assets/logos/platforms/google.svg';
 import githubIcon from '../../assets/logos/platforms/github.svg';
-import arrowBack from '../../assets/icons/navigation/arrow-back.svg';
 import { getApiUrl } from '../../utils/config';
 
 const OAUTH_ERROR_MESSAGES = {
@@ -32,7 +25,6 @@ const OAUTH_ERROR_MESSAGES = {
 const Login = () => {
     const navigate = useNavigate();
     const [searchParams, setSearchParams] = useSearchParams();
-    const { theme } = useAppTheme();
     const [apiError, setApiError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
@@ -91,7 +83,7 @@ const Login = () => {
     };
 
     return (
-        <div className="auth-page bg-black min-h-screen text-ink font-body flex flex-col lg:flex-row w-full overflow-x-hidden relative" data-theme={theme}>
+        <>
             {/* Fullscreen Loading Screen Overlay */}
             {isLoading && (
                 <div className="auth-loading-overlay fixed inset-0 z-50 flex flex-col items-center justify-center p-4 animate-modal-backdrop">
@@ -99,7 +91,7 @@ const Login = () => {
                         {/* Signature branded orbital loader */}
                         <Loader size="xl" branded className="mb-6" ariaLabel="Verifying credentials" />
 
-                        <BrandLogo className="mb-2 h-10 w-10" />
+                        <BrandLogo variant="wordmark" className="mb-3 h-[22px]" />
                         <p className="text-ink font-sans text-sm font-medium mb-1">
                             Verifying your credentials...
                         </p>
@@ -110,51 +102,7 @@ const Login = () => {
                 </div>
             )}
 
-            {/* Left Column - Desktop branding sidebar */}
-            <div className="hidden lg:flex lg:w-[38vw] xl:w-[35vw] shrink-0 auth-sidebar-bg min-h-screen flex-col justify-between p-8 xl:p-12 border-r border-border-subtle">
-                <Link to="/" className="auth-home-link inline-flex items-center gap-2 max-w-fit px-3 py-1.5 font-display text-base text-ink-secondary hover:text-ink rounded-xl transition-all">
-                    <img src={arrowBack} className="auth-back-icon h-4 w-4" alt="Back" /> Home
-                </Link>
-                <div className="my-auto py-12">
-                    <div className="flex flex-col gap-3">
-                        <div className="flex items-center gap-3">
-                            <BrandLogo className="h-14 w-14" />
-                        </div>
-                        <span className="text-ink font-display font-bold text-2xl xl:text-3xl tracking-tight leading-snug mt-2">
-                            <WelcomeLine />
-                        </span>
-                    </div>
-                    <div className="mt-8 text-ink-secondary text-base xl:text-lg leading-relaxed max-w-md">
-                        Turns job-hunt chaos into something that looks actually manageable.
-                    </div>
-                </div>
-                <div className="text-ink-secondary text-sm">
-                    <p className="font-semibold text-ink mb-1">Trusted by job seekers applying to</p>
-                    <p className="font-mono text-xs text-ink-secondary">Google · Stripe · Vercel · Meta</p>
-                </div>
-            </div>
-
-            {/* Right Column - Form Container */}
-            <div className="flex-1 min-h-screen w-full flex flex-col items-center justify-center p-4 sm:p-8 auth-form-bg relative overflow-hidden">
-                <AmbientBackdrop variant="auth" />
-                <StarField />
-
-                <div className="hidden lg:block absolute top-6 right-6 z-20">
-                    <ThemeToggleButton />
-                </div>
-
-                {/* Mobile back link & logo header */}
-                <div className="lg:hidden w-full max-w-md flex items-center justify-between mb-6 z-10">
-                    <Link to="/" className="auth-home-link inline-flex items-center gap-1.5 px-2.5 py-1 text-sm font-display text-ink-secondary hover:text-ink rounded-xl transition-colors">
-                        <img src={arrowBack} className="auth-back-icon h-4 w-4" alt="Back" /> Home
-                    </Link>
-                    <div className="flex items-center gap-2">
-                        <BrandLogo className="h-8 w-8" />
-                        <ThemeToggleButton />
-                    </div>
-                </div>
-
-                <div className="w-full max-w-md z-10 glass-floating rounded-3xl p-7 sm:p-9 flex flex-col items-center">
+            <div className="w-full max-w-md z-10 glass-floating rounded-3xl p-7 sm:p-9 flex flex-col items-center auth-card-surface">
                     <h1 className="heading mb-7 font-display font-bold text-center text-3xl sm:text-4xl text-ink tracking-tight">
                         Welcome back!
                     </h1>
@@ -242,8 +190,7 @@ const Login = () => {
                         </div>
                     </form>
                 </div>
-            </div>
-        </div>
+        </>
     )
 }
 

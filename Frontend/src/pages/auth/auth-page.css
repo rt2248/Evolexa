@@ -87,20 +87,42 @@
 
 .auth-page .auth-home-link {
   background-color: transparent !important;
-  border: 1px solid transparent;
-  box-shadow: none;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  border: none !important;
+  box-shadow: none !important;
+  transform-origin: left center;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms ease, font-weight 160ms ease;
+}
+
+.auth-page .auth-home-link .auth-back-icon {
+  opacity: 0.72;
+  transition: opacity 200ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .auth-page .auth-home-link:hover {
-  background-color: var(--auth-wash) !important;
-  border-color: var(--auth-border);
+  background-color: transparent !important;
+  border: none !important;
   color: var(--auth-text) !important;
+  font-weight: 700;
+  transform: scale(1.16);
+}
+
+.auth-page .auth-home-link:hover .auth-back-icon {
+  opacity: 1;
+  transform: translateX(-2px);
 }
 
 .auth-page .auth-home-link:focus-visible {
   outline: 2px solid var(--auth-focus);
-  outline-offset: 2px;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-page .auth-home-link,
+  .auth-page .auth-home-link .auth-back-icon {
+    transition: none;
+    transform: none;
+  }
 }
 
 .auth-page[data-theme='light'] .auth-back-icon,

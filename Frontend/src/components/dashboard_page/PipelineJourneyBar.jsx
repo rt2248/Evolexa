@@ -74,7 +74,7 @@ export default function PipelineJourneyBar({
       </div>
 
       {/* Horizontal Stage Filter Pills */}
-      <div className="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-0.5 lg:pb-0 flex-1">
+      <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-rail pb-0.5 lg:pb-0 flex-1">
         {STATUS_ORDER.map((status, index) => {
           const meta = STATUS_META[status] || { label: status, color: "muted" };
           const count = countsByStatus[status] || 0;

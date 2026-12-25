@@ -112,7 +112,7 @@ function CodeBlock({ language, content }) {
           )}
         </button>
       </div>
-      <pre className="p-3 overflow-x-auto custom-scrollbar text-xs sm:text-[13px] leading-relaxed font-mono text-ink">
+      <pre className="p-3 overflow-x-auto scrollbar-subtle text-xs sm:text-[13px] leading-relaxed font-mono text-ink">
         <code>{content}</code>
       </pre>
     </div>

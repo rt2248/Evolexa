@@ -32,7 +32,7 @@ function MoreFiltersPopover({ filters, updateFilter, onClose }) {
                 <span className="font-display font-semibold text-ink text-base">Advanced Filters</span>
                 <button
                     onClick={onClose}
-                    className="text-ink-secondary hover:text-ink p-1.5 rounded-lg hover:bg-surface-overlay/60 transition-colors cursor-pointer"
+                    className="bg-transparent text-ink-secondary hover:text-ink p-1.5 rounded-lg transition-all duration-200 ease-out hover:scale-125 motion-reduce:transition-none motion-reduce:transform-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
                     aria-label="Close filters"
                 >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -96,7 +96,7 @@ function MoreFiltersPopover({ filters, updateFilter, onClose }) {
             {allTags.length > 0 && (
                 <div>
                     <label className="text-sm font-medium text-ink-secondary block mb-1.5">Filter by Tags</label>
-                    <div className="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto custom-scrollbar p-1">
+                    <div className="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto scrollbar-subtle p-1">
                         {allTags.map((tag) => {
                             const isSelected = (filters.tags || []).includes(tag);
                             return (

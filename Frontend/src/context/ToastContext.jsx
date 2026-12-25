@@ -106,7 +106,7 @@ export function ToastProvider({ children }) {
                             <button
                                 type="button"
                                 onClick={() => removeToast(t.id)}
-                                className="text-ink-secondary hover:text-ink p-1 rounded-lg hover:bg-surface-overlay/60 transition-colors cursor-pointer"
+                                className="bg-transparent text-ink-secondary hover:text-ink p-1 rounded-lg transition-all duration-200 ease-out hover:scale-125 motion-reduce:transition-none motion-reduce:transform-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
                                 aria-label="Dismiss notification"
                             >
                                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

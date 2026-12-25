@@ -173,6 +173,18 @@
     --t-press: 140ms;
     --t-hover: 180ms;
     --t-reveal: 600ms;
+
+    /* Scrollbar Tokens (Dark Obsidian Glass) */
+    --scrollbar-rgb: 255 255 255;
+    --scrollbar-thumb: rgba(255, 255, 255, 0.20);
+    --scrollbar-thumb-quiet: rgba(255, 255, 255, 0.06);
+    --scrollbar-thumb-hover: rgba(255, 255, 255, 0.34);
+    --scrollbar-thumb-active: rgba(255, 255, 255, 0.48);
+    --scrollbar-track: transparent;
+    --scrollbar-track-board: rgba(255, 255, 255, 0.035);
+    --scrollbar-board-thumb: rgba(255, 255, 255, 0.22);
+    --scrollbar-board-thumb-hover: hsl(var(--brand-primary) / 0.58);
+    --scrollbar-board-thumb-active: hsl(var(--brand-primary) / 0.88);
     color-scheme: dark;
   }
 
@@ -236,6 +248,18 @@
     --glass-shadow: 0 8px 26px -6px rgba(23, 25, 30, 0.06), 0 1px 3px 0 rgba(23, 25, 30, 0.04);
     --glass-elevated-shadow: 0 14px 34px -8px rgba(23, 25, 30, 0.09), 0 2px 5px 0 rgba(23, 25, 30, 0.04);
     --glass-floating-shadow: 0 24px 52px -12px rgba(23, 25, 30, 0.14), 0 4px 10px -2px rgba(23, 25, 30, 0.06);
+
+    /* Scrollbar Tokens (Light Solar Frost) */
+    --scrollbar-rgb: 23 25 30;
+    --scrollbar-thumb: rgba(23, 25, 30, 0.20);
+    --scrollbar-thumb-quiet: rgba(23, 25, 30, 0.06);
+    --scrollbar-thumb-hover: rgba(23, 25, 30, 0.34);
+    --scrollbar-thumb-active: rgba(23, 25, 30, 0.48);
+    --scrollbar-track: transparent;
+    --scrollbar-track-board: rgba(23, 25, 30, 0.045);
+    --scrollbar-board-thumb: rgba(23, 25, 30, 0.22);
+    --scrollbar-board-thumb-hover: hsl(var(--brand-primary) / 0.62);
+    --scrollbar-board-thumb-active: hsl(var(--brand-primary) / 0.88);
     color-scheme: light;
   }
 
@@ -287,6 +311,46 @@
   .font-technical {
     font-family: 'JetBrains Mono', monospace;
   }
+
+  /* Prevent parent --sb-alpha from leaking into nested non-scrolling children */
+  * {
+    --sb-alpha: 0;
+  }
+
+  /* Global ultra-thin, scroll-only scrollbar baseline (smoothly fades via --sb-alpha) */
+  *::-webkit-scrollbar {
+    width: 3px;
+    height: 3px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--scrollbar-rgb) / calc(var(--sb-alpha, 0) * 0.22));
+    border-radius: 9999px;
+    border: 0;
+  }
+  *[data-scrolling='true']::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(var(--scrollbar-rgb) / calc(var(--sb-alpha, 0) * 0.36));
+  }
+  *[data-scrolling='true']::-webkit-scrollbar-thumb:active {
+    background-color: rgb(var(--scrollbar-rgb) / calc(var(--sb-alpha, 0) * 0.50));
+  }
+  *::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+  *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgb(var(--scrollbar-rgb) / calc(var(--sb-alpha, 0) * 0.22)) transparent;
+    }
+  }
 }
 
 @layer components {
@@ -303,92 +367,139 @@
 }
 
 @layer utilities {
-  /* Custom scrollbar styling */
+  /* Standard workspace / page / modal scrollbar (3px, subtle hover cue + instant scroll reveal) */
   .custom-scrollbar::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 3px;
+    height: 3px;
   }
   .custom-scrollbar::-webkit-scrollbar-track {
     background: transparent;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.12);
+    background-color: rgb(var(--scrollbar-rgb) / calc(var(--sb-alpha, 0) * 0.28));
     border-radius: 9999px;
+    border: 0;
+  }
+  .custom-scrollbar:hover::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--scrollbar-rgb) / max(0.11, calc(var(--sb-alpha, 0) * 0.28)));
   }
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.25);
+    background-color: rgb(var(--scrollbar-rgb) / 0.42);
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:active {
+    background-color: rgb(var(--scrollbar-rgb) / 0.56);
   }
 
-  /* Thin scrollbar helper */
+  /* Hairline scrollbar for sidebars, columns, code blocks, composers & popovers (2px, hover cue + instant scroll reveal) */
+  .scrollbar-subtle::-webkit-scrollbar {
+    width: 2px;
+    height: 2px;
+  }
+  .scrollbar-subtle::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-subtle::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--scrollbar-rgb) / calc(var(--sb-alpha, 0) * 0.28));
+    border-radius: 9999px;
+    border: 0;
+  }
+  .scrollbar-subtle:hover::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--scrollbar-rgb) / max(0.10, calc(var(--sb-alpha, 0) * 0.28)));
+  }
+  .scrollbar-subtle::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(var(--scrollbar-rgb) / 0.42);
+  }
+  .scrollbar-subtle::-webkit-scrollbar-thumb:active {
+    background-color: rgb(var(--scrollbar-rgb) / 0.56);
+  }
+
+  /* Micro hairline scrollbar for horizontal tab strips & filter chip rows (2px, hover cue + instant scroll reveal) */
+  .scrollbar-rail::-webkit-scrollbar {
+    width: 2px;
+    height: 2px;
+  }
+  .scrollbar-rail::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-rail::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--scrollbar-rgb) / calc(var(--sb-alpha, 0) * 0.26));
+    border-radius: 9999px;
+    border: 0;
+  }
+  .scrollbar-rail:hover::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--scrollbar-rgb) / max(0.10, calc(var(--sb-alpha, 0) * 0.26)));
+  }
+  .scrollbar-rail::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(var(--scrollbar-rgb) / 0.40);
+  }
+
+  /* Thin scrollbar helper (2px, hover cue + instant scroll reveal) */
   .scrollbar-thin::-webkit-scrollbar {
-    width: 4px;
-    height: 4px;
+    width: 2px;
+    height: 2px;
   }
   .scrollbar-thin::-webkit-scrollbar-track {
     background: transparent;
   }
   .scrollbar-thin::-webkit-scrollbar-thumb {
-    background: rgba(99, 102, 241, 0.3);
+    background-color: rgb(var(--scrollbar-rgb) / calc(var(--sb-alpha, 0) * 0.28));
     border-radius: 9999px;
+    border: 0;
+  }
+  .scrollbar-thin:hover::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--scrollbar-rgb) / max(0.10, calc(var(--sb-alpha, 0) * 0.28)));
   }
   .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-    background: rgba(99, 102, 241, 0.6);
+    background-color: rgb(var(--scrollbar-rgb) / 0.42);
   }
 
-  /* Scoped horizontal scrollbar for Dashboard Pipeline Board (Light & Dark themes) */
+  /* Ultra-sleek horizontal scrollbar for Dashboard Pipeline Board (4px, hover cue + instant scroll reveal) */
   .pipeline-board-scrollbar::-webkit-scrollbar {
-    width: 6px;
-    height: 9px;
+    width: 4px;
+    height: 4px;
   }
   .pipeline-board-scrollbar::-webkit-scrollbar-track {
-    background: hsl(var(--surface-secondary) / 0.9);
+    background: rgb(var(--scrollbar-rgb) / calc(var(--sb-alpha, 0) * 0.05));
     border-radius: 9999px;
-    border: 1px solid hsl(var(--border-subtle) / 0.45);
+  }
+  .pipeline-board-scrollbar:hover::-webkit-scrollbar-track {
+    background: rgb(var(--scrollbar-rgb) / max(0.03, calc(var(--sb-alpha, 0) * 0.05)));
   }
   .pipeline-board-scrollbar::-webkit-scrollbar-thumb {
-    background: hsl(var(--border-primary) / 0.78);
+    background-color: rgb(var(--scrollbar-rgb) / calc(var(--sb-alpha, 0) * 0.30));
     border-radius: 9999px;
-    border: 2px solid transparent;
-    background-clip: padding-box;
+    border: 0;
+  }
+  .pipeline-board-scrollbar:hover::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--scrollbar-rgb) / max(0.14, calc(var(--sb-alpha, 0) * 0.30)));
   }
   .pipeline-board-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--brand-cyan) / 0.72);
-    background-clip: padding-box;
+    background-color: hsl(var(--brand-primary) / 0.65);
   }
   .pipeline-board-scrollbar::-webkit-scrollbar-thumb:active {
-    background: hsl(var(--brand-cyan) / 0.92);
-    background-clip: padding-box;
-  }
-
-  [data-theme='light'] .pipeline-board-scrollbar::-webkit-scrollbar-track,
-  .light .pipeline-board-scrollbar::-webkit-scrollbar-track {
-    background: hsl(var(--surface-elevated));
-    border-color: hsl(var(--border-subtle) / 0.55);
-  }
-  [data-theme='light'] .pipeline-board-scrollbar::-webkit-scrollbar-thumb,
-  .light .pipeline-board-scrollbar::-webkit-scrollbar-thumb {
-    background: hsl(var(--border-primary) / 0.85);
-    background-clip: padding-box;
-  }
-  [data-theme='light'] .pipeline-board-scrollbar::-webkit-scrollbar-thumb:hover,
-  .light .pipeline-board-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--brand-cyan) / 0.82);
-    background-clip: padding-box;
-  }
-  [data-theme='light'] .pipeline-board-scrollbar::-webkit-scrollbar-thumb:active,
-  .light .pipeline-board-scrollbar::-webkit-scrollbar-thumb:active {
-    background: hsl(var(--brand-cyan));
-    background-clip: padding-box;
+    background-color: hsl(var(--brand-primary) / 0.90);
   }
 
   @supports not selector(::-webkit-scrollbar) {
+    .custom-scrollbar,
+    .scrollbar-subtle,
+    .scrollbar-thin,
+    .scrollbar-rail {
+      scrollbar-width: thin;
+      scrollbar-color: rgb(var(--scrollbar-rgb) / calc(var(--sb-alpha, 0) * 0.28)) transparent;
+    }
+    .custom-scrollbar:hover,
+    .scrollbar-subtle:hover,
+    .scrollbar-thin:hover,
+    .scrollbar-rail:hover {
+      scrollbar-color: rgb(var(--scrollbar-rgb) / max(0.11, calc(var(--sb-alpha, 0) * 0.28))) transparent;
+    }
     .pipeline-board-scrollbar {
       scrollbar-width: thin;
-      scrollbar-color: hsl(var(--border-primary) / 0.8) hsl(var(--surface-secondary) / 0.9);
+      scrollbar-color: rgb(var(--scrollbar-rgb) / calc(var(--sb-alpha, 0) * 0.30)) rgb(var(--scrollbar-rgb) / calc(var(--sb-alpha, 0) * 0.05));
     }
-    [data-theme='light'] .pipeline-board-scrollbar,
-    .light .pipeline-board-scrollbar {
-      scrollbar-color: hsl(var(--border-primary) / 0.85) hsl(var(--surface-elevated));
+    .pipeline-board-scrollbar:hover {
+      scrollbar-color: rgb(var(--scrollbar-rgb) / max(0.14, calc(var(--sb-alpha, 0) * 0.30))) rgb(var(--scrollbar-rgb) / max(0.03, calc(var(--sb-alpha, 0) * 0.05)));
     }
   }
 
@@ -1790,6 +1901,114 @@ html[data-profile-dir="backward"]::view-transition-new(profile-panel) {
   .evolexa-loader-bar {
     transform: scaleY(0.7);
     opacity: 0.9;
+  }
+}
+
+/* ==========================================================================
+   CONTEXTUAL PAGE TRANSITIONS (OPTION A: MINIMAL & SNAPPY)
+   ========================================================================== */
+
+/* Workspace pages (Dashboard, Applications, Insights, JobSearch, Network, Profile, Strategist, 404) */
+@keyframes workspace-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-workspace-enter {
+  animation: workspace-enter 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Documentation article & TOC transitions */
+@keyframes docs-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes docs-toc-enter {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-docs-enter {
+  animation: docs-enter 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-docs-toc-enter {
+  animation: docs-toc-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Auth card directional transitions (shared AuthLayout shell stays stationary) */
+@keyframes auth-card-fresh {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes auth-card-forward {
+  0% {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes auth-card-backward {
+  0% {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.auth-card-enter-fresh {
+  animation: auth-card-fresh 260ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.auth-card-enter-forward {
+  animation: auth-card-forward 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.auth-card-enter-backward {
+  animation: auth-card-backward 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-workspace-enter,
+  .animate-docs-enter,
+  .animate-docs-toc-enter,
+  .auth-card-enter-fresh,
+  .auth-card-enter-forward,
+  .auth-card-enter-backward {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

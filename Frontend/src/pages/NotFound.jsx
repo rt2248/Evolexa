@@ -123,14 +123,14 @@ export default function NotFound() {
           className="inline-flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 rounded-lg"
           aria-label="Return to Evolexa"
         >
-          <BrandLogo className="h-9 w-9" />
+          <BrandLogo variant="wordmark" className="h-5 sm:h-[21px]" />
         </Link>
 
         <ThemeToggleButton />
       </header>
 
       {/* Main Open-Canvas Composition */}
-      <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 py-10 sm:py-14 text-center">
+      <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 py-10 sm:py-14 text-center animate-workspace-enter">
         {/* Telemetry Path Readout */}
         <div className="mb-8 sm:mb-10 inline-flex items-center gap-3 font-mono text-xs sm:text-sm text-ink-secondary max-w-full">
           <span className="inline-block w-2 h-2 rounded-full bg-brand animate-pulse shrink-0" aria-hidden="true" />

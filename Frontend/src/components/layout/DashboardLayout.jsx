@@ -1,10 +1,21 @@
 import BrandLogo from "../shared/BrandLogo";
-import React, { useState } from "react";
+import React, { Suspense, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import SideBar from "../dashboard_page/SideBar";
 import ThemeToggleButton from "../shared/ThemeToggleButton";
 import AmbientBackdrop from "../shared/AmbientBackdrop";
+import RouteLoader from "../shared/RouteLoader";
 import useAppTheme from "../../hooks/useAppTheme";
+
+const ROUTE_LABELS = {
+  "/dashboard": "Opening Application Pipeline...",
+  "/jobsearch": "Opening Job Discovery...",
+  "/applications": "Loading Applications...",
+  "/insights": "Loading Insights...",
+  "/career-strategist": "Opening Career Strategist...",
+  "/network": "Loading Network...",
+  "/profile": "Loading Profile...",
+};
 
 export default function DashboardLayout() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -28,27 +39,33 @@ export default function DashboardLayout() {
       >
         {/* Mobile Floating Glass Navigation Header (< 768px) */}
         <header className="md:hidden shrink-0 flex items-center justify-between px-4 h-14 border-b border-border-subtle/80 glass-floating">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setIsSidebarOpen(true)}
-              className="p-2 -ml-1.5 rounded-xl text-ink hover:bg-surface-overlay/60 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
-              aria-label="Open navigation menu"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.85" d="M4 6h16M4 12h16M4 18h10" />
-              </svg>
-            </button>
-            <div className="flex items-center gap-2">
-              <BrandLogo className="h-8 w-8" />
-            </div>
-          </div>
+          <button
+            type="button"
+            onClick={() => setIsSidebarOpen(true)}
+            aria-label="Open navigation menu"
+            title="Open navigation menu"
+            className="inline-flex items-center justify-center p-1.5 -ml-1.5 rounded-lg bg-transparent transition-transform duration-200 ease-out hover:scale-125 motion-reduce:transition-none motion-reduce:transform-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+          >
+            <BrandLogo className="h-8 w-8" alt="" />
+          </button>
           <ThemeToggleButton className="w-9 h-9" />
         </header>
 
-        <div key={location.pathname} className="flex-1 flex flex-col min-w-0 overflow-hidden animate-page-enter">
-          <Outlet />
-        </div>
+        <Suspense
+          fallback={
+            <RouteLoader
+              variant="workspace"
+              label={ROUTE_LABELS[location.pathname] || "Loading workspace..."}
+            />
+          }
+        >
+          <div
+            key={location.pathname}
+            className="flex-1 flex flex-col min-w-0 overflow-hidden animate-workspace-enter"
+          >
+            <Outlet />
+          </div>
+        </Suspense>
       </div>
     </div>
   );
