@@ -2,13 +2,7 @@ import React, { useState, useMemo, useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 
-const PRESET_QUERIES = [
-  'Systems',
-  'Frontend',
-  'Platform',
-  'Harbor Health',
-  'Northstar Labs',
-]
+const PRESET_QUERIES = ['All', 'Frontend', 'Systems', 'Platform', 'Northstar']
 
 const SAMPLE_LISTINGS = [
   {
@@ -16,120 +10,115 @@ const SAMPLE_LISTINGS = [
     role: 'Infrastructure Engineer',
     company: 'Northstar Labs',
     location: 'Remote',
-    tags: ['Go', 'Kubernetes', 'Infrastructure'],
-    level: 'Experienced',
+    stack: 'Go · Kubernetes · Platform',
+    score: 94,
+    tier: 'Strong Fit',
   },
   {
     id: 's-2',
     role: 'Frontend Engineer',
     company: 'Fieldnote',
     location: 'Remote',
-    tags: ['React', 'TypeScript', 'Accessibility'],
-    level: 'Experienced',
+    stack: 'React · TypeScript · Accessibility',
+    score: 89,
+    tier: 'Strong Fit',
   },
   {
     id: 's-3',
     role: 'Systems Engineer',
     company: 'Meridian Systems',
-    location: 'Remote',
-    tags: ['Rust', 'Observability', 'Networking'],
-    level: 'Experienced',
+    location: 'Hybrid · Bengaluru',
+    stack: 'Rust · Observability · Networking',
+    score: 82,
+    tier: 'Good Fit',
   },
   {
     id: 's-4',
     role: 'Product Engineer',
     company: 'Harbor Health',
     location: 'Remote',
-    tags: ['Python', 'Data systems', 'GPU'],
-    level: 'Experienced',
+    stack: 'Python · Data Systems · APIs',
+    score: 76,
+    tier: 'Good Fit',
   },
   {
     id: 's-5',
-    role: 'Software Engineer',
-    company: 'Juniper Health',
+    role: 'Platform Software Engineer',
+    company: 'Juniper Cloud',
     location: 'Remote',
-    tags: ['TypeScript', 'Go', 'Observability'],
-    level: 'Experienced',
+    stack: 'TypeScript · Go · Distributed',
+    score: 86,
+    tier: 'Strong Fit',
   },
 ]
 
 export default function LiveSearchShowcase() {
   const [query, setQuery] = useState('')
   const sectionRef = useRef(null)
-  const panelRef = useRef(null)
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            if (panelRef.current) {
-              gsap.fromTo(
-                panelRef.current,
-                { opacity: 0, y: 24 },
-                { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }
-              )
-            }
-            observer.disconnect()
-          }
-        })
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        gsap.fromTo(
+          sectionRef.current?.querySelectorAll('.lp-ledger-reveal'),
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.55, stagger: 0.07, ease: 'power2.out' }
+        )
+        observer.disconnect()
       },
-      { threshold: 0.15 }
+      { threshold: 0.14 }
     )
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
-    }
-
+    if (sectionRef.current) observer.observe(sectionRef.current)
     return () => observer.disconnect()
   }, [])
 
   const filtered = useMemo(() => {
-    if (!query.trim()) return SAMPLE_LISTINGS.slice(0, 3)
-    const q = query.toLowerCase()
+    const trimmed = query.trim().toLowerCase()
+    if (!trimmed) return SAMPLE_LISTINGS.slice(0, 4)
     return SAMPLE_LISTINGS.filter(
       (item) =>
-        item.role.toLowerCase().includes(q) ||
-        item.company.toLowerCase().includes(q) ||
-        item.tags.some((t) => t.toLowerCase().includes(q))
+        item.role.toLowerCase().includes(trimmed) ||
+        item.company.toLowerCase().includes(trimmed) ||
+        item.stack.toLowerCase().includes(trimmed) ||
+        item.location.toLowerCase().includes(trimmed)
     )
   }, [query])
 
+  const handlePreset = (preset) => {
+    setQuery(preset === 'All' ? '' : preset)
+  }
+
   return (
-    <section ref={sectionRef} id="discovery" className="py-24 md:py-32 relative">
-      <div className="mx-auto w-full px-4 sm:px-6 lg:w-[86%] lg:max-w-[1440px] lg:px-0">
-        
-        {/* Section Heading */}
-        <div className="max-w-3xl mb-12">
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4 leading-tight">
-            <span>Find a role worth </span>
-            <span className="text-metallic-silver">pursuing.</span>
-          </h2>
-          <p className="text-base sm:text-lg text-ink-secondary leading-relaxed font-sans max-w-xl">
-            Filter illustrative roles by skill or company, then follow a promising opportunity into your application pipeline.
-          </p>
-        </div>
+    <section
+      ref={sectionRef}
+      id="discovery"
+      className="lp-reveal py-24 lg:py-32 border-t border-[var(--lp-line)] relative"
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        {/* Left: Editorial Controls */}
+        <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+          <div className="space-y-4">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[var(--lp-brand)]">
+              Job Discovery
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-[1.08] text-[var(--lp-ink)]">
+              Filter by fit, <span className="lp-italic-accent">not noise.</span>
+            </h2>
+            <p className="text-[15.5px] leading-[1.68] text-[var(--lp-ink-secondary)]">
+              Evolexa scores every listing against your profile using repeatable rules — zero guesswork or black-box rankings.
+            </p>
+          </div>
 
-        {/* Live Search Interface Fragment */}
-        <div
-          ref={panelRef}
-          data-ui
-          className="job-search-panel w-full surface-metallic-panel rounded-2xl p-6 sm:p-8 relative overflow-hidden bg-[#0a0d14]"
-        >
-          {/* Top Sheen */}
-          <div className="absolute top-0 left-0 right-0 h-[1px] metallic-sheen-line" />
-
-          {/* Interactive Search Input */}
-          <div className="relative mb-6">
-            <label htmlFor="landing-job-search" className="flex items-center justify-between text-[13px] font-ui text-ink-muted mb-2">
-              <span>SEARCH SAMPLE ROLES BY TITLE, SKILL, OR COMPANY:</span>
-              <span className="text-white/40">ROLE SEARCH</span>
+          {/* Hairline Search Input */}
+          <div className="pt-2">
+            <label htmlFor="landing-job-search" className="sr-only">
+              Search roles by title, skill, or company
             </label>
-            <div className="flex items-center gap-3 px-4 py-3 bg-[#0a0d14] rounded-xl border border-white/[0.09] focus-within:border-white/30 transition-all shadow-inner">
+            <div className="relative flex items-center">
               <svg
-                className="w-5 h-5 text-white/50 shrink-0"
+                className="w-4 h-4 text-[var(--lp-ink-muted)] absolute left-0 pointer-events-none"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -142,14 +131,14 @@ export default function LiveSearchShowcase() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Type role keyword, tech stack, or company name..."
-                className="w-full bg-transparent text-white placeholder-ink-muted text-sm sm:text-base focus:outline-none font-sans"
+                placeholder="Search title, stack, or company..."
+                className="lp-hairline-input w-full pl-7 pr-12 py-3 text-[15px] font-sans"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
-                  className="text-[13px] font-ui text-ink-muted hover:text-white px-2.5 py-1 rounded bg-white/[0.06] transition-colors"
+                  className="absolute right-0 text-xs font-mono text-[var(--lp-ink-muted)] hover:text-[var(--lp-ink)] cursor-pointer"
                 >
                   Clear
                 </button>
@@ -157,22 +146,21 @@ export default function LiveSearchShowcase() {
             </div>
           </div>
 
-          {/* Quick Query Pills */}
-          <div className="flex flex-wrap items-center gap-2 mb-8">
-            <span className="text-[13px] text-ink-muted mr-1">
-              Sample queries:
-            </span>
+          {/* Clean Text Filters (No pill spam) */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
             {PRESET_QUERIES.map((preset) => {
-              const isActive = query.toLowerCase() === preset.toLowerCase()
+              const isActive =
+                (preset === 'All' && !query.trim()) ||
+                query.toLowerCase() === preset.toLowerCase()
               return (
                 <button
                   key={preset}
                   type="button"
-                  onClick={() => setQuery(preset)}
-                  className={`px-3 py-1.5 rounded-lg text-[13px] transition-all ${
+                  onClick={() => handlePreset(preset)}
+                  className={`pb-1 text-sm font-display transition-colors cursor-pointer border-b-2 ${
                     isActive
-                      ? 'bg-brand text-brand-foreground font-semibold shadow-sm'
-                      : 'glass-well text-ink-secondary hover:text-ink border-white/[0.08]'
+                      ? 'text-[var(--lp-ink)] font-semibold border-[var(--lp-brand)]'
+                      : 'text-[var(--lp-ink-muted)] border-transparent hover:text-[var(--lp-ink)]'
                   }`}
                 >
                   {preset}
@@ -180,75 +168,84 @@ export default function LiveSearchShowcase() {
               )
             })}
           </div>
-
-          {/* Live Matching Results List */}
-          <div className="space-y-3">
-            <div className="flex items-center justify-between text-[13px] text-ink-muted pb-2 border-b border-white/[0.06]">
-              <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                <span>Example matches ({filtered.length})</span>
-              </div>
-              <span className="text-white/50">Illustrative sample roles</span>
-            </div>
-
-            {filtered.length > 0 ? (
-              filtered.map((item) => (
-                <div
-                  key={item.id}
-                  className="glass-card glass-interactive p-4 sm:p-5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                >
-                  <div className="space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-display text-base font-bold text-white tracking-tight">
-                        {item.role}
-                      </h3>
-                      <span className="text-[13px] px-2 py-0.5 rounded bg-white/[0.06] text-white/80 border border-white/[0.06]">
-                        {item.level}
-                      </span>
-                    </div>
-                    <p className="text-sm text-ink-secondary">
-                      <span className="font-semibold text-white/90">{item.company}</span>
-                      <span className="text-white/40"> · </span>
-                      <span>{item.location}</span>
-                    </p>
-                    <div className="flex flex-wrap gap-1.5 pt-0.5">
-                      {item.tags.map((tag) => (
-                        <span key={tag} className="text-[13px] px-2 py-0.5 rounded bg-white/[0.04] text-white/70">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-white/[0.04]">
-                    <Link
-                      to="/signup"
-                      className="metallic-btn-primary px-4 py-2 rounded-lg text-[13px] font-semibold transition-all inline-flex items-center gap-1.5"
-                    >
-                      <span>Track</span>
-                      <svg className="w-3.5 h-3.5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M5 12h14m-6-6 6 6-6 6" />
-                      </svg>
-                    </Link>
-                  </div>
-                </div>
-              ))
-            ) : (
-              <div className="p-8 rounded-xl glass-well text-center space-y-2">
-                <p className="text-sm font-semibold text-white">No sample roles match "{query}"</p>
-                <p className="text-sm text-ink-secondary">Try searching for "Systems", "Frontend", or "Harbor Health".</p>
-              </div>
-            )}
-          </div>
-
         </div>
 
+        {/* Right: Open Hairline Listing Ledger (Zero nested card boxes) */}
+        <div className="lg:col-span-8">
+          <div className="flex items-center justify-between pb-3 border-b border-[var(--lp-line-strong)] font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--lp-ink-muted)]">
+            <span>Role · Company · Stack</span>
+            <span>Match Score</span>
+          </div>
+
+          {filtered.length > 0 ? (
+            <ul className="divide-y divide-[var(--lp-line)]">
+              {filtered.map((item) => {
+                const barColor = item.score >= 86 ? 'var(--lp-brand)' : 'var(--lp-cyan)'
+                return (
+                  <li
+                    key={item.id}
+                    className="lp-ledger-reveal group py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors"
+                  >
+                    <div className="space-y-1.5 min-w-0">
+                      <h3 className="font-display text-lg sm:text-xl font-semibold tracking-tight text-[var(--lp-ink)] group-hover:text-[var(--lp-brand)] transition-colors">
+                        {item.role}
+                      </h3>
+                      <p className="text-sm text-[var(--lp-ink-secondary)]">
+                        <span className="font-medium text-[var(--lp-ink)]">{item.company}</span>
+                        <span className="mx-2 text-[var(--lp-ink-muted)]">·</span>
+                        <span>{item.location}</span>
+                      </p>
+                      <p className="font-mono text-xs text-[var(--lp-ink-muted)] pt-0.5">
+                        {item.stack}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center justify-between sm:justify-end gap-7 shrink-0">
+                      <div className="w-28 space-y-1.5">
+                        <div className="flex items-baseline justify-between font-mono">
+                          <span className="text-sm font-bold text-[var(--lp-ink)]">{item.score}%</span>
+                          <span className="text-[11px]" style={{ color: barColor }}>
+                            {item.tier}
+                          </span>
+                        </div>
+                        <div className="h-[3px] w-full rounded-full bg-[var(--lp-line)] overflow-hidden">
+                          <div
+                            className="h-full rounded-full transition-all duration-300"
+                            style={{ width: `${item.score}%`, background: barColor }}
+                          />
+                        </div>
+                      </div>
+
+                      <Link
+                        to="/signup"
+                        className="inline-flex items-center gap-1.5 text-sm font-display font-semibold text-[var(--lp-ink-secondary)] hover:text-[var(--lp-brand)] transition-all hover:translate-x-0.5 shrink-0"
+                      >
+                        <span>Track</span>
+                        <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M5 12h14m-6-6 6 6-6 6" />
+                        </svg>
+                      </Link>
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
+          ) : (
+            <div className="py-16 text-center border-b border-[var(--lp-line)]">
+              <p className="font-display text-lg font-semibold text-[var(--lp-ink)]">
+                No sample roles match "{query}"
+              </p>
+              <p className="text-sm text-[var(--lp-ink-secondary)] mt-1">
+                Try Frontend, Systems, Platform, or Northstar.
+              </p>
+            </div>
+          )}
+
+          <p className="pt-4 font-mono text-xs text-[var(--lp-ink-muted)]">
+            Illustrative sample roles · Live scores adapt to your profile skills &amp; experience.
+          </p>
+        </div>
       </div>
     </section>
   )
 }
-
-
-
-
-

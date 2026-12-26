@@ -1,69 +1,84 @@
-import React, { useRef, useEffect } from 'react'
-import gsap from 'gsap'
+import React from 'react'
 import applicationJourney from '../../assets/landing/application-journey.svg'
 import applicationJourneyLight from '../../assets/landing/application-journey-light.svg'
 import followUpNotes from '../../assets/landing/follow-up-notes.svg'
+import followUpNotesLight from '../../assets/landing/follow-up-notes-light.svg'
 
 export default function ArchitectureVisualSection({ theme = 'dark' }) {
-  const sectionRef = useRef(null)
-  const tile1Ref = useRef(null)
-  const tile2Ref = useRef(null)
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    const targets = [tile1Ref.current, tile2Ref.current].filter(Boolean)
-    const tween = gsap.fromTo(targets, { opacity: 0, y: 18 }, {
-      opacity: 1, y: 0, duration: 0.55, stagger: 0.12, ease: 'power2.out', paused: true,
-    })
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return
-      tween.play()
-      observer.disconnect()
-    }, { threshold: 0.15 })
-    if (sectionRef.current) observer.observe(sectionRef.current)
-    return () => { observer.disconnect(); tween.kill() }
-  }, [])
+  const isLight = theme === 'light'
+  const journeySrc = isLight ? applicationJourneyLight : applicationJourney
+  const notesSrc = isLight ? followUpNotesLight : followUpNotes
+  const frameStyle = {
+    background: isLight
+      ? 'linear-gradient(180deg, #FFFFFF 0%, #F2F4F7 100%)'
+      : 'linear-gradient(180deg, #141820 0%, #080A0D 100%)',
+  }
 
   return (
-    <section ref={sectionRef} className="landing-story-section py-24 md:py-32 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mb-14">
-          <p className="landing-eyebrow mb-4">A search with a sense of direction</p>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4 leading-tight">
-            Make the next step <span className="text-metallic-silver">easy to find.</span>
-          </h2>
-          <p className="landing-copy text-base sm:text-lg leading-relaxed max-w-xl">
-            Keep an opportunity, its history, and your next action connected as your search moves forward.
+    <section
+      id="story"
+      className="lp-reveal py-24 lg:py-32 border-t border-[var(--lp-line)] relative"
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="max-w-xl space-y-4">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[var(--lp-brand)]">
+              Context That Sticks
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.035em] leading-[1.06] text-[var(--lp-ink)]">
+              Never lose the <span className="lp-italic-accent">thread.</span>
+            </h2>
+          </div>
+          <p className="text-[15.5px] leading-relaxed text-[var(--lp-ink-secondary)] max-w-sm md:text-right">
+            Every interview note, resume version, and recruiter follow-up stays attached to the opportunity it belongs to.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
-          <article ref={tile1Ref} className="landing-story-panel md:col-span-7 overflow-hidden flex flex-col">
-            <div className="relative w-full aspect-[1.55] overflow-hidden">
+        {/* Open Asymmetric Diptych — Recolored Theme-Native Product Diagrams */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          <figure className="md:col-span-7 flex flex-col gap-5">
+            <div
+              className="rounded-xl overflow-hidden border border-[var(--lp-line)] flex-1 flex items-center justify-center"
+              style={frameStyle}
+            >
               <img
-                src={theme === 'light' ? applicationJourneyLight : applicationJourney}
-                alt="Illustrated path showing an opportunity moving from saved to applied, interview, follow-up, and decision"
-                className="w-full h-full object-cover"
+                src={journeySrc}
+                alt="Illustrated application path showing Saved, Applied, Interview, Follow-up, and Decision stages"
+                className="w-full h-full object-contain"
                 loading="lazy"
               />
             </div>
-            <div className="p-6 border-t landing-divider">
-              <p className="landing-eyebrow mb-2">The application journey</p>
-              <h3 className="font-display text-lg sm:text-xl font-bold mb-2">See where each opportunity stands</h3>
-              <p className="landing-copy text-sm sm:text-base leading-relaxed">A simple stage view turns scattered job-search updates into a sequence you can act on.</p>
-            </div>
-          </article>
+            <figcaption className="pt-4 border-t border-[var(--lp-line)] flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+              <h3 className="font-display text-lg font-semibold text-[var(--lp-ink)]">
+                End-to-end stage continuity
+              </h3>
+              <p className="text-sm text-[var(--lp-ink-secondary)] sm:text-right">
+                Saved, applied, interviewed, and decided in one linear history.
+              </p>
+            </figcaption>
+          </figure>
 
-          <article ref={tile2Ref} className="landing-story-panel md:col-span-5 overflow-hidden flex flex-col">
-            <div className="relative w-full aspect-[1.38] overflow-hidden">
-              <img src={followUpNotes} alt="Illustrated application notes timeline with an interview preparation note, saved role, and follow-up reminder" className="w-full h-full object-cover" loading="lazy" />
+          <figure className="md:col-span-5 flex flex-col gap-5">
+            <div
+              className="rounded-xl overflow-hidden border border-[var(--lp-line)] flex-1 flex items-center justify-center"
+              style={frameStyle}
+            >
+              <img
+                src={notesSrc}
+                alt="Application notes timeline showing today's interview prep, saved role details, and follow-up reminder"
+                className="w-full h-full object-contain"
+                loading="lazy"
+              />
             </div>
-            <div className="p-6 border-t landing-divider flex-1">
-              <p className="landing-eyebrow mb-2">The useful details</p>
-              <h3 className="font-display text-lg sm:text-xl font-bold mb-2">Keep context beside the role</h3>
-              <p className="landing-copy text-sm sm:text-base leading-relaxed">Collect notes, contact details, and follow-up reminders where you will look for them again.</p>
-            </div>
-          </article>
+            <figcaption className="pt-4 border-t border-[var(--lp-line)] flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+              <h3 className="font-display text-lg font-semibold text-[var(--lp-ink)]">
+                Notes beside the role
+              </h3>
+              <p className="text-sm text-[var(--lp-ink-secondary)] sm:text-right">
+                Prep notes &amp; reminders attached.
+              </p>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>

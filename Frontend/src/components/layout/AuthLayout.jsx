@@ -41,7 +41,7 @@ export default function AuthLayout() {
 
   return (
     <div
-      className="auth-page bg-black min-h-screen text-ink font-body flex flex-col lg:flex-row w-full overflow-x-hidden relative"
+      className="auth-page bg-black min-h-screen text-ink font-body flex flex-col lg:flex-row w-full overflow-x-hidden relative animate-route-enter"
       data-theme={theme}
     >
       {/* Left Column — Persistent Desktop Branding Sidebar */}

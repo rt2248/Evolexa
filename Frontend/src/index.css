@@ -1905,101 +1905,138 @@ html[data-profile-dir="backward"]::view-transition-new(profile-panel) {
 }
 
 /* ==========================================================================
-   CONTEXTUAL PAGE TRANSITIONS (OPTION A: MINIMAL & SNAPPY)
+   CREATIVE, FLUID PAGE TRANSITIONS (NO STACKED LOADERS)
+   Uses animation-fill-mode: backwards so completed transforms never trap
+   position: fixed modals, popovers, or overlays.
    ========================================================================== */
 
-/* Workspace pages (Dashboard, Applications, Insights, JobSearch, Network, Profile, Strategist, 404) */
-@keyframes workspace-enter {
+/* Top-level route arrival (Landing, Auth shell, Docs shell, 404) */
+@keyframes route-curtain-enter {
   0% {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(14px);
+    filter: blur(4px);
   }
   100% {
     opacity: 1;
     transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-route-enter {
+  animation: route-curtain-enter 440ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Workspace pages (Dashboard, Applications, Insights, JobSearch, Network, Profile, Strategist) */
+@keyframes workspace-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.992);
+    filter: blur(3px);
+  }
+  60% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
   }
 }
 
 .animate-workspace-enter {
-  animation: workspace-enter 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: workspace-enter 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 /* Documentation article & TOC transitions */
 @keyframes docs-enter {
   0% {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(16px);
+    filter: blur(2.5px);
   }
   100% {
     opacity: 1;
     transform: translateY(0);
+    filter: blur(0);
   }
 }
 
 @keyframes docs-toc-enter {
   0% {
     opacity: 0;
+    transform: translateX(14px);
   }
   100% {
     opacity: 1;
+    transform: translateX(0);
   }
 }
 
 .animate-docs-enter {
-  animation: docs-enter 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: docs-enter 400ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 .animate-docs-toc-enter {
-  animation: docs-toc-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: docs-toc-enter 440ms cubic-bezier(0.16, 1, 0.3, 1) 60ms backwards;
 }
 
 /* Auth card directional transitions (shared AuthLayout shell stays stationary) */
 @keyframes auth-card-fresh {
   0% {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(20px) scale(0.98);
+    filter: blur(4px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+    filter: blur(0);
   }
 }
 
 @keyframes auth-card-forward {
   0% {
     opacity: 0;
-    transform: translateX(24px);
+    transform: translateX(42px) scale(0.982);
+    filter: blur(3px);
   }
   100% {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateX(0) scale(1);
+    filter: blur(0);
   }
 }
 
 @keyframes auth-card-backward {
   0% {
     opacity: 0;
-    transform: translateX(-24px);
+    transform: translateX(-42px) scale(0.982);
+    filter: blur(3px);
   }
   100% {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateX(0) scale(1);
+    filter: blur(0);
   }
 }
 
 .auth-card-enter-fresh {
-  animation: auth-card-fresh 260ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: auth-card-fresh 440ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .auth-card-enter-forward {
-  animation: auth-card-forward 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: auth-card-forward 400ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .auth-card-enter-backward {
-  animation: auth-card-backward 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: auth-card-backward 400ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .animate-route-enter,
   .animate-workspace-enter,
   .animate-docs-enter,
   .animate-docs-toc-enter,
@@ -2009,6 +2046,7 @@ html[data-profile-dir="backward"]::view-transition-new(profile-panel) {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
   }
 }
 

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" fill="none">
+  <defs>
+    <linearGradient id="panel" x1="24" y1="24" x2="690" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F2F4F7"/>
+    </linearGradient>
+    <linearGradient id="spine" x1="78" y1="123" x2="78" y2="419" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#946B00"/>
+      <stop offset="50%" stop-color="#087FAD"/>
+      <stop offset="100%" stop-color="#14875F"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0v28" stroke="#17191E" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="720" height="520" rx="24" fill="url(#panel)"/>
+  <rect width="720" height="520" rx="24" fill="url(#grid)"/>
+
+  <text x="48" y="64" fill="#946B00" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="2">APPLICATION NOTES</text>
+  <text x="672" y="64" text-anchor="end" fill="#68717D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1">03 ENTRIES</text>
+
+  <!-- Vertical timeline spine -->
+  <path d="M78 136v262" stroke="url(#spine)" stroke-opacity="0.72" stroke-width="2.2"/>
+
+  <!-- Today (active gold) -->
+  <circle cx="78" cy="145" r="16" fill="#946B00" fill-opacity="0.12"/>
+  <circle cx="78" cy="145" r="8" fill="#946B00"/>
+  <text x="108" y="140" fill="#17191E" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="700">Today</text>
+  <text x="108" y="165" fill="#4D5560" font-family="system-ui, -apple-system, sans-serif" font-size="14">Prepare questions for the first conversation</text>
+  <rect x="466" y="126" width="206" height="44" rx="10" fill="#FFFFFF" stroke="#946B00" stroke-opacity="0.42"/>
+  <circle cx="486" cy="148" r="3.5" fill="#946B00"/>
+  <text x="498" y="153" fill="#946B00" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600">Interview · Northstar</text>
+
+  <!-- Application saved (cyan) -->
+  <circle cx="78" cy="267" r="7.5" fill="#FFFFFF" stroke="#087FAD" stroke-width="2.6"/>
+  <text x="108" y="262" fill="#17191E" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">Application saved</text>
+  <text x="108" y="286" fill="#4D5560" font-family="system-ui, -apple-system, sans-serif" font-size="14">Role details and source kept together</text>
+
+  <!-- Follow-up reminder (emerald) -->
+  <circle cx="78" cy="386" r="7.5" fill="#FFFFFF" stroke="#14875F" stroke-width="2.6"/>
+  <text x="108" y="381" fill="#17191E" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">Follow-up reminder</text>
+  <text x="108" y="405" fill="#4D5560" font-family="system-ui, -apple-system, sans-serif" font-size="14">A date to check back after applying</text>
+
+  <rect x="48" y="450" width="624" height="1" fill="#17191E" fill-opacity="0.10"/>
+  <text x="48" y="482" fill="#68717D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="1.2">KEEP THE CONTEXT. SEE WHAT COMES NEXT.</text>
+</svg>

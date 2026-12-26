@@ -175,7 +175,7 @@ export default function DocsPage() {
 
   return (
     <div
-      className="relative min-h-screen obsidian-ambient-canvas text-ink font-sans flex flex-col"
+      className="relative min-h-screen obsidian-ambient-canvas text-ink font-sans flex flex-col animate-route-enter"
       data-theme={theme}
     >
       <AmbientBackdrop variant="workspace" />

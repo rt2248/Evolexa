@@ -81,9 +81,10 @@ All official brand marks and external identity providers are centralized under `
 Per strict design system rules, complex multi-layer narrative illustrations and photographs are not classified as generic icons. They reside in their dedicated domains:
 
 ### A. Landing Page Vector Illustrations (`Frontend/src/assets/landing/`)
-- `application-journey.svg`: Multi-stage application journey map (Dark theme). Used in `ArchitectureVisualSection.jsx` and `CapabilitiesSection.jsx`.
-- `application-journey-light.svg`: Multi-stage application journey map (Light theme). Used in `ArchitectureVisualSection.jsx` and `CapabilitiesSection.jsx`.
-- `follow-up-notes.svg`: Timeline note progression illustration. Used in `ArchitectureVisualSection.jsx`.
+- `application-journey.svg`: Multi-stage application journey map (Dark Obsidian/Solar/Cyan/Emerald theme). Used in `ArchitectureVisualSection.jsx`.
+- `application-journey-light.svg`: Multi-stage application journey map (Light Solar Frost theme). Used in `ArchitectureVisualSection.jsx`.
+- `follow-up-notes.svg`: Timeline note progression illustration (Dark Obsidian/Solar/Cyan/Emerald theme). Used in `ArchitectureVisualSection.jsx`.
+- `follow-up-notes-light.svg`: Timeline note progression illustration (Light Solar Frost theme). Used in `ArchitectureVisualSection.jsx`.
 
 ### B. Public Static Photography & Video (`Frontend/public/`)
 - `public/images/career_telemetry_dial.jpg`: Telemetry dial banner

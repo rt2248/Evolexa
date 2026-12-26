@@ -1,23 +1,58 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" fill="none">
   <defs>
     <linearGradient id="bg" x1="40" y1="20" x2="900" y2="620" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#f7fbff"/><stop offset="1" stop-color="#eaf4fc"/>
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F2F4F7"/>
     </linearGradient>
-    <linearGradient id="route" x1="138" y1="495" x2="816" y2="113" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#4d91bf"/><stop offset="1" stop-color="#79acd0"/>
+    <linearGradient id="route" x1="115" y1="492" x2="883" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#087FAD"/>
+      <stop offset="52%" stop-color="#946B00"/>
+      <stop offset="100%" stop-color="#14875F"/>
+    </linearGradient>
+    <linearGradient id="routeFill" x1="480" y1="112" x2="480" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#946B00" stop-opacity="0.10"/>
+      <stop offset="55%" stop-color="#087FAD" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M32 0H0v32" stroke="#537d9b" stroke-opacity=".09"/>
+      <path d="M32 0H0v32" stroke="#17191E" stroke-opacity="0.055"/>
     </pattern>
   </defs>
-  <rect width="960" height="620" rx="28" fill="url(#bg)"/>
-  <rect width="960" height="620" rx="28" fill="url(#grid)"/>
-  <path d="M104 472 255 383l134 26 127-129 139 20 159-168" stroke="#8299aa" stroke-opacity=".34" stroke-width="2" stroke-dasharray="5 9"/>
-  <path d="M115 492c89-54 116-144 220-145 105-2 101 112 203 58 103-54 90-181 205-163 75 12 104-66 140-130" stroke="url(#route)" stroke-width="4" stroke-linecap="round"/>
-  <g fill="#f7fbff" stroke="#4d91bf" stroke-width="3"><circle cx="115" cy="492" r="10"/><circle cx="335" cy="347" r="10"/><circle cx="538" cy="405" r="10"/><circle cx="743" cy="242" r="10"/><circle cx="883" cy="112" r="10"/></g>
-  <g font-family="Arial,sans-serif" fill="#425b70" font-size="15" letter-spacing="2"><text x="72" y="540">SAVED</text><text x="292" y="305">APPLIED</text><text x="495" y="462">INTERVIEW</text><text x="770" y="274">FOLLOW-UP</text><text x="840" y="77">DECISION</text></g>
-  <rect x="63" y="52" width="234" height="78" rx="12" fill="#ffffff" stroke="#527d9d" stroke-opacity=".22"/>
-  <circle cx="91" cy="82" r="5" fill="#4d91bf"/>
-  <text x="108" y="87" fill="#17334a" font-family="Arial,sans-serif" font-size="14">ONE APPLICATION</text>
-  <text x="85" y="111" fill="#536b7f" font-family="Arial,sans-serif" font-size="12">A clear path from save to next step</text>
+  <rect width="960" height="620" rx="24" fill="url(#bg)"/>
+  <rect width="960" height="620" rx="24" fill="url(#grid)"/>
+
+  <!-- Subtle reference line -->
+  <path d="M104 472 255 383l134 26 127-129 139 20 159-168" stroke="#68717D" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="5 9"/>
+
+  <!-- Soft area wash -->
+  <path d="M115 492c89-54 116-144 220-145 105-2 101 112 203 58 103-54 90-181 205-163 75 12 104-66 140-130 L883 560 L115 560 Z" fill="url(#routeFill)"/>
+
+  <!-- Main trajectory path -->
+  <path d="M115 492c89-54 116-144 220-145 105-2 101 112 203 58 103-54 90-181 205-163 75 12 104-66 140-130" stroke="url(#route)" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Active halos -->
+  <circle cx="538" cy="405" r="24" fill="#946B00" fill-opacity="0.12"/>
+  <circle cx="883" cy="112" r="22" fill="#14875F" fill-opacity="0.13"/>
+
+  <!-- Milestone Nodes -->
+  <circle cx="115" cy="492" r="10" fill="#FFFFFF" stroke="#087FAD" stroke-width="3.2"/>
+  <circle cx="335" cy="347" r="10" fill="#FFFFFF" stroke="#087FAD" stroke-width="3.2"/>
+  <circle cx="538" cy="405" r="11" fill="#946B00" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="743" cy="242" r="10" fill="#FFFFFF" stroke="#946B00" stroke-width="3.2"/>
+  <circle cx="883" cy="112" r="11" fill="#14875F" stroke="#FFFFFF" stroke-width="3"/>
+
+  <!-- Stage Labels -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600" letter-spacing="2">
+    <text x="72" y="544" fill="#4D5560">SAVED</text>
+    <text x="292" y="306" fill="#087FAD">APPLIED</text>
+    <text x="488" y="462" fill="#946B00">INTERVIEW</text>
+    <text x="768" y="274" fill="#946B00">FOLLOW-UP</text>
+    <text x="822" y="74" fill="#14875F">DECISION</text>
+  </g>
+
+  <!-- Info Callout Card -->
+  <rect x="60" y="50" width="268" height="82" rx="14" fill="#FFFFFF" stroke="#17191E" stroke-opacity="0.12"/>
+  <circle cx="88" cy="80" r="5" fill="#946B00"/>
+  <text x="104" y="85" fill="#17191E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="1.4">ONE APPLICATION</text>
+  <text x="82" y="112" fill="#68717D" font-family="system-ui, -apple-system, sans-serif" font-size="13">A clear path from save to next step</text>
 </svg>
