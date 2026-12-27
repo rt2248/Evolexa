@@ -6,7 +6,7 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="relative z-10 border-t border-[var(--lp-line)] py-14 sm:py-16">
+    <footer className="relative z-10 border-t border-[var(--lp-line)] pt-14 sm:pt-16 pb-6 overflow-hidden">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start justify-between gap-12">
         {/* Brand */}
         <div className="space-y-4 max-w-xs">
@@ -56,6 +56,18 @@ export default function Footer() {
             </ul>
           </div>
         </div>
+      </div>
+
+      {/* Quiet oversized editorial brand watermark */}
+      <div
+        aria-hidden="true"
+        className="max-w-7xl mx-auto px-5 sm:px-8 mt-14 sm:mt-16 flex justify-center overflow-hidden pointer-events-none select-none"
+      >
+        <BrandLogo
+          variant="wordmark"
+          alt=""
+          className="h-16 sm:h-24 md:h-32 lg:h-36 opacity-[0.055] translate-y-2 sm:translate-y-4"
+        />
       </div>
     </footer>
   )

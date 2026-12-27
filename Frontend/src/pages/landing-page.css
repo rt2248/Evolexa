@@ -152,16 +152,105 @@
   color: #17191E;
 }
 
-/* Open editorial surfaces */
+/* Open editorial surfaces — butter-smooth physical morph into floating oval pill */
+.lp-nav-shell {
+  padding: 0;
+  transition: padding 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lp-nav-shell.is-floating {
+  padding: 14px 20px 0;
+}
+
 .lp-nav {
-  transition: background-color 220ms ease, border-color 220ms ease, backdrop-filter 220ms ease;
+  width: 100%;
+  max-width: 100%;
+  border-radius: 0px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  -webkit-backdrop-filter: blur(0px) saturate(100%);
+  backdrop-filter: blur(0px) saturate(100%);
+  box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+  transition:
+    width 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    -webkit-backdrop-filter 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    backdrop-filter 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lp-nav-inner {
+  height: 64px;
+  max-width: 1280px;
+  padding-inline: 20px;
+  transition:
+    height 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding-inline 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 640px) {
+  .lp-nav-inner {
+    padding-inline: 32px;
+  }
 }
 
 .lp-nav-scrolled {
-  background: var(--lp-nav-scrolled);
-  border-bottom: 1px solid var(--lp-line);
-  backdrop-filter: blur(24px) saturate(160%);
+  background-color: var(--lp-nav-scrolled);
+  border-bottom-color: var(--lp-line);
   -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+}
+
+/* Exact pill radius (28px = half of 56px height) animates evenly instead of jumping like 9999px */
+.lp-nav-floating {
+  width: min(100%, 1024px);
+  border-radius: 28px;
+  background-color: rgba(12, 14, 19, 0.80);
+  border-color: rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  backdrop-filter: blur(24px) saturate(175%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 18px 42px -18px rgba(0, 0, 0, 0.85);
+}
+
+.lp-nav-floating .lp-nav-inner {
+  height: 56px;
+  padding-inline: 22px;
+}
+
+.landing-page[data-theme='light'] .lp-nav-floating {
+  background-color: rgba(255, 255, 255, 0.82);
+  border-color: rgba(23, 25, 30, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 16px 38px -18px rgba(15, 23, 42, 0.18),
+    0 4px 12px -4px rgba(15, 23, 42, 0.06);
+}
+
+.lp-nav-cta {
+  border-radius: 8px;
+  transition:
+    border-radius 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding-inline 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 180ms ease;
+}
+
+.lp-nav-floating .lp-nav-cta {
+  border-radius: 20px;
+  padding-inline: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-nav-shell,
+  .lp-nav,
+  .lp-nav-inner,
+  .lp-nav-cta {
+    transition: none !important;
+  }
 }
 
 /* Borderless editorial links (scale + weight on hover, zero hover boxes) */
@@ -195,6 +284,10 @@
   opacity: 0.94;
 }
 
+.lp-btn-primary:active {
+  transform: scale(0.975);
+}
+
 .lp-btn-ghost {
   color: var(--lp-ink);
   font-family: var(--lp-font-display);
@@ -215,16 +308,16 @@
   background: var(--lp-surface);
   border: 1px solid var(--lp-line);
   box-shadow: var(--lp-shadow-hero);
-  backdrop-filter: blur(22px) saturate(150%);
   -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
 }
 
 .lp-instrument-panel {
   background: var(--lp-surface);
   border: 1px solid var(--lp-line);
   box-shadow: var(--lp-shadow-panel);
-  backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
 }
 
 /* Subtle radial-masked architectural grid behind the Hero fold */
@@ -348,6 +441,190 @@
   }
 }
 
+/* Full-bleed poster hero protective directional vignette */
+.lp-poster-scrim {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.14) 38%, rgba(0, 0, 0, 0.28) 65%, rgba(0, 0, 0, 0.88) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.10) 52%, rgba(0, 0, 0, 0.36) 100%);
+}
+
+.landing-page[data-theme='light'] .lp-poster-scrim {
+  background:
+    linear-gradient(180deg, rgba(245, 246, 248, 0.72) 0%, rgba(245, 246, 248, 0.14) 38%, rgba(245, 246, 248, 0.26) 65%, rgba(245, 246, 248, 0.92) 100%),
+    linear-gradient(90deg, rgba(245, 246, 248, 0.58) 0%, rgba(245, 246, 248, 0.06) 52%, rgba(245, 246, 248, 0.38) 100%);
+}
+
+/* Monumental poster hero display type */
+.lp-poster-title {
+  font-family: var(--lp-font-display);
+  font-size: clamp(3.3rem, 9.6vw, 8.6rem);
+  line-height: 0.9;
+  letter-spacing: -0.048em;
+  font-weight: 700;
+}
+
+.lp-poster-title-accent {
+  font-family: var(--lp-font-accent);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(3.4rem, 9.8vw, 8.8rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  padding-right: 0.12em;
+  background: linear-gradient(100deg, #FDE047 0%, #FEF8DC 46%, #76D9F5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.landing-page[data-theme='light'] .lp-poster-title-accent {
+  background: linear-gradient(100deg, #946B00 0%, #4E5B3A 48%, #087FAD 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Interactive Hero Trajectory Chapter Slider */
+.lp-poster-camera {
+  transform-origin: center center;
+  transition: transform 1350ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.lp-hero-arc-progress {
+  transition: stroke-dashoffset 1050ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lp-hero-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.lp-hero-node:focus-visible .lp-hero-node-focus {
+  opacity: 1;
+}
+
+.lp-hero-node-ring {
+  transition: stroke-opacity 520ms ease, transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.lp-hero-node:hover .lp-hero-node-ring {
+  stroke-opacity: 0.72;
+  transform: scale(1.18);
+}
+
+.lp-hero-node-label {
+  transition: fill-opacity 520ms ease;
+}
+
+@keyframes lp-node-pulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.lp-hero-node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lp-node-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes lp-slide-in-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 38%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes lp-slide-in-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -38%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.lp-slide-text-next {
+  animation: lp-slide-in-up 820ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.lp-slide-text-prev {
+  animation: lp-slide-in-down 820ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Hairline chapter progress bar synced via animationend */
+@keyframes lp-chapter-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.lp-chapter-btn {
+  position: relative;
+  color: var(--lp-ink-secondary);
+  transition: color 220ms ease, opacity 220ms ease;
+}
+
+.lp-chapter-btn:hover {
+  color: var(--lp-ink);
+}
+
+.lp-chapter-btn[aria-selected='true'] {
+  color: var(--lp-ink);
+}
+
+.lp-chapter-track {
+  position: relative;
+  height: 1.5px;
+  width: 100%;
+  background: var(--lp-line-strong);
+  overflow: hidden;
+}
+
+.lp-chapter-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: var(--lp-brand);
+}
+
+.lp-chapter-fill.is-complete {
+  transform: scaleX(1);
+  opacity: 0.45;
+}
+
+.lp-chapter-fill.is-active {
+  animation: lp-chapter-progress 3800ms linear forwards;
+}
+
+.lp-chapter-fill.is-paused {
+  animation-play-state: paused;
+}
+
 /* Subtle horizontal ambient glow behind hero */
 .lp-hero-glow {
   background:
@@ -464,6 +741,21 @@ html:has(.landing-page) {
 
 .lp-panel-in {
   animation: lp-panel-in 380ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Smooth animated fill on workspace match-score & funnel bars */
+@keyframes lp-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.lp-bar-fill {
+  transform-origin: left center;
+  animation: lp-bar-grow 680ms cubic-bezier(0.16, 1, 0.3, 1) 80ms backwards;
 }
 
 @media (max-width: 640px) {

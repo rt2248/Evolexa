@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import ToggleSwitch from '../shared/ToggleSwitch'
 
 const PERMISSION_ITEMS = [
   { id: 'skills', name: 'Skills & Tech Stack', desc: 'Compare strengths against saved listings', defaultOn: true },
@@ -34,26 +35,12 @@ function StrategistPermissionsPreview() {
                 <p className="font-display text-[14.5px] font-semibold text-[var(--lp-ink)]">{perm.name}</p>
                 <p className="text-xs text-[var(--lp-ink-muted)]">{perm.desc}</p>
               </div>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={isOn}
-                aria-label={`Toggle ${perm.name}`}
-                onClick={() => toggle(perm.id)}
-                className="relative inline-flex items-center w-11 h-6 rounded-full shrink-0 border transition-colors duration-200 cursor-pointer"
-                style={{
-                  background: isOn ? 'var(--lp-brand)' : 'var(--lp-surface-subtle)',
-                  borderColor: isOn ? 'var(--lp-brand)' : 'var(--lp-line-strong)',
-                }}
-              >
-                <span
-                  className="w-[18px] h-[18px] rounded-full transition-transform duration-200"
-                  style={{
-                    background: isOn ? 'var(--lp-brand-ink)' : 'var(--lp-ink-muted)',
-                    transform: isOn ? 'translateX(21px)' : 'translateX(2px)',
-                  }}
-                />
-              </button>
+              <ToggleSwitch
+                checked={isOn}
+                onChange={() => toggle(perm.id)}
+                size="sm"
+                ariaLabel={`Toggle ${perm.name}`}
+              />
             </li>
           )
         })}
@@ -94,7 +81,7 @@ const WORKSPACE_TABS = [
                 <span className="font-mono text-sm font-semibold text-[var(--lp-ink)]">{row.value}%</span>
               </div>
               <div className="h-[4px] w-full rounded-full bg-[var(--lp-line)] overflow-hidden">
-                <div className="h-full rounded-full" style={{ width: `${row.value}%`, background: row.color }} />
+                <div className="lp-bar-fill h-full rounded-full" style={{ width: `${row.value}%`, background: row.color }} />
               </div>
               <p className="font-mono text-xs text-[var(--lp-ink-muted)]">{row.detail}</p>
             </div>
@@ -170,7 +157,7 @@ const WORKSPACE_TABS = [
                 </span>
               </div>
               <div className="h-[6px] w-full rounded-full bg-[var(--lp-line)] overflow-hidden">
-                <div className="h-full rounded-full" style={{ width: `${bar.pct}%`, background: bar.color }} />
+                <div className="lp-bar-fill h-full rounded-full" style={{ width: `${bar.pct}%`, background: bar.color }} />
               </div>
             </div>
           ))}

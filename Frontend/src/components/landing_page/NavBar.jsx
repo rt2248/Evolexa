@@ -15,21 +15,30 @@ export default function NavBar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20)
+    const handleScroll = () => {
+      const y = window.scrollY
+      setScrolled((prev) => (prev ? y > 16 : y > 36))
+    }
     handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  const isFloating = scrolled && !mobileMenuOpen
+
   return (
-    <header className="fixed top-0 inset-x-0 z-50">
+    <header
+      className={`lp-nav-shell fixed top-0 inset-x-0 z-50 pointer-events-none ${
+        isFloating ? 'is-floating' : ''
+      }`}
+    >
       <nav
         aria-label="Main Navigation"
-        className={`lp-nav w-full ${
-          scrolled || mobileMenuOpen ? 'lp-nav-scrolled' : 'bg-transparent border-b border-transparent'
+        className={`lp-nav pointer-events-auto mx-auto ${
+          isFloating ? 'lp-nav-floating' : mobileMenuOpen ? 'lp-nav-scrolled' : ''
         }`}
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
+        <div className="lp-nav-inner mx-auto flex items-center justify-between gap-6">
           {/* Brand Wordmark */}
           <Link
             to="/"
@@ -40,7 +49,7 @@ export default function NavBar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8 text-[14.5px] font-medium">
+          <div className="hidden md:flex items-center gap-7 lg:gap-8 text-[14.5px] font-medium">
             {NAV_LINKS.map((item) =>
               item.external ? (
                 <Link key={item.label} to={item.href} className="lp-nav-link">
@@ -55,14 +64,14 @@ export default function NavBar() {
           </div>
 
           {/* Desktop Actions */}
-          <div className="hidden md:flex items-center gap-5">
+          <div className="hidden md:flex items-center gap-4 lg:gap-5">
             <ThemeToggleButton className="w-9 h-9" />
             <Link to="/login" className="lp-nav-link text-[14.5px] font-medium">
               Sign in
             </Link>
             <Link
               to="/signup"
-              className="lp-btn-primary inline-flex items-center h-9 px-4 rounded-lg text-[14px]"
+              className="lp-btn-primary lp-nav-cta inline-flex items-center h-9 px-4 text-[14px]"
             >
               Start free
             </Link>

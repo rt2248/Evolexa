@@ -121,12 +121,9 @@ export default function CreateApplicationCTA() {
 
             <button
               type="submit"
-              className="lp-btn-primary w-full h-11 rounded-lg text-[15px] inline-flex items-center justify-center gap-2 cursor-pointer mt-1"
+              className="lp-btn-primary w-full h-11 rounded-lg text-[15px] inline-flex items-center justify-center cursor-pointer mt-1"
             >
-              <span>Continue to signup</span>
-              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 12h14m-6-6 6 6-6 6" />
-              </svg>
+              Continue to signup
             </button>
           </form>
         </div>

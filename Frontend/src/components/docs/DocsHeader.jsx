@@ -88,12 +88,9 @@ export default function DocsHeader({ onOpenSearch, onToggleSidebar, isSidebarOpe
 
           <Link
             to={isAuthenticated ? "/dashboard" : "/login"}
-            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg text-sm font-display font-semibold metallic-btn-primary whitespace-nowrap"
+            className="inline-flex items-center h-9 px-4 rounded-lg text-sm font-display font-semibold metallic-btn-primary whitespace-nowrap"
           >
-            <span>{isAuthenticated ? "Workspace" : "Sign In"}</span>
-            <svg className="w-4 h-4 hidden sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 12h14m-6-6l6 6-6 6" />
-            </svg>
+            {isAuthenticated ? "Workspace" : "Sign In"}
           </Link>
         </div>
       </div>

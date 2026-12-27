@@ -33,12 +33,9 @@ function DocsHomeView() {
         <div className="pt-2 flex flex-wrap items-center gap-3">
           <Link
             to="/docs/getting-started"
-            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg text-sm font-display font-semibold metallic-btn-primary whitespace-nowrap"
+            className="inline-flex items-center h-10 px-4 rounded-lg text-sm font-display font-semibold metallic-btn-primary whitespace-nowrap"
           >
-            <span>Quick Start</span>
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 12h14m-6-6l6 6-6 6" />
-            </svg>
+            Quick Start
           </Link>
           <Link
             to="/docs/career-strategist"

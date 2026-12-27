@@ -1,311 +1,503 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
-import BrandLogo from '../shared/BrandLogo'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-const STAGE_ORDER = [
-  { full: 'Saved', short: 'Saved' },
-  { full: 'Applied', short: 'Applied' },
-  { full: 'Assessment', short: 'OA' },
-  { full: 'Interview', short: 'Round' },
-  { full: 'Offer', short: 'Offer' },
-]
+gsap.registerPlugin(ScrollTrigger)
 
-const DEMO_STAGES = [
+const ARC_PATH = 'M120 622 C310 562, 420 472, 590 486 C755 500, 865 362, 1080 330 C1190 314, 1255 245, 1345 190'
+
+/**
+ * Builds responsive Cloudinary URLs (f_auto,q_auto:best,w_<width>) automatically
+ * once a Cloudinary URL is provided. Returns null for local static assets.
+ */
+function buildCloudinarySrcSet(url, widths = [1280, 1920, 2560, 3840]) {
+  if (!url || !url.includes('res.cloudinary.com') || !url.includes('/upload/')) {
+    return null
+  }
+  return widths
+    .map((w) => `${url.replace('/upload/', `/upload/f_auto,q_auto:best,w_${w}/`)} ${w}w`)
+    .join(', ')
+}
+
+const HERO_BACKDROPS = {
+  dark: {
+    cloudinary: 'https://res.cloudinary.com/sfgdruev/image/upload/v1798362443/hero_workspace_dark.jpg',
+    jpg: '/images/hero_workspace_dark.jpg',
+  },
+  light: {
+    cloudinary: 'https://res.cloudinary.com/sfgdruev/image/upload/v1798362449/hero_workspace_light.jpg',
+    jpg: '/images/hero_workspace_light.jpg',
+  },
+}
+
+const CHAPTERS = [
   {
-    key: 'applied',
+    id: 'saved',
+    x: 120,
+    y: 622,
+    num: '01',
+    label: 'Saved',
+    labelUpper: 'SAVED',
+    tone: 'base',
+    arcOffset: 1000.0,
+    title: 'Every role.',
+    accent: 'In motion.',
+    camera: 'scale(1.04) translate3d(0%, 0%, 0)',
+  },
+  {
+    id: 'applied',
+    x: 590,
+    y: 486,
+    num: '02',
     label: 'Applied',
-    stageIndex: 1,
-    stepLabel: '02 / 07',
-    accent: 'var(--lp-cyan)',
-    role: 'Senior Frontend Engineer',
-    company: 'Northstar Labs · Remote',
-    matchScore: '92%',
-    update: 'Resume and portfolio submitted to engineering team.',
-    nextAction: 'Send a concise follow-up note if no update arrives in 5 days.',
-    timeline: [
-      { label: 'Role saved from Job Discovery', date: 'Mon' },
-      { label: 'Application submitted with tailored resume', date: 'Tue' },
-    ],
+    labelUpper: 'APPLIED',
+    tone: 'cyan',
+    arcOffset: 624.6,
+    title: 'Every move.',
+    accent: 'On record.',
+    camera: 'scale(1.075) translate3d(-1.2%, -0.6%, 0)',
   },
   {
-    key: 'interview',
+    id: 'interview',
+    x: 1080,
+    y: 330,
+    num: '03',
     label: 'Interview',
-    stageIndex: 3,
-    stepLabel: '04 / 07',
-    accent: 'var(--lp-brand)',
-    role: 'Senior Frontend Engineer',
-    company: 'Northstar Labs · Remote',
-    matchScore: '92%',
-    update: 'Technical architecture conversation scheduled for Thursday.',
-    nextAction: 'Review state-management notes and prepare two system design questions.',
-    timeline: [
-      { label: 'Recruiter screen completed', date: 'Thu' },
-      { label: 'Round 2 · Architecture interview booked', date: 'Next' },
-    ],
+    labelUpper: 'INTERVIEW',
+    tone: 'brand',
+    arcOffset: 230.0,
+    title: 'Every call.',
+    accent: 'Prepared.',
+    camera: 'scale(1.09) translate3d(-2.0%, -1.2%, 0)',
   },
   {
-    key: 'offer',
+    id: 'offer',
+    x: 1345,
+    y: 190,
+    num: '04',
     label: 'Offer',
-    stageIndex: 4,
-    stepLabel: '06 / 07',
-    accent: 'var(--lp-green)',
-    role: 'Senior Frontend Engineer',
-    company: 'Northstar Labs · Remote',
-    matchScore: '92%',
-    update: 'Written compensation package received for review.',
-    nextAction: 'Compare equity terms and respond before Friday deadline.',
-    timeline: [
-      { label: 'Final hiring manager debrief passed', date: 'Tue' },
-      { label: 'Offer letter attached to role notes', date: 'Today' },
-    ],
+    labelUpper: 'OFFER',
+    tone: 'green',
+    arcOffset: 0.0,
+    title: 'Every offer.',
+    accent: 'Earned.',
+    camera: 'scale(1.065) translate3d(-1.0%, -1.6%, 0)',
   },
 ]
 
-export default function Hero() {
-  const [activeKey, setActiveKey] = useState('interview')
+const preloaded = new Set()
+
+export default function Hero({ theme = 'dark' }) {
+  const isLight = theme === 'light'
   const heroRef = useRef(null)
-  const bodyRef = useRef(null)
-  const activeTweenRef = useRef(null)
+  const pointerStartRef = useRef(null)
 
-  const current = DEMO_STAGES.find((s) => s.key === activeKey) || DEMO_STAGES[1]
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [direction, setDirection] = useState('next')
+  const [cycleKey, setCycleKey] = useState(0)
+  const [isRailHovered, setIsRailHovered] = useState(false)
+  const [inViewport, setInViewport] = useState(true)
+  const [reducedMotion, setReducedMotion] = useState(false)
 
+  const bg = HERO_BACKDROPS[isLight ? 'light' : 'dark']
+  const activeChapter = CHAPTERS[activeIndex]
+  const baseStrokeColor = isLight ? 'rgba(23, 25, 30, 0.24)' : 'rgba(255, 255, 255, 0.20)'
+  const nodeCutout = isLight ? '#F2F0EC' : '#0E1013'
+  const toneColors = {
+    base: isLight ? '#3B424D' : '#D4D9E0',
+    cyan: isLight ? '#087FAD' : '#76D9F5',
+    brand: isLight ? '#946B00' : '#FDE047',
+    green: isLight ? '#14875F' : '#22C55E',
+  }
+
+  const goToChapter = useCallback((nextIndex, forcedDir) => {
+    setActiveIndex((prev) => {
+      const target = ((nextIndex % CHAPTERS.length) + CHAPTERS.length) % CHAPTERS.length
+      if (target === prev) return prev
+      if (forcedDir) {
+        setDirection(forcedDir)
+      } else {
+        setDirection(target > prev || (prev === CHAPTERS.length - 1 && target === 0) ? 'next' : 'prev')
+      }
+      setCycleKey((k) => k + 1)
+      return target
+    })
+  }, [])
+
+  const handleRestartCurrent = useCallback((idx) => {
+    if (idx === activeIndex) {
+      setCycleKey((k) => k + 1)
+    } else {
+      goToChapter(idx)
+    }
+  }, [activeIndex, goToChapter])
+
+  // Track reduced-motion preference
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => setReducedMotion(mq.matches)
+    sync()
+    mq.addEventListener?.('change', sync)
+    return () => mq.removeEventListener?.('change', sync)
+  }, [])
+
+  // Pause auto-advance whenever Hero leaves viewport
+  useEffect(() => {
+    const el = heroRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined
+    const observer = new IntersectionObserver(
+      ([entry]) => setInViewport(entry.isIntersecting),
+      { threshold: 0.2 }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  // Preload alternate theme hero photograph once
+  useEffect(() => {
+    const other = HERO_BACKDROPS[isLight ? 'dark' : 'light']
+    const preloadUrl = other.cloudinary
+      ? other.cloudinary.replace('/upload/', '/upload/f_auto,q_auto:best,w_1920/')
+      : other.jpg
+    if (!preloaded.has(preloadUrl) && typeof Image !== 'undefined') {
+      preloaded.add(preloadUrl)
+      const img = new Image()
+      img.src = preloadUrl
+    }
+  }, [isLight])
+
+  // Initial mount entrance + scroll-linked parallax on the outer wrapper
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
     const ctx = gsap.context(() => {
-      gsap
-        .timeline({ defaults: { ease: 'power3.out' } })
-        .fromTo('.lp-hero-copy', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65 })
-        .fromTo('.lp-hero-stage', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.72 }, '-=0.4')
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+      tl.fromTo('.lp-poster-parallax', { opacity: 0.68 }, { opacity: 1, duration: 0.78 })
+        .fromTo('.lp-poster-top', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.72 }, '-=0.58')
+        .fromTo('.lp-poster-bottom', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.68 }, '-=0.52')
+
+      gsap.fromTo(
+        '.lp-hero-node',
+        { opacity: 0, y: 8 },
+        { opacity: 1, y: 0, duration: 0.45, stagger: 0.11, ease: 'power2.out', delay: 0.22 }
+      )
+
+      // Outer parallax wrapper stays separate from inner camera drift transform
+      gsap.to('.lp-poster-parallax', {
+        y: 68,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      })
     }, heroRef)
 
-    return () => {
-      ctx.revert()
-      activeTweenRef.current?.kill()
-    }
+    return () => ctx.revert()
   }, [])
 
-  const handleSelectStage = (key) => {
-    if (key === activeKey) return
-    setActiveKey(key)
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && bodyRef.current) {
-      activeTweenRef.current?.kill()
-      activeTweenRef.current = gsap.fromTo(
-        bodyRef.current,
-        { opacity: 0.45, y: 6 },
-        { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out' }
-      )
+  const handleKeyDown = (e) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault()
+      goToChapter(activeIndex + 1, 'next')
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault()
+      goToChapter(activeIndex - 1, 'prev')
     }
   }
+
+  const handlePointerDown = (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return
+    pointerStartRef.current = { x: e.clientX, y: e.clientY }
+  }
+
+  const handlePointerUp = (e) => {
+    const start = pointerStartRef.current
+    pointerStartRef.current = null
+    if (!start) return
+    const dx = e.clientX - start.x
+    const dy = e.clientY - start.y
+    if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      goToChapter(dx < 0 ? activeIndex + 1 : activeIndex - 1, dx < 0 ? 'next' : 'prev')
+    }
+  }
+
+  const cloudSrcSet = buildCloudinarySrcSet(bg.cloudinary)
+  const cloudFallback = bg.cloudinary
+    ? bg.cloudinary.replace('/upload/', '/upload/f_auto,q_auto:best,w_1920/')
+    : null
+  const textAnimClass = direction === 'prev' ? 'lp-slide-text-prev' : 'lp-slide-text-next'
+  const progressPaused = isRailHovered || !inViewport || reducedMotion
+  const activeAccentColor = toneColors[activeChapter.tone]
 
   return (
     <section
       ref={heroRef}
       id="pipeline"
-      className="relative isolate pt-28 pb-20 sm:pt-36 sm:pb-24 lg:pt-44 lg:pb-32 overflow-hidden"
+      tabIndex={-1}
+      aria-roledescription="carousel"
+      aria-label="Evolexa career pipeline stages"
+      onKeyDown={handleKeyDown}
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+      className="relative isolate min-h-[100svh] w-full flex flex-col justify-between overflow-hidden outline-none select-none sm:select-auto"
     >
-      <div aria-hidden="true" className="lp-hero-grid pointer-events-none absolute inset-0 -z-10" />
-      <div aria-hidden="true" className="lp-hero-glow pointer-events-none absolute inset-0 -z-10" />
+      {/* Full-bleed studio backdrop: outer scroll parallax + inner subtle camera pan */}
+      <div className="lp-poster-parallax absolute inset-0 -z-30 overflow-hidden pointer-events-none select-none">
+        <img
+          src={cloudFallback || bg.jpg}
+          srcSet={cloudSrcSet || undefined}
+          sizes={cloudSrcSet ? '100vw' : undefined}
+          alt=""
+          aria-hidden="true"
+          width={cloudSrcSet ? undefined : 3840}
+          height={cloudSrcSet ? undefined : 2160}
+          decoding="async"
+          fetchPriority="high"
+          className="lp-poster-camera w-full h-full object-cover object-center"
+          style={{ transform: reducedMotion ? 'none' : activeChapter.camera }}
+        />
+      </div>
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
-        {/* Left: Editorial Copy */}
-        <div className="lp-hero-copy lg:col-span-5 space-y-7">
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-[var(--lp-brand)]">
-            Career Operating Environment
-          </p>
+      {/* Directional vignette for effortless text contrast */}
+      <div aria-hidden="true" className="lp-poster-scrim absolute inset-0 -z-20 pointer-events-none" />
 
-          <h1 className="font-display text-[2.85rem] sm:text-6xl lg:text-[4.15rem] xl:text-[4.55rem] font-bold leading-[1.03] tracking-[-0.04em] text-[var(--lp-ink)]">
-            Every role,
-            <br />
-            saved <span className="lp-italic-accent whitespace-nowrap">to signed.</span>
+      {/* Interactive trajectory arc & clickable milestone nodes */}
+      <svg
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        className="lp-poster-blueprint pointer-events-none absolute inset-0 w-full h-full z-[5] hidden sm:block"
+        aria-label="Pipeline stage trajectory"
+      >
+        <defs>
+          <linearGradient id={`lp-hero-arc-grad-${theme}`} x1="8%" y1="70%" x2="94%" y2="20%">
+            <stop offset="0%" stopColor={toneColors.base} />
+            <stop offset="38%" stopColor={toneColors.cyan} />
+            <stop offset="76%" stopColor={toneColors.brand} />
+            <stop offset="100%" stopColor={toneColors.green} />
+          </linearGradient>
+          <mask id={`lp-hero-arc-progress-mask-${theme}`}>
+            <path
+              className="lp-hero-arc-progress"
+              d={ARC_PATH}
+              fill="none"
+              stroke="#FFFFFF"
+              strokeWidth="10"
+              strokeLinecap="round"
+              pathLength="1000"
+              strokeDasharray="1000"
+              strokeDashoffset={activeChapter.arcOffset}
+            />
+          </mask>
+        </defs>
+
+        {/* Full muted blueprint arc */}
+        <path
+          d={ARC_PATH}
+          fill="none"
+          stroke={baseStrokeColor}
+          strokeWidth="1.25"
+          strokeDasharray="6 8"
+          strokeLinecap="round"
+        />
+
+        {/* Illuminated progress arc ending precisely on the active milestone */}
+        <path
+          d={ARC_PATH}
+          fill="none"
+          stroke={`url(#lp-hero-arc-grad-${theme})`}
+          strokeWidth="1.85"
+          strokeDasharray="6 8"
+          strokeLinecap="round"
+          mask={`url(#lp-hero-arc-progress-mask-${theme})`}
+        />
+
+        {CHAPTERS.map((node, idx) => {
+          const color = toneColors[node.tone]
+          const isActive = idx === activeIndex
+          const isReached = idx <= activeIndex
+          return (
+            <g
+              key={node.id}
+              role="button"
+              tabIndex={0}
+              aria-label={`Show stage ${node.num}: ${node.label}`}
+              aria-pressed={isActive}
+              onClick={() => handleRestartCurrent(idx)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  handleRestartCurrent(idx)
+                }
+              }}
+              className="lp-hero-node pointer-events-auto"
+            >
+              {/* Generous invisible hit area for effortless clicking */}
+              <circle cx={node.x} cy={node.y} r="28" fill="transparent" />
+
+              {/* Accessible focus ring */}
+              <circle
+                cx={node.x}
+                cy={node.y}
+                r="17"
+                fill="none"
+                stroke={color}
+                strokeWidth="1.5"
+                opacity="0"
+                className="lp-hero-node-focus"
+              />
+
+              {/* Subtle pulsing halo on active node */}
+              {isActive && !reducedMotion && (
+                <circle
+                  cx={node.x}
+                  cy={node.y}
+                  r="11"
+                  fill="none"
+                  stroke={color}
+                  strokeWidth="1.4"
+                  className="lp-hero-node-pulse"
+                />
+              )}
+
+              {/* Outer knockout halo so dashed path terminates cleanly around each node */}
+              <circle cx={node.x} cy={node.y} r="10.5" fill={nodeCutout} fillOpacity="0.9" />
+              <circle
+                cx={node.x}
+                cy={node.y}
+                r={isActive ? '10.5' : '9.5'}
+                fill="none"
+                stroke={color}
+                strokeOpacity={isActive ? '0.82' : isReached ? '0.50' : '0.36'}
+                strokeWidth={isActive ? '1.6' : '1.25'}
+                className="lp-hero-node-ring"
+              />
+              <circle
+                cx={node.x}
+                cy={node.y}
+                r={isActive ? '5.2' : '4.2'}
+                fill={color}
+                fillOpacity={isReached ? '1' : '0.72'}
+              />
+              <text
+                x={node.x}
+                y={node.y + 33}
+                textAnchor="middle"
+                fill={color}
+                fillOpacity={isActive ? '1' : isReached ? '0.90' : '0.74'}
+                fontFamily="Evolexa Mono, ui-monospace, monospace"
+                fontSize="11.5"
+                fontWeight={isActive ? '700' : '600'}
+                letterSpacing="1.6"
+                className="lp-hero-node-label"
+              >
+                {node.num} {node.labelUpper}
+              </text>
+            </g>
+          )
+        })}
+      </svg>
+
+      {/* Top Diagonal Anchor — Fixed Eyebrow & Masked Slide Headline */}
+      <div className="lp-poster-top relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 pt-28 sm:pt-32 lg:pt-36 pointer-events-none">
+        <p className="font-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-[var(--lp-brand)] mb-4">
+          Career Operating Environment
+        </p>
+        <div className="overflow-hidden pb-1 -mb-1">
+          <h1
+            key={`title-${activeChapter.id}`}
+            aria-live="polite"
+            className={`lp-poster-title text-[var(--lp-ink)] uppercase ${textAnimClass}`}
+          >
+            {activeChapter.title}
           </h1>
+        </div>
+      </div>
 
-          <p className="text-base sm:text-[17.5px] leading-[1.68] text-[var(--lp-ink-secondary)] max-w-[42ch]">
-            Track applications, score job fit deterministically, and keep interview context in one quiet workspace.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+      {/* Bottom Diagonal Anchor — Static CTA Left, Masked Accent Right, Minimal Chapter Rail */}
+      <div className="lp-poster-bottom relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 pb-6 sm:pb-8 flex flex-col gap-7 pointer-events-none">
+        <div className="flex flex-col-reverse lg:flex-row lg:items-end justify-between gap-8 lg:gap-10">
+          {/* Bottom-Left: Anchored Start free CTA (never shifts across slides) */}
+          <div className="flex items-center pointer-events-auto">
             <Link
               to="/signup"
-              className="lp-btn-primary inline-flex items-center gap-2 h-12 px-6 rounded-lg text-[15px]"
+              className="lp-btn-primary inline-flex items-center justify-center h-12 px-14 sm:px-16 rounded-xl text-lg sm:text-[19px] font-semibold tracking-tight"
             >
-              <span>Start free</span>
-              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 12h14m-6-6 6 6-6 6" />
-              </svg>
-            </Link>
-            <Link
-              to="/docs"
-              className="lp-btn-ghost inline-flex items-center h-12 px-5 rounded-lg text-[15px]"
-            >
-              Read docs
+              Start free
             </Link>
           </div>
 
-          <div className="pt-6 border-t border-[var(--lp-line)] grid grid-cols-3 gap-4 max-w-md">
-            <div>
-              <p className="font-mono text-xl font-semibold text-[var(--lp-ink)]">07</p>
-              <p className="text-xs text-[var(--lp-ink-muted)] mt-0.5">Pipeline stages</p>
-            </div>
-            <div>
-              <p className="font-mono text-xl font-semibold text-[var(--lp-ink)]">0–100</p>
-              <p className="text-xs text-[var(--lp-ink-muted)] mt-0.5">Rule-based fit</p>
-            </div>
-            <div>
-              <p className="font-mono text-xl font-semibold text-[var(--lp-ink)]">Opt-in</p>
-              <p className="text-xs text-[var(--lp-ink-muted)] mt-0.5">AI data access</p>
-            </div>
+          {/* Bottom-Right: Masked Monumental Gradient Serif Focal Lockup */}
+          <div className="lg:text-right overflow-hidden py-2 pr-4 -my-2 -mr-4">
+            <span
+              key={`accent-${activeChapter.id}`}
+              className={`lp-poster-title-accent block ${textAnimClass}`}
+            >
+              {activeChapter.accent}
+            </span>
           </div>
         </div>
 
-        {/* Right: Elevated Product Surface with Revolving Evolexa Border Beam */}
-        <div className="lp-hero-stage lg:col-span-7">
-          <div className="lp-hero-orbit-shell">
-            {/* Soft outer ambient halo synced with the revolving beam */}
-            <div aria-hidden="true" className="lp-hero-orbit-halo">
-              <div className="lp-hero-orbit-spinner" />
-            </div>
-
-            {/* Crisp 1.5px revolving perimeter track */}
-            <div aria-hidden="true" className="lp-hero-orbit-clip">
-              <div className="lp-hero-orbit-spinner" />
-            </div>
-
-            <div className="lp-hero-orbit-inner">
-            {/* Top Bar */}
-            <div className="px-5 sm:px-7 py-4 border-b border-[var(--lp-line)] flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3 min-w-0">
-                <BrandLogo className="h-6 w-6 shrink-0" alt="" />
-                <span className="hidden sm:inline font-mono text-xs uppercase tracking-[0.14em] text-[var(--lp-ink-muted)] truncate">
-                  Application Preview · {current.stepLabel}
-                </span>
-              </div>
-
-              <div
-                role="tablist"
-                aria-label="Preview application stage"
-                className="inline-flex items-center gap-1 p-1 rounded-lg bg-[var(--lp-surface-subtle)] border border-[var(--lp-line)] shrink-0"
-              >
-                {DEMO_STAGES.map((stage) => {
-                  const isActive = stage.key === activeKey
-                  return (
-                    <button
-                      key={stage.key}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => handleSelectStage(stage.key)}
-                      className={`lp-stage-tab px-2.5 sm:px-3 py-1 rounded-md text-xs font-display cursor-pointer ${
-                        isActive ? 'lp-stage-tab-active' : ''
-                      }`}
+        {/* Hairline interactive chapter rail + right-aligned scroll anchor */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pointer-events-auto">
+          <div
+            role="tablist"
+            aria-label="Pipeline chapters"
+            onMouseEnter={() => setIsRailHovered(true)}
+            onMouseLeave={() => setIsRailHovered(false)}
+            className="grid grid-cols-4 gap-3 sm:gap-6 w-full sm:w-auto sm:min-w-[440px] lg:min-w-[480px]"
+          >
+            {CHAPTERS.map((chapter, idx) => {
+              const isActive = idx === activeIndex
+              const isComplete = idx < activeIndex
+              return (
+                <button
+                  key={chapter.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => handleRestartCurrent(idx)}
+                  className="lp-chapter-btn text-left cursor-pointer bg-transparent border-0 px-0 pt-0 pb-1 focus-visible:outline-offset-4"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.06em] sm:tracking-[0.14em] mb-2">
+                    <span
+                      style={{ color: isActive ? activeAccentColor : undefined }}
+                      className={isActive ? 'font-semibold' : 'opacity-65'}
                     >
-                      {stage.label}
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-
-            {/* Stage Progress Hairline */}
-            <div className="px-5 sm:px-7 pt-6 pb-5 border-b border-[var(--lp-line)]">
-              <div className="grid grid-cols-5 gap-1.5 sm:gap-2.5">
-                {STAGE_ORDER.map((stage, idx) => {
-                  const isCurrent = idx === current.stageIndex
-                  const isDone = idx < current.stageIndex
-                  return (
-                    <div key={stage.full} className="min-w-0">
-                      <div
-                        className="h-[3px] rounded-full transition-colors duration-300"
-                        style={{
-                          background: isCurrent
-                            ? current.accent
-                            : isDone
-                            ? 'var(--lp-cyan)'
-                            : 'var(--lp-line)',
-                        }}
-                      />
-                      <p
-                        className={`mt-2 text-[10px] sm:text-xs font-mono truncate transition-colors ${
-                          isCurrent
-                            ? 'text-[var(--lp-ink)] font-semibold'
-                            : isDone
-                            ? 'text-[var(--lp-ink-secondary)]'
-                            : 'text-[var(--lp-ink-muted)]'
-                        }`}
-                      >
-                        <span className="sm:hidden">{stage.short}</span>
-                        <span className="hidden sm:inline">{stage.full}</span>
-                      </p>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-
-            {/* Body (Open hairline layout — zero nested cards) */}
-            <div ref={bodyRef} className="px-5 sm:px-7 py-6 sm:py-7 space-y-6" aria-live="polite">
-              <div className="flex items-start justify-between gap-4">
-                <div className="min-w-0">
-                  <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[var(--lp-ink)]">
-                    {current.role}
-                  </h2>
-                  <p className="text-sm sm:text-[15px] text-[var(--lp-ink-secondary)] mt-1">
-                    {current.company}
-                  </p>
-                </div>
-                <div className="text-right shrink-0">
-                  <p className="font-mono text-2xl sm:text-3xl font-bold tracking-tight" style={{ color: 'var(--lp-cyan)' }}>
-                    {current.matchScore}
-                  </p>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--lp-ink-muted)]">
-                    Match fit
-                  </p>
-                </div>
-              </div>
-
-              <div className="pt-5 border-t border-[var(--lp-line)] grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="space-y-1.5">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--lp-ink-muted)]">
-                    Latest Update
-                  </p>
-                  <p className="text-[14.5px] leading-relaxed text-[var(--lp-ink)]">
-                    {current.update}
-                  </p>
-                </div>
-
-                <div className="space-y-1.5 sm:pl-6 sm:border-l sm:border-[var(--lp-line)]">
-                  <p
-                    className="font-mono text-[11px] uppercase tracking-[0.14em] font-semibold"
-                    style={{ color: current.accent }}
-                  >
-                    Next Action
-                  </p>
-                  <p className="text-[14.5px] leading-relaxed text-[var(--lp-ink)]">
-                    {current.nextAction}
-                  </p>
-                </div>
-              </div>
-
-              <div className="pt-5 border-t border-[var(--lp-line)] space-y-2.5">
-                {current.timeline.map((item) => (
-                  <div key={item.label} className="flex items-center justify-between gap-4 text-sm">
-                    <span className="flex items-center gap-2.5 text-[var(--lp-ink-secondary)] min-w-0">
-                      <span
-                        className="w-1.5 h-1.5 rounded-full shrink-0"
-                        style={{ background: current.accent }}
-                        aria-hidden="true"
-                      />
-                      <span className="truncate">{item.label}</span>
+                      {chapter.num}
                     </span>
-                    <span className="font-mono text-xs text-[var(--lp-ink-muted)] shrink-0">
-                      {item.date}
-                    </span>
+                    <span className="whitespace-nowrap">{chapter.label}</span>
                   </div>
-                ))}
-              </div>
-            </div>
-            </div>
+                  <div className="lp-chapter-track">
+                    <span
+                      key={isActive ? `fill-${chapter.id}-${cycleKey}` : `idle-${chapter.id}`}
+                      onAnimationEnd={isActive && !reducedMotion ? () => goToChapter(activeIndex + 1, 'next') : undefined}
+                      className={`lp-chapter-fill ${
+                        isActive
+                          ? `is-active ${progressPaused ? 'is-paused' : ''}`
+                          : isComplete
+                          ? 'is-complete'
+                          : ''
+                      }`}
+                      style={{
+                        background: isActive || isComplete ? toneColors[chapter.tone] : undefined,
+                      }}
+                    />
+                  </div>
+                </button>
+              )
+            })}
           </div>
+
+          <a
+            href="#preview"
+            className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--lp-ink-secondary)] hover:text-[var(--lp-brand)] transition-colors hidden sm:inline shrink-0"
+          >
+            Scroll to inspect
+          </a>
         </div>
       </div>
     </section>

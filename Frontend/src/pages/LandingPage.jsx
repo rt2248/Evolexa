@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react'
 import NavBar from '../components/landing_page/NavBar'
 import Hero from '../components/landing_page/Hero'
+import HeroProductPreview from '../components/landing_page/HeroProductPreview'
 import LiveSearchShowcase from '../components/landing_page/LiveSearchShowcase'
 import WorkflowStageSection from '../components/landing_page/WorkflowStageSection'
 import ArchitectureVisualSection from '../components/landing_page/ArchitectureVisualSection'
@@ -46,7 +47,8 @@ export default function LandingPage() {
       <AmbientBackdrop variant="landing" />
       <NavBar />
       <main className="relative z-10">
-        <Hero />
+        <Hero theme={theme} />
+        <HeroProductPreview />
         <LiveSearchShowcase />
         <WorkflowStageSection />
         <ArchitectureVisualSection theme={theme} />

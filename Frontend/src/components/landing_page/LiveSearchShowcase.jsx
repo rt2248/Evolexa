@@ -218,12 +218,9 @@ export default function LiveSearchShowcase() {
 
                       <Link
                         to="/signup"
-                        className="inline-flex items-center gap-1.5 text-sm font-display font-semibold text-[var(--lp-ink-secondary)] hover:text-[var(--lp-brand)] transition-all hover:translate-x-0.5 shrink-0"
+                        className="inline-flex items-center text-sm font-display font-semibold text-[var(--lp-ink-secondary)] hover:text-[var(--lp-brand)] transition-colors shrink-0"
                       >
-                        <span>Track</span>
-                        <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M5 12h14m-6-6 6 6-6 6" />
-                        </svg>
+                        Track
                       </Link>
                     </div>
                   </li>

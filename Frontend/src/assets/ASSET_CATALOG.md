@@ -87,6 +87,8 @@ Per strict design system rules, complex multi-layer narrative illustrations and 
 - `follow-up-notes-light.svg`: Timeline note progression illustration (Light Solar Frost theme). Used in `ArchitectureVisualSection.jsx`.
 
 ### B. Public Static Photography & Video (`Frontend/public/`)
+- `public/images/hero_workspace_dark.jpg`: Local 4K (`3840×2160`) fallback for the moody late-night developer studio desk photograph (Dark theme Landing Hero; primary served via Cloudinary `v1798362443/hero_workspace_dark.jpg` with `f_auto,q_auto:best`).
+- `public/images/hero_workspace_light.jpg`: Local 4K (`3840×2160`) fallback for the sunlit minimalist oak/alabaster studio desk photograph (Light theme Landing Hero; primary served via Cloudinary `v1798362449/hero_workspace_light.jpg` with `f_auto,q_auto:best`).
 - `public/images/career_telemetry_dial.jpg`: Telemetry dial banner
 - `public/images/career_trajectory_map.jpg`: Career trajectory background
 - `public/images/data_isolation_vault.jpg`: Data isolation security graphic
