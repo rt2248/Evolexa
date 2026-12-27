@@ -454,11 +454,11 @@
     linear-gradient(90deg, rgba(245, 246, 248, 0.58) 0%, rgba(245, 246, 248, 0.06) 52%, rgba(245, 246, 248, 0.38) 100%);
 }
 
-/* Monumental poster hero display type */
+/* Full-bleed poster hero display type */
 .lp-poster-title {
   font-family: var(--lp-font-display);
-  font-size: clamp(3.3rem, 9.6vw, 8.6rem);
-  line-height: 0.9;
+  font-size: clamp(2.85rem, 8.1vw, 7.2rem);
+  line-height: 0.94;
   letter-spacing: -0.048em;
   font-weight: 700;
 }
@@ -468,9 +468,10 @@
   font-style: italic;
   font-weight: 600;
   font-size: clamp(3.4rem, 9.8vw, 8.8rem);
-  line-height: 0.92;
+  line-height: 1.08;
   letter-spacing: -0.03em;
-  padding-right: 0.12em;
+  padding-right: 0.14em;
+  padding-bottom: 0.08em;
   background: linear-gradient(100deg, #FDE047 0%, #FEF8DC 46%, #76D9F5 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -545,31 +546,69 @@
 @keyframes lp-slide-in-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 38%, 0);
+    transform: translate3d(0, 32%, 0);
+    filter: blur(5px);
   }
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes lp-slide-out-up {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -32%, 0);
+    filter: blur(5px);
   }
 }
 
 @keyframes lp-slide-in-down {
   from {
     opacity: 0;
-    transform: translate3d(0, -38%, 0);
+    transform: translate3d(0, -32%, 0);
+    filter: blur(5px);
   }
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes lp-slide-out-down {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 32%, 0);
+    filter: blur(5px);
   }
 }
 
 .lp-slide-text-next {
-  animation: lp-slide-in-up 820ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: lp-slide-in-up 780ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lp-slide-exit-next {
+  animation: lp-slide-out-up 620ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 .lp-slide-text-prev {
-  animation: lp-slide-in-down 820ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: lp-slide-in-down 780ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lp-slide-exit-prev {
+  animation: lp-slide-out-down 620ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 /* Hairline chapter progress bar synced via animationend */

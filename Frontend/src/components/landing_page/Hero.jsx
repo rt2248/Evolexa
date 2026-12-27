@@ -94,6 +94,7 @@ export default function Hero({ theme = 'dark' }) {
   const pointerStartRef = useRef(null)
 
   const [activeIndex, setActiveIndex] = useState(0)
+  const [prevIndex, setPrevIndex] = useState(null)
   const [direction, setDirection] = useState('next')
   const [cycleKey, setCycleKey] = useState(0)
   const [isRailHovered, setIsRailHovered] = useState(false)
@@ -115,6 +116,7 @@ export default function Hero({ theme = 'dark' }) {
     setActiveIndex((prev) => {
       const target = ((nextIndex % CHAPTERS.length) + CHAPTERS.length) % CHAPTERS.length
       if (target === prev) return prev
+      setPrevIndex(prev)
       if (forcedDir) {
         setDirection(forcedDir)
       } else {
@@ -230,6 +232,8 @@ export default function Hero({ theme = 'dark' }) {
     ? bg.cloudinary.replace('/upload/', '/upload/f_auto,q_auto:best,w_1920/')
     : null
   const textAnimClass = direction === 'prev' ? 'lp-slide-text-prev' : 'lp-slide-text-next'
+  const textExitClass = direction === 'prev' ? 'lp-slide-exit-prev' : 'lp-slide-exit-next'
+  const prevChapter = prevIndex !== null ? CHAPTERS[prevIndex] : null
   const progressPaused = isRailHovered || !inViewport || reducedMotion
   const activeAccentColor = toneColors[activeChapter.tone]
 
@@ -401,23 +405,38 @@ export default function Hero({ theme = 'dark' }) {
         })}
       </svg>
 
-      {/* Top Diagonal Anchor — Fixed Eyebrow & Masked Slide Headline */}
+      {/* Top Diagonal Anchor — Fixed Eyebrow & Cross-Sliding Masked Headline */}
       <div className="lp-poster-top relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 pt-28 sm:pt-32 lg:pt-36 pointer-events-none">
-        <p className="font-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-[var(--lp-brand)] mb-4">
+        <p className="font-mono text-sm sm:text-base font-semibold uppercase tracking-[0.22em] text-[var(--lp-brand)] mb-4">
           Career Operating Environment
         </p>
-        <div className="overflow-hidden pb-1 -mb-1">
+        <div className="grid overflow-hidden pt-1 pb-[0.14em] -mt-1 -mb-[0.14em]">
+          {prevChapter && !reducedMotion && (
+            <span
+              key={`title-exit-${prevChapter.id}-${cycleKey}`}
+              aria-hidden="true"
+              className={`col-start-1 row-start-1 lp-poster-title text-[var(--lp-ink)] uppercase ${textExitClass}`}
+            >
+              {prevChapter.title}
+            </span>
+          )}
           <h1
-            key={`title-${activeChapter.id}`}
+            key={`title-${activeChapter.id}-${cycleKey}`}
             aria-live="polite"
-            className={`lp-poster-title text-[var(--lp-ink)] uppercase ${textAnimClass}`}
+            onAnimationEnd={(e) => {
+              if (e.target === e.currentTarget && prevIndex !== null) {
+                setPrevIndex(null)
+              }
+            }}
+            className={`col-start-1 row-start-1 lp-poster-title text-[var(--lp-ink)] uppercase ${cycleKey > 0 && !reducedMotion ? textAnimClass : ''
+              }`}
           >
             {activeChapter.title}
           </h1>
         </div>
       </div>
 
-      {/* Bottom Diagonal Anchor — Static CTA Left, Masked Accent Right, Minimal Chapter Rail */}
+      {/* Bottom Diagonal Anchor — Static CTA Left, Cross-Sliding Italic Gradient Right, Minimal Chapter Rail */}
       <div className="lp-poster-bottom relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 pb-6 sm:pb-8 flex flex-col gap-7 pointer-events-none">
         <div className="flex flex-col-reverse lg:flex-row lg:items-end justify-between gap-8 lg:gap-10">
           {/* Bottom-Left: Anchored Start free CTA (never shifts across slides) */}
@@ -430,11 +449,21 @@ export default function Hero({ theme = 'dark' }) {
             </Link>
           </div>
 
-          {/* Bottom-Right: Masked Monumental Gradient Serif Focal Lockup */}
-          <div className="lg:text-right overflow-hidden py-2 pr-4 -my-2 -mr-4">
+          {/* Bottom-Right: Cross-Sliding Monumental Gradient Serif with full descender clearance */}
+          <div className="grid lg:text-right overflow-hidden pt-3 pb-6 pr-6 -mt-3 -mb-4 -mr-6">
+            {prevChapter && !reducedMotion && (
+              <span
+                key={`accent-exit-${prevChapter.id}-${cycleKey}`}
+                aria-hidden="true"
+                className={`col-start-1 row-start-1 lp-poster-title-accent block ${textExitClass}`}
+              >
+                {prevChapter.accent}
+              </span>
+            )}
             <span
-              key={`accent-${activeChapter.id}`}
-              className={`lp-poster-title-accent block ${textAnimClass}`}
+              key={`accent-${activeChapter.id}-${cycleKey}`}
+              className={`col-start-1 row-start-1 lp-poster-title-accent block ${cycleKey > 0 && !reducedMotion ? textAnimClass : ''
+                }`}
             >
               {activeChapter.accent}
             </span>
@@ -475,13 +504,12 @@ export default function Hero({ theme = 'dark' }) {
                     <span
                       key={isActive ? `fill-${chapter.id}-${cycleKey}` : `idle-${chapter.id}`}
                       onAnimationEnd={isActive && !reducedMotion ? () => goToChapter(activeIndex + 1, 'next') : undefined}
-                      className={`lp-chapter-fill ${
-                        isActive
-                          ? `is-active ${progressPaused ? 'is-paused' : ''}`
-                          : isComplete
+                      className={`lp-chapter-fill ${isActive
+                        ? `is-active ${progressPaused ? 'is-paused' : ''}`
+                        : isComplete
                           ? 'is-complete'
                           : ''
-                      }`}
+                        }`}
                       style={{
                         background: isActive || isComplete ? toneColors[chapter.tone] : undefined,
                       }}
