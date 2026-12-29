@@ -41,6 +41,7 @@ export default function Footer() {
             </p>
             <ul className="space-y-2.5">
               <li><Link to="/career-strategist" className="text-[var(--lp-ink-secondary)] hover:text-[var(--lp-brand)] transition-colors">Strategist</Link></li>
+              <li><Link to="/network" className="text-[var(--lp-ink-secondary)] hover:text-[var(--lp-brand)] transition-colors">Network</Link></li>
               <li><Link to="/profile" className="text-[var(--lp-ink-secondary)] hover:text-[var(--lp-brand)] transition-colors">Profile</Link></li>
               <li><Link to="/docs" className="text-[var(--lp-ink-secondary)] hover:text-[var(--lp-brand)] transition-colors">Documentation</Link></li>
             </ul>

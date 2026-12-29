@@ -26,8 +26,12 @@ export default function CreateApplicationCTA() {
   }
 
   return (
-    <section className="lp-reveal py-24 lg:py-32 border-t border-[var(--lp-line)] relative">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+    <section
+      id="get-started"
+      className="lp-reveal lp-cta-section relative py-24 lg:py-32 border-t border-[var(--lp-line)] overflow-hidden"
+    >
+      <div aria-hidden="true" className="lp-cta-glow pointer-events-none absolute inset-0" />
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         {/* Left: Direct Editorial Prompt */}
         <div className="lg:col-span-6 space-y-6">
           <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[var(--lp-brand)]">
@@ -63,7 +67,7 @@ export default function CreateApplicationCTA() {
         <div className="lg:col-span-6">
           <form
             onSubmit={handleSubmit}
-            className="lp-instrument-panel w-full max-w-lg lg:ml-auto rounded-2xl p-6 sm:p-8 space-y-5"
+            className="lp-bento-tile w-full max-w-lg lg:ml-auto p-6 sm:p-8 space-y-5"
           >
             <div className="pb-4 border-b border-[var(--lp-line)]">
               <h3 className="font-display text-lg font-semibold text-[var(--lp-ink)]">

@@ -4,9 +4,9 @@ import BrandLogo from '../shared/BrandLogo'
 import ThemeToggleButton from '../shared/ThemeToggleButton'
 
 const NAV_LINKS = [
-  { label: 'Pipeline', href: '#pipeline', external: false },
-  { label: 'Search', href: '#discovery', external: false },
-  { label: 'Workspace', href: '#workflow', external: false },
+  { label: 'Workspace', href: '#workspace', external: false },
+  { label: 'Features', href: '#features', external: false },
+  { label: 'Architecture', href: '#architecture', external: false },
   { label: 'Docs', href: '/docs', external: true },
 ]
 
