@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useMemo, useRef } from "react"
+import { useOutletContext } from "react-router-dom"
 import KanbanColumn from "../../components/dashboard_page/KanbanColumn"
 import JobDetailModal from "../../components/shared/JobDetailModal"
 import Input from "../../components/shared/Input"
 import Select from "../../components/shared/Select"
 import Button from "../../components/shared/Button"
-import ThemeToggleButton from "../../components/shared/ThemeToggleButton"
+import DashboardGreeting from "../../components/dashboard_page/DashboardGreeting"
 import DashboardInsightsSection from "../../components/dashboard_page/DashboardInsightsSection"
 import DashboardMetricStrip from "../../components/dashboard_page/DashboardMetricStrip"
 import NextBestActionCard from "../../components/dashboard_page/NextBestActionCard"
@@ -18,6 +19,7 @@ import { getApiUrl } from "../../utils/config"
 import { STATUS_ORDER } from "../../constants/jobStatus"
 
 const Dashboard = () => {
+  const outletContext = useOutletContext()
   const { jobs: initialJobs, isLoading, error } = useJobs()
   const [jobsList, setJobsList] = useState(initialJobs || [])
   const [selectedJob, setSelectedJob] = useState(null)
@@ -180,9 +182,12 @@ const Dashboard = () => {
 
   return (
     <>
-      <main className="flex-1 overflow-y-auto custom-scrollbar px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-10 flex flex-col min-w-0">
+      <main className="flex-1 overflow-y-auto custom-scrollbar px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-8 flex flex-col min-w-0">
+        {/* Subtle Time-Aware Greeting Bar */}
+        <DashboardGreeting user={outletContext?.userData} />
+
         {/* Dashboard Header Section */}
-        <header className="flex items-start justify-between gap-4 mb-10 shrink-0">
+        <header className="flex items-start justify-between gap-4 mb-9 shrink-0">
           <div>
             <span className="font-mono text-[13px] uppercase tracking-widest text-ink-secondary block mb-1.5">
               Workspace / Dashboard
@@ -202,7 +207,6 @@ const Dashboard = () => {
               </span>
             </p>
           </div>
-          <ThemeToggleButton className="hidden md:inline-flex" />
         </header>
 
         {/* Compact Stage Progression Filter Strip */}

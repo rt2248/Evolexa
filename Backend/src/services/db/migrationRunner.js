@@ -125,6 +125,16 @@ const DEFAULT_MIGRATION_MANIFEST = [
             (await tableExists(client, "ai_career_goals")) &&
             (await tableExists(client, "ai_career_goal_milestones")),
     },
+    {
+        filename: "job_ingestion.sql",
+        transactional: true,
+        isAlreadyApplied: async (client) =>
+            (await tableExists(client, "job_sources")) &&
+            (await columnExists(client, "job_listings", "source_key")) &&
+            (await columnExists(client, "job_listings", "external_id")) &&
+            (await columnExists(client, "job_listings", "dedup_hash")) &&
+            (await columnExists(client, "job_listings", "is_active")),
+    },
 ];
 
 const discoverMigrations = ({

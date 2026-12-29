@@ -1,14 +1,18 @@
 const pool = require("../../configs/db");
 
-const getListings = async (filters) => {
+const getListings = async (filters = {}) => {
     const {
         search, type, workMode, experienceLevel, location,
-        salaryMin, salaryMax, postedWithin, tags,
+        salaryMin, salaryMax, postedWithin, tags, includeInactive,
     } = filters;
 
     const conditions = [];
     const values = [];
     let paramIndex = 1;
+
+    if (!includeInactive) {
+        conditions.push("jl.is_active = TRUE");
+    }
 
     if (search) {
         conditions.push(`(jl.title ILIKE $${paramIndex} OR jl.company ILIKE $${paramIndex})`);
@@ -74,9 +78,11 @@ const getListings = async (filters) => {
 
     const query = `
         SELECT
-            jl.id, jl.title, jl.company, jl.location, jl.job_type, jl.work_mode, jl.experience_level,
+            jl.id, jl.title, jl.company, jl.location, jl.raw_location, jl.department,
+            jl.job_type, jl.work_mode, jl.experience_level,
             jl.compensation_min, jl.compensation_max, jl.compensation_period, jl.compensation_currency,
-            jl.posted_date, jl.description, jl.requirements, jl.link, jl.created_at,
+            jl.posted_date, jl.description, jl.requirements, jl.link,
+            jl.source, jl.source_url, jl.is_active, jl.created_at,
             COALESCE(ARRAY_AGG(DISTINCT t.name) FILTER (WHERE t.name IS NOT NULL), '{}') AS tags
         FROM job_listings jl
         LEFT JOIN listing_tags lt ON lt.listing_id = jl.id
@@ -90,13 +96,20 @@ const getListings = async (filters) => {
 
 const getDistinctLocations = async () => {
     const result = await pool.query(
-        "SELECT DISTINCT location FROM job_listings ORDER BY location ASC"
+        "SELECT DISTINCT location FROM job_listings WHERE is_active = TRUE ORDER BY location ASC"
     );
     return result.rows.map((row) => row.location);
 };
 
 const getDistinctTags = async () => {
-    const result = await pool.query("SELECT DISTINCT name FROM tags ORDER BY name ASC");
+    const result = await pool.query(
+        `SELECT DISTINCT t.name
+         FROM tags t
+         JOIN listing_tags lt ON lt.tag_id = t.id
+         JOIN job_listings jl ON jl.id = lt.listing_id
+         WHERE jl.is_active = TRUE
+         ORDER BY t.name ASC`
+    );
     return result.rows.map((row) => row.name);
 };
 

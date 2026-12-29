@@ -62,12 +62,45 @@ export default function AuthLayout() {
             </span>
           </div>
           <div className="mt-8 text-ink-secondary text-base xl:text-lg leading-relaxed max-w-md">
-            Turns job-hunt chaos into something that looks actually manageable.
+            A calm workspace for your applications, interviews, and next steps.
           </div>
         </div>
-        <div className="text-ink-secondary text-sm">
-          <p className="font-semibold text-ink mb-1">Trusted by job seekers applying to</p>
-          <p className="font-mono text-xs text-ink-secondary">Google · Stripe · Vercel · Meta</p>
+        <div className="border-t border-border-subtle pt-5 flex flex-col gap-3">
+          <Link
+            to="/docs"
+            className="max-w-fit font-display font-semibold text-sm text-ink hover:text-brand transition-colors focus-visible:outline-none focus-visible:underline"
+          >
+            Documentation
+          </Link>
+          <nav
+            aria-label="Documentation links"
+            className="grid grid-cols-2 gap-x-6 gap-y-2 font-mono text-[13px] text-ink-secondary"
+          >
+            <Link
+              to="/docs/getting-started"
+              className="max-w-fit hover:text-brand transition-colors focus-visible:outline-none focus-visible:underline"
+            >
+              Quick Start
+            </Link>
+            <Link
+              to="/docs/job-search/matching-engine"
+              className="max-w-fit hover:text-brand transition-colors focus-visible:outline-none focus-visible:underline"
+            >
+              Match Scoring
+            </Link>
+            <Link
+              to="/docs/career-strategist/privacy-and-consent"
+              className="max-w-fit hover:text-brand transition-colors focus-visible:outline-none focus-visible:underline"
+            >
+              Privacy &amp; Consent
+            </Link>
+            <Link
+              to="/docs/profile-and-security/resume-and-security"
+              className="max-w-fit hover:text-brand transition-colors focus-visible:outline-none focus-visible:underline"
+            >
+              Account Security
+            </Link>
+          </nav>
         </div>
       </aside>
 

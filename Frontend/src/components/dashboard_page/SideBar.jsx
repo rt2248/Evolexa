@@ -36,6 +36,8 @@ const SideBar = ({
     onClose,
     onExpand,
     onCollapse,
+    userData: userDataProp,
+    isLoadingUser: isLoadingUserProp,
 }) => {
     const navigate = useNavigate()
     const location = useLocation()
@@ -43,9 +45,12 @@ const SideBar = ({
     const enterTimerRef = useRef(null)
     const leaveTimerRef = useRef(null)
 
-    // User profile state & expandable popover menu state
-    const [userData, setUserData] = useState(null)
-    const [isLoadingUser, setIsLoadingUser] = useState(true)
+    // Use parent-provided user profile when available; otherwise fetch locally
+    const hasProvidedUser = userDataProp !== undefined
+    const [localUserData, setLocalUserData] = useState(null)
+    const [localIsLoadingUser, setLocalIsLoadingUser] = useState(!hasProvidedUser)
+    const userData = hasProvidedUser ? userDataProp : localUserData
+    const isLoadingUser = isLoadingUserProp !== undefined ? isLoadingUserProp : localIsLoadingUser
     const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false)
     const profileMenuRef = useRef(null)
     const profileButtonRef = useRef(null)
@@ -166,36 +171,38 @@ const SideBar = ({
         return () => observer.disconnect()
     }, [activeIndex])
 
-    // Fetch authenticated profile details for avatar & display identity
+    // Fetch authenticated profile details only when not supplied by parent layout
     useEffect(() => {
+        if (hasProvidedUser) return
+
         const fetchUserData = async () => {
             const token = localStorage.getItem("token")
             if (!token) {
-                setIsLoadingUser(false)
+                setLocalIsLoadingUser(false)
                 return
             }
 
             try {
-                setIsLoadingUser(true)
+                setLocalIsLoadingUser(true)
                 const res = await fetch(getApiUrl("/api/profile/me"), {
                     headers: { Authorization: `Bearer ${token}` },
                 })
                 if (res.ok) {
                     const data = await res.json()
-                    setUserData(data.profile)
+                    setLocalUserData(data.profile)
                 } else {
                     const authRes = await fetch(getApiUrl("/api/auth/me"), {
                         headers: { Authorization: `Bearer ${token}` },
                     })
                     if (authRes.ok) {
                         const authData = await authRes.json()
-                        setUserData(authData.user)
+                        setLocalUserData(authData.user)
                     }
                 }
             } catch (err) {
                 console.error("Failed to fetch user data for sidebar:", err)
             } finally {
-                setIsLoadingUser(false)
+                setLocalIsLoadingUser(false)
             }
         }
 
@@ -203,12 +210,12 @@ const SideBar = ({
 
         const handleProfileUpdate = (e) => {
             if (e.detail) {
-                setUserData((prev) => ({ ...prev, ...e.detail }))
+                setLocalUserData((prev) => ({ ...prev, ...e.detail }))
             }
         }
         window.addEventListener("profile:updated", handleProfileUpdate)
         return () => window.removeEventListener("profile:updated", handleProfileUpdate)
-    }, [])
+    }, [hasProvidedUser])
 
     // Outside click & Escape listeners for the profile popover menu
     useEffect(() => {

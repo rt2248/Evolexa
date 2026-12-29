@@ -10,7 +10,8 @@
     "test:ai": "node --test \"test/ai/*.test.js\"",
     "test:schema": "node src/scripts/testAiAdmissionSchemaSuite.js",
     "db:migrate": "node src/scripts/migrateAll.js",
-    "db:verify": "node src/scripts/testAiAdmissionSchemaSuite.js && node --test test/ai/aiConversationPersistence.test.js"
+    "db:verify": "node src/scripts/testAiAdmissionSchemaSuite.js && node --test test/ai/aiConversationPersistence.test.js",
+    "sync:jobs": "node src/scripts/syncJobs.js"
   },
   "keywords": [],
   "author": "",

@@ -1,0 +1,64 @@
+name: Sync Live ATS Jobs
+
+on:
+  schedule:
+    # Runs every 6 hours at minute 17 UTC (avoids top-of-hour runner spikes)
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: "Optional provider filter (greenhouse, lever, ashby)"
+        required: false
+        default: ""
+      source:
+        description: "Optional company slug filter (e.g. stripe, linear, cred)"
+        required: false
+        default: ""
+
+concurrency:
+  group: sync-jobs
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Backend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: Backend/package-lock.json
+
+      - name: Install backend dependencies
+        run: npm ci --omit=dev
+
+      - name: Run database migrations
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NODE_ENV: production
+        run: npm run db:migrate
+
+      - name: Sync ATS job listings
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NODE_ENV: production
+          PROVIDER_FILTER: ${{ inputs.provider }}
+          SOURCE_FILTER: ${{ inputs.source }}
+        run: |
+          ARGS=()
+          if [ -n "$PROVIDER_FILTER" ]; then
+            ARGS+=("--provider=$PROVIDER_FILTER")
+          fi
+          if [ -n "$SOURCE_FILTER" ]; then
+            ARGS+=("--source=$SOURCE_FILTER")
+          fi
+          node src/scripts/syncJobs.js "${ARGS[@]}"
