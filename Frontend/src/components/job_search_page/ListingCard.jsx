@@ -53,13 +53,29 @@ function ListingCard({
                 )}>
                     {listing.title}
                 </h3>
-                <p className="text-muted text-sm sm:text-base font-sans mt-1.5 flex items-center gap-2 flex-wrap">
+                <p className="text-muted text-sm sm:text-base font-sans mt-1.5 flex items-center gap-x-2 gap-y-1 flex-wrap">
                     <span className="text-ink-secondary font-medium">{listing.company}</span>
-                    {listing.location && <span>· {listing.location}</span>}
-                    <span className="text-border-primary/80" aria-hidden="true">·</span>
-                    <JobTypeBadge jobType={listing.jobType || listing.employmentType} />
-                    <span className="text-border-primary/80" aria-hidden="true">·</span>
-                    <WorkModeBadge workMode={listing.workMode} />
+                    {listing.location && (
+                        <span
+                            className="inline-flex items-center gap-2 min-w-0 max-w-full"
+                            title={listing.location}
+                        >
+                            <span className="text-border-primary/80" aria-hidden="true">·</span>
+                            <span className="truncate max-w-[240px] sm:max-w-[280px]">{listing.location}</span>
+                        </span>
+                    )}
+                    {(listing.jobType || listing.employmentType) && (
+                        <>
+                            <span className="text-border-primary/80" aria-hidden="true">·</span>
+                            <JobTypeBadge jobType={listing.jobType || listing.employmentType} />
+                        </>
+                    )}
+                    {listing.workMode && (
+                        <>
+                            <span className="text-border-primary/80" aria-hidden="true">·</span>
+                            <WorkModeBadge workMode={listing.workMode} />
+                        </>
+                    )}
                 </p>
             </div>
 

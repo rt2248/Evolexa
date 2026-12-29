@@ -7,7 +7,6 @@ import networknodeIcon from "../../assets/icons/navigation/network-node.svg"
 import searchIcon from "../../assets/icons/actions/search.svg"
 import insightsIcon from "../../assets/icons/analytics/insights.svg"
 import careerStrategistIcon from "../../assets/icons/navigation/career-strategist.svg"
-import docsIcon from "../../assets/icons/navigation/docs.svg"
 import SidebarProfilePopover from "./SidebarProfilePopover"
 import UserAvatar from "../shared/UserAvatar"
 import { getApiUrl } from "../../utils/config"
@@ -20,7 +19,6 @@ const navItems = [
     { title: "Insights", icon: insightsIcon, link: "/insights" },
     { title: "Career Strategist", icon: careerStrategistIcon, link: "/career-strategist" },
     { title: "Network", icon: networknodeIcon, link: "/network" },
-    { title: "Docs", icon: docsIcon, link: "/docs" },
 ]
 
 const getInitials = (user) => {
@@ -378,6 +376,14 @@ const SideBar = ({
         }
     }
 
+    const handleOpenDocs = () => {
+        setIsProfileMenuOpen(false)
+        navigate("/docs")
+        if (typeof window !== "undefined" && window.innerWidth < 768) {
+            if (onClose) onClose()
+        }
+    }
+
     const fullName = userData
         ? [userData.firstName, userData.middleName, userData.lastName].filter(Boolean).join(" ") || userData.username || "Evolexa User"
         : "Evolexa User"
@@ -623,6 +629,7 @@ const SideBar = ({
                             currentPath={location.pathname}
                             currentTab={currentTab}
                             onSelectTab={handleProfileSelectTab}
+                            onOpenDocs={handleOpenDocs}
                         />
                     )}
 

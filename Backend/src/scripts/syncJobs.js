@@ -13,6 +13,8 @@ const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, "../../.env") });
 
 const pool = require("../configs/db");
+const { isRedisConfigured, connectRedis, closeRedis } = require("../configs/redis");
+const { defaultCacheService } = require("../services/cache/cacheService");
 const { seedDefaultSources, runJobSync } = require("../services/jobs/ingestion/syncRunner");
 
 function parseArgs(argv = process.argv.slice(2)) {
@@ -74,6 +76,15 @@ async function main() {
             `inactivated=${summary.inactivated}`
         );
 
+        if (isRedisConfigured() && (summary.inserted + summary.updated + summary.inactivated) > 0) {
+            const redisClient = await connectRedis();
+            if (redisClient) {
+                await defaultCacheService.invalidatePrefix("listings:");
+                await defaultCacheService.invalidatePrefix("recommendations:");
+                console.log("[JOB-SYNC] Invalidated cached listings and recommendations in Redis.");
+            }
+        }
+
         if (summary.sourcesSucceeded === 0 && summary.sourcesFailed > 0) {
             process.exitCode = 1;
         }
@@ -81,6 +92,7 @@ async function main() {
         console.error("[JOB-SYNC] Fatal sync error:", err.message || err);
         process.exitCode = 1;
     } finally {
+        await closeRedis();
         await pool.end();
     }
 }

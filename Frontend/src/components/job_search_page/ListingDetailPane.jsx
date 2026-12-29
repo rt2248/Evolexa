@@ -88,11 +88,24 @@ export default function ListingDetailPane({ listing, onBack, className }) {
 
                     <p className="text-muted text-sm sm:text-base font-sans mt-2 flex items-center gap-2 flex-wrap">
                         <span className="text-ink font-semibold">{listing.company}</span>
-                        {listing.location && <span>· {listing.location}</span>}
-                        <span className="text-border-primary/80" aria-hidden="true">·</span>
-                        <JobTypeBadge jobType={listing.jobType || listing.employmentType} />
-                        <span className="text-border-primary/80" aria-hidden="true">·</span>
-                        <WorkModeBadge workMode={listing.workMode} />
+                        {listing.location && (
+                            <>
+                                <span className="text-border-primary/80" aria-hidden="true">·</span>
+                                <span>{listing.location}</span>
+                            </>
+                        )}
+                        {(listing.jobType || listing.employmentType) && (
+                            <>
+                                <span className="text-border-primary/80" aria-hidden="true">·</span>
+                                <JobTypeBadge jobType={listing.jobType || listing.employmentType} />
+                            </>
+                        )}
+                        {listing.workMode && (
+                            <>
+                                <span className="text-border-primary/80" aria-hidden="true">·</span>
+                                <WorkModeBadge workMode={listing.workMode} />
+                            </>
+                        )}
                         {listing.experienceLevel && (
                             <>
                                 <span className="text-border-primary/80" aria-hidden="true">·</span>

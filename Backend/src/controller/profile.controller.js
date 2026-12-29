@@ -6,6 +6,7 @@ const {
     getProfileByUsername,
     updateProfileByUserId,
 } = require("../models/files/profile.model");
+const { defaultCacheService, cacheKeys } = require("../services/cache/cacheService");
 const {
     detectImageSignature,
     generateAvatarFilename,
@@ -379,6 +380,8 @@ const updateMyProfile = async (req, res) => {
         if (!updatedProfile) {
             return res.status(404).json({ message: "User not found" });
         }
+
+        await defaultCacheService.del(cacheKeys.recommendationsForUser(userId));
 
         res.status(200).json({
             message: "Profile updated successfully",

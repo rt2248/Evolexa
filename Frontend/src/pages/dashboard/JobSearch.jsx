@@ -28,6 +28,51 @@ function ListingCardSkeleton() {
     );
 }
 
+const BUCKET_INITIAL_LIMIT = 10;
+const BUCKET_EXPAND_STEP = 20;
+const ONBOARDING_INITIAL_LIMIT = 15;
+
+const INITIAL_VISIBLE_COUNTS = {
+    excellent: BUCKET_INITIAL_LIMIT,
+    good: BUCKET_INITIAL_LIMIT,
+    potential: BUCKET_INITIAL_LIMIT,
+    onboarding: ONBOARDING_INITIAL_LIMIT,
+};
+
+function BucketShowMore({ shown, total, onShowMore, onShowAll }) {
+    if (total <= shown) return null;
+    const remaining = total - shown;
+    const nextChunk = Math.min(remaining, BUCKET_EXPAND_STEP);
+
+    return (
+        <div className="flex items-center justify-between gap-3 pt-2 mt-1 text-xs sm:text-sm">
+            <span className="font-mono text-xs text-ink-secondary">
+                Showing {shown} of {total}
+            </span>
+            <div className="flex items-center gap-2">
+                <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={onShowMore}
+                    className="px-3 py-1.5 text-xs"
+                >
+                    Show {nextChunk} more
+                </Button>
+                {remaining > nextChunk && (
+                    <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={onShowAll}
+                        className="px-2.5 py-1.5 text-xs text-ink-secondary hover:text-ink"
+                    >
+                        Show all
+                    </Button>
+                )}
+            </div>
+        </div>
+    );
+}
+
 const JobSearch = () => {
     const navigate = useNavigate();
 
@@ -39,6 +84,16 @@ const JobSearch = () => {
 
     // Mobile detail overlay toggle (< 1024px)
     const [isMobileDetailOpen, setIsMobileDetailOpen] = useState(false);
+
+    // Progressive per-bucket visible limits for the For You feed
+    const [visibleCounts, setVisibleCounts] = useState(INITIAL_VISIBLE_COUNTS);
+
+    const expandBucket = (bucket, total, showAll = false) => {
+        setVisibleCounts((prev) => ({
+            ...prev,
+            [bucket]: showAll ? total : Math.min(prev[bucket] + BUCKET_EXPAND_STEP, total),
+        }));
+    };
 
     // Personalized Recommendations State (For You)
     const {
@@ -185,7 +240,10 @@ const JobSearch = () => {
                     <Button
                         variant="ghost"
                         size="sm"
-                        onClick={() => refetchRec()}
+                        onClick={() => {
+                            setVisibleCounts(INITIAL_VISIBLE_COUNTS);
+                            refetchRec();
+                        }}
                         className="text-xs text-ink-secondary hover:text-ink h-7 px-2.5"
                     >
                         Refresh Matches
@@ -263,7 +321,7 @@ const JobSearch = () => {
 
                                     {/* Unscored Catalog Listings for Onboarding */}
                                     <div className="flex flex-col gap-3">
-                                        {recommendations.onboarding?.map((listing) => (
+                                        {recommendations.onboarding?.slice(0, visibleCounts.onboarding).map((listing) => (
                                             <ListingCard
                                                 key={listing.id}
                                                 listing={listing}
@@ -272,6 +330,12 @@ const JobSearch = () => {
                                                 showMatch={false}
                                             />
                                         ))}
+                                        <BucketShowMore
+                                            shown={Math.min(visibleCounts.onboarding, recommendations.onboarding?.length || 0)}
+                                            total={recommendations.onboarding?.length || 0}
+                                            onShowMore={() => expandBucket("onboarding", recommendations.onboarding?.length || 0)}
+                                            onShowAll={() => expandBucket("onboarding", recommendations.onboarding?.length || 0, true)}
+                                        />
                                     </div>
                                 </div>
                             )}
@@ -309,7 +373,7 @@ const JobSearch = () => {
                                                 subtitle="High evidence alignment across skills, seniority, and role"
                                             />
                                             <div className="flex flex-col gap-3 mt-2">
-                                                {recommendations.excellent.map((listing) => (
+                                                {recommendations.excellent.slice(0, visibleCounts.excellent).map((listing) => (
                                                     <ListingCard
                                                         key={listing.id}
                                                         listing={listing}
@@ -318,6 +382,12 @@ const JobSearch = () => {
                                                         showMatch={true}
                                                     />
                                                 ))}
+                                                <BucketShowMore
+                                                    shown={Math.min(visibleCounts.excellent, recommendations.excellent.length)}
+                                                    total={recommendations.excellent.length}
+                                                    onShowMore={() => expandBucket("excellent", recommendations.excellent.length)}
+                                                    onShowAll={() => expandBucket("excellent", recommendations.excellent.length, true)}
+                                                />
                                             </div>
                                         </section>
                                     )}
@@ -332,7 +402,7 @@ const JobSearch = () => {
                                                 subtitle="Strong alignment with transferable skills or adjacent seniority"
                                             />
                                             <div className="flex flex-col gap-3 mt-2">
-                                                {recommendations.good.map((listing) => (
+                                                {recommendations.good.slice(0, visibleCounts.good).map((listing) => (
                                                     <ListingCard
                                                         key={listing.id}
                                                         listing={listing}
@@ -341,6 +411,12 @@ const JobSearch = () => {
                                                         showMatch={true}
                                                     />
                                                 ))}
+                                                <BucketShowMore
+                                                    shown={Math.min(visibleCounts.good, recommendations.good.length)}
+                                                    total={recommendations.good.length}
+                                                    onShowMore={() => expandBucket("good", recommendations.good.length)}
+                                                    onShowAll={() => expandBucket("good", recommendations.good.length, true)}
+                                                />
                                             </div>
                                         </section>
                                     )}
@@ -355,7 +431,7 @@ const JobSearch = () => {
                                                 subtitle="Adjacent career tracks or partial evidence compatibility"
                                             />
                                             <div className="flex flex-col gap-3 mt-2">
-                                                {recommendations.potential.map((listing) => (
+                                                {recommendations.potential.slice(0, visibleCounts.potential).map((listing) => (
                                                     <ListingCard
                                                         key={listing.id}
                                                         listing={listing}
@@ -364,6 +440,12 @@ const JobSearch = () => {
                                                         showMatch={true}
                                                     />
                                                 ))}
+                                                <BucketShowMore
+                                                    shown={Math.min(visibleCounts.potential, recommendations.potential.length)}
+                                                    total={recommendations.potential.length}
+                                                    onShowMore={() => expandBucket("potential", recommendations.potential.length)}
+                                                    onShowAll={() => expandBucket("potential", recommendations.potential.length, true)}
+                                                />
                                             </div>
                                         </section>
                                     )}

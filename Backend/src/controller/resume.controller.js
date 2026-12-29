@@ -4,6 +4,7 @@ const {
     upsertResume,
     deleteResumeByUserId,
 } = require("../models/files/resume.model");
+const { defaultCacheService, cacheKeys } = require("../services/cache/cacheService");
 const {
     isValidPdfSignature,
     generateStorageFilename,
@@ -104,6 +105,8 @@ const uploadResume = async (req, res) => {
             await deleteFile(existingResume.storage_filename);
         }
 
+        await defaultCacheService.del(cacheKeys.recommendationsForUser(userId));
+
         res.status(200).json({
             message: existingResume ? "Resume replaced successfully" : "Resume uploaded successfully",
             resume: formatResume(savedRecord),
@@ -177,6 +180,8 @@ const deleteResume = async (req, res) => {
         if (deletedRecord.storage_filename) {
             await deleteFile(deletedRecord.storage_filename);
         }
+
+        await defaultCacheService.del(cacheKeys.recommendationsForUser(userId));
 
         res.status(200).json({ message: "Resume deleted successfully" });
     } catch (error) {

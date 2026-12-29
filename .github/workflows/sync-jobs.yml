@@ -50,6 +50,7 @@ jobs:
       - name: Sync ATS, remote & regional job listings
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          REDIS_URL: ${{ secrets.REDIS_URL }}
           HIMALAYAS_API_KEY: ${{ secrets.HIMALAYAS_API_KEY }}
           JOOBLE_API_KEY_IN: ${{ secrets.JOOBLE_API_KEY_IN }}
           JOOBLE_API_KEY_US: ${{ secrets.JOOBLE_API_KEY_US }}

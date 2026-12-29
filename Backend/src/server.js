@@ -3,6 +3,7 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const pool = require("./configs/db");
+const { connectRedis, closeRedis, isRedisConfigured } = require("./configs/redis");
 const { runSchemaMigrations } = require("./services/db/migrationRunner");
 
 // Unit 4, 7, 9 & 10 AI Infrastructure
@@ -32,6 +33,11 @@ const { createCareerStrategyController } = require("./controller/careerStrategy.
 const { createCareerWorkflowRouter, createCareerGoalsRouter } = require("./routes/careerStrategy.routes");
 
 const app = express();
+
+// Trust single reverse proxy (Render) in production so rate limiters resolve real client IPs
+if (process.env.NODE_ENV === "production") {
+  app.set("trust proxy", 1);
+}
 
 // Core middleware
 app.use(cors());
@@ -210,6 +216,16 @@ async function startServer(options = {}) {
     return null;
   }
 
+  // Step 1.2: Optional Redis Connection (non-fatal — degrades gracefully to in-memory)
+  if (isRedisConfigured()) {
+    const redisClient = await connectRedis();
+    if (redisClient) {
+      console.log("[STARTUP] Redis connected for unified caching and rate limiting.");
+    } else {
+      console.warn("[STARTUP_WARN] Redis configured but unreachable; continuing with in-memory fallback.");
+    }
+  }
+
   // Step 1.5: Automatic Tracked Schema Migrations (enabled on CLI start unless AUTO_MIGRATE=false)
   if (options.autoMigrate === true || typeof options.runMigrationsFn === "function") {
     try {
@@ -317,5 +333,6 @@ module.exports = {
   settlementCoordinator,
   admissionController,
   durableDispatchCommitService,
-  careerChatService
+  careerChatService,
+  closeRedis
 };

@@ -9,11 +9,24 @@
 
 const defaultListingsModel = require("../models/files/listings.model");
 const defaultProfileModel = require("../models/files/profile.model");
+const { defaultCacheService, cacheKeys } = require("../services/cache/cacheService");
 const {
   scoreListing,
   calculateCandidateEvidence,
   TIERS,
 } = require("../utils/jobMatchingEngine");
+
+const CACHE_TTL = Object.freeze({
+  LISTINGS_SECONDS: 180,        // 3 minutes
+  FACETS_SECONDS: 1800,         // 30 minutes
+  RECOMMENDATIONS_SECONDS: 300, // 5 minutes
+});
+
+function setCacheHeader(res, status) {
+  if (typeof res?.set === "function") {
+    res.set("X-Cache", status);
+  }
+}
 
 /**
  * Deterministic tie-breaker comparator for recommendation buckets:
@@ -53,6 +66,7 @@ function sortRecommendations(a, b) {
 function createListingsController({
   listingsModel = defaultListingsModel,
   profileModel = defaultProfileModel,
+  cacheService = null,
 } = {}) {
   /**
    * GET /api/listings
@@ -87,6 +101,19 @@ function createListingsController({
       };
 
       const usePagination = page !== undefined || limit !== undefined;
+      const catalogCacheKey = cacheKeys.listingsCatalog(
+        filters,
+        usePagination ? { page, limit } : {}
+      );
+
+      if (cacheService) {
+        const cachedPayload = await cacheService.get(catalogCacheKey);
+        if (cachedPayload) {
+          setCacheHeader(res, "HIT");
+          return res.status(200).json(cachedPayload);
+        }
+      }
+
       let rawListings;
       let pagination = null;
 
@@ -128,11 +155,17 @@ function createListingsController({
         tags: listing.tags,
       }));
 
-      res.status(200).json({
+      const payload = {
         message: "Listings fetched successfully",
         listings: formattedListings,
         ...(pagination ? { pagination } : {}),
-      });
+      };
+
+      if (cacheService) {
+        await cacheService.set(catalogCacheKey, payload, CACHE_TTL.LISTINGS_SECONDS);
+      }
+      setCacheHeader(res, "MISS");
+      res.status(200).json(payload);
     } catch (error) {
       console.error("[ListingsController] Error fetching job listings:", error.message || error);
       res.status(500).json({ message: "Server error" });
@@ -145,8 +178,22 @@ function createListingsController({
    */
   async function getLocations(req, res) {
     try {
+      const key = cacheKeys.listingsLocations();
+      if (cacheService) {
+        const cached = await cacheService.get(key);
+        if (cached) {
+          setCacheHeader(res, "HIT");
+          return res.status(200).json(cached);
+        }
+      }
+
       const locations = await listingsModel.getDistinctLocations();
-      res.status(200).json({ locations });
+      const payload = { locations };
+      if (cacheService) {
+        await cacheService.set(key, payload, CACHE_TTL.FACETS_SECONDS);
+      }
+      setCacheHeader(res, "MISS");
+      res.status(200).json(payload);
     } catch (error) {
       console.error("[ListingsController] Error fetching locations:", error.message || error);
       res.status(500).json({ message: "Server error" });
@@ -159,8 +206,22 @@ function createListingsController({
    */
   async function getTags(req, res) {
     try {
+      const key = cacheKeys.listingsTags();
+      if (cacheService) {
+        const cached = await cacheService.get(key);
+        if (cached) {
+          setCacheHeader(res, "HIT");
+          return res.status(200).json(cached);
+        }
+      }
+
       const tags = await listingsModel.getDistinctTags();
-      res.status(200).json({ tags });
+      const payload = { tags };
+      if (cacheService) {
+        await cacheService.set(key, payload, CACHE_TTL.FACETS_SECONDS);
+      }
+      setCacheHeader(res, "MISS");
+      res.status(200).json(payload);
     } catch (error) {
       console.error("[ListingsController] Error fetching tags:", error.message || error);
       res.status(500).json({ message: "Server error" });
@@ -179,6 +240,15 @@ function createListingsController({
       const userId = req.user?.userId;
       if (!userId) {
         return res.status(401).json({ message: "Authentication required" });
+      }
+
+      const recCacheKey = cacheKeys.recommendationsForUser(userId);
+      if (cacheService) {
+        const cached = await cacheService.get(recCacheKey);
+        if (cached) {
+          setCacheHeader(res, "HIT");
+          return res.status(200).json(cached);
+        }
       }
 
       // 2. Fetch candidate profile and catalog listings concurrently (avoid N+1)
@@ -232,7 +302,7 @@ function createListingsController({
             tier: TIERS.ONBOARDING_BASELINE,
           }));
 
-        return res.status(200).json({
+        const onboardingPayload = {
           success: true,
           profileState: "ONBOARDING_BASELINE",
           candidateEvidenceCoverage: 0,
@@ -256,7 +326,13 @@ function createListingsController({
             candidateDimensions: [],
             message: "Add skills, work experience, or a professional headline to unlock personalized recommendations.",
           },
-        });
+        };
+
+        if (cacheService) {
+          await cacheService.set(recCacheKey, onboardingPayload, CACHE_TTL.RECOMMENDATIONS_SECONDS);
+        }
+        setCacheHeader(res, "MISS");
+        return res.status(200).json(onboardingPayload);
       }
 
       // 5. Evaluate Candidate Profile Against All Available Listings
@@ -318,7 +394,7 @@ function createListingsController({
       const totalRecommended =
         buckets.excellent.length + buckets.good.length + buckets.potential.length;
 
-      return res.status(200).json({
+      const evaluatedPayload = {
         success: true,
         profileState: "EVALUATED",
         candidateEvidenceCoverage: candidateEvidence.candidateCoverage,
@@ -339,7 +415,13 @@ function createListingsController({
           evaluatedListingsCount: formattedListings.length,
           candidateDimensions: candidateEvidence.dimensions,
         },
-      });
+      };
+
+      if (cacheService) {
+        await cacheService.set(recCacheKey, evaluatedPayload, CACHE_TTL.RECOMMENDATIONS_SECONDS);
+      }
+      setCacheHeader(res, "MISS");
+      return res.status(200).json(evaluatedPayload);
     } catch (error) {
       console.error("[ListingsController] Error generating recommendations:", error.message || error);
       res.status(500).json({ message: "Server error" });
@@ -357,7 +439,7 @@ function createListingsController({
 let _defaultController = null;
 function getDefaultController() {
   if (!_defaultController) {
-    _defaultController = createListingsController();
+    _defaultController = createListingsController({ cacheService: defaultCacheService });
   }
   return _defaultController;
 }
