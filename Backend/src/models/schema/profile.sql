@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS user_profiles (
     github_url TEXT DEFAULT NULL,
     linkedin_url TEXT DEFAULT NULL,
     twitter_url TEXT DEFAULT NULL,
+    custom_links JSONB NOT NULL DEFAULT '[]'::jsonb,
     skills JSONB NOT NULL DEFAULT '[]'::jsonb,
     experience JSONB NOT NULL DEFAULT '[]'::jsonb,
     is_public_profile BOOLEAN NOT NULL DEFAULT FALSE,

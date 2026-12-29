@@ -83,7 +83,12 @@ export const PROFILE_COMPLETENESS_CATEGORIES = [
       }
       const social = user?.socialLinks;
       if (social && typeof social === "object") {
-        return Boolean(social.portfolio || social.github || social.linkedin || social.twitter);
+        if (social.portfolio || social.github || social.linkedin || social.twitter) {
+          return true;
+        }
+      }
+      if (Array.isArray(user?.customLinks) && user.customLinks.some((u) => typeof u === "string" && u.trim())) {
+        return true;
       }
       return false;
     },

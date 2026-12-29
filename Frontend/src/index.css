@@ -2035,6 +2035,25 @@ html[data-profile-dir="backward"]::view-transition-new(profile-panel) {
   animation: auth-card-backward 400ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
+@keyframes avatar-edit-click {
+  0% {
+    transform: scale(0.84) rotate(-6deg);
+  }
+  45% {
+    transform: scale(1.16) rotate(8deg);
+  }
+  75% {
+    transform: scale(0.97) rotate(-2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-avatar-edit-click {
+  animation: avatar-edit-click 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-route-enter,
   .animate-workspace-enter,
@@ -2042,7 +2061,8 @@ html[data-profile-dir="backward"]::view-transition-new(profile-panel) {
   .animate-docs-toc-enter,
   .auth-card-enter-fresh,
   .auth-card-enter-forward,
-  .auth-card-enter-backward {
+  .auth-card-enter-backward,
+  .animate-avatar-edit-click {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

@@ -55,6 +55,7 @@ const ALLOWED_UPDATE_FIELDS = new Set([
     "linkedinUrl",
     "twitterUrl",
     "socialLinks",
+    "customLinks",
     "skills",
     "experience",
     "isPublicProfile",
@@ -242,6 +243,21 @@ const validateProfilePayload = (body) => {
                 if (typeof val !== "string" || val.length > 500 || !isValidHttpUrl(val)) {
                     return `Social link '${key}' must be a valid http or https URL up to 500 characters with a valid hostname`;
                 }
+            }
+        }
+    }
+
+    // Validate customLinks array (additional arbitrary http/https URLs)
+    if (body.customLinks !== undefined && body.customLinks !== null) {
+        if (!Array.isArray(body.customLinks)) {
+            return "customLinks must be an array of URL strings";
+        }
+        if (body.customLinks.length > 20) {
+            return "A maximum of 20 additional links are supported";
+        }
+        for (const link of body.customLinks) {
+            if (typeof link !== "string" || link.length > 500 || (link.trim() !== "" && !isValidHttpUrl(link.trim()))) {
+                return "Each custom link must be a valid http or https URL up to 500 characters with a valid hostname";
             }
         }
     }
@@ -652,6 +668,10 @@ const getPublicProfile = async (req, res) => {
                     linkedin: profile.socialLinks.linkedin || undefined,
                     twitter: profile.socialLinks.twitter || undefined,
                 }
+                : undefined,
+            // Conditional Custom Links (additional arbitrary URLs)
+            customLinks: vis.socialLinks && Array.isArray(profile.customLinks) && profile.customLinks.length > 0
+                ? profile.customLinks
                 : undefined,
             // Conditional Skills
             skills: vis.skills && Array.isArray(profile.skills) ? profile.skills : [],

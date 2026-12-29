@@ -4,6 +4,47 @@ import { cn } from "../../utils/cn"
 import { useToast } from "../../hooks/useToast"
 import { getApiUrl } from "../../utils/config"
 
+const KNOWN_HOST_LABELS = [
+  { match: "github.com", label: "GITHUB" },
+  { match: "linkedin.com", label: "LINKEDIN" },
+  { match: "twitter.com", label: "X" },
+  { match: "x.com", label: "X" },
+  { match: "gitlab.com", label: "GITLAB" },
+  { match: "bitbucket.org", label: "BITBUCKET" },
+  { match: "leetcode.com", label: "LEETCODE" },
+  { match: "codeforces.com", label: "CODEFORCES" },
+  { match: "kaggle.com", label: "KAGGLE" },
+  { match: "medium.com", label: "MEDIUM" },
+  { match: "dev.to", label: "DEV.TO" },
+  { match: "behance.net", label: "BEHANCE" },
+  { match: "dribbble.com", label: "DRIBBBLE" },
+  { match: "youtube.com", label: "YOUTUBE" },
+  { match: "youtu.be", label: "YOUTUBE" },
+  { match: "stackoverflow.com", label: "STACKOVERFLOW" },
+]
+
+function getSafeHttpUrl(raw) {
+  if (!raw || typeof raw !== "string") return null
+  try {
+    const parsed = new URL(raw.trim())
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+      return parsed
+    }
+    return null
+  } catch {
+    return null
+  }
+}
+
+function getLinkLabel(parsedUrl) {
+  const host = parsedUrl.hostname.toLowerCase().replace(/^www\./, "")
+  const known = KNOWN_HOST_LABELS.find(
+    (entry) => host === entry.match || host.endsWith(`.${entry.match}`)
+  )
+  if (known) return known.label
+  return host.toUpperCase() || "LINK"
+}
+
 const DeveloperSnapshotCard = ({ profileData, onNavigateToEdit }) => {
   const toast = useToast()
   const [copiedLink, setCopiedLink] = useState(false)
@@ -11,12 +52,25 @@ const DeveloperSnapshotCard = ({ profileData, onNavigateToEdit }) => {
   const hasSkills = Array.isArray(profileData?.skills) && profileData.skills.length > 0
   const hasExperience = Array.isArray(profileData?.experience) && profileData.experience.length > 0
   const socialLinks = profileData?.socialLinks || {}
-  const hasLinks = Boolean(
-    socialLinks.portfolio ||
-    socialLinks.github ||
-    socialLinks.linkedin ||
-    socialLinks.twitter
-  )
+  const customLinks = Array.isArray(profileData?.customLinks) ? profileData.customLinks : []
+  const allLinks = [
+    socialLinks.portfolio,
+    socialLinks.github,
+    socialLinks.linkedin,
+    socialLinks.twitter,
+    ...customLinks,
+  ]
+    .map((raw) => {
+      const parsed = getSafeHttpUrl(raw)
+      if (!parsed) return null
+      return {
+        url: parsed.href,
+        label: getLinkLabel(parsed),
+      }
+    })
+    .filter(Boolean)
+    .filter((entry, idx, arr) => arr.findIndex((other) => other.url === entry.url) === idx)
+  const hasLinks = allLinks.length > 0
 
   const publicUrl = profileData?.username
     ? getApiUrl(`/api/profile/${profileData.username}`)
@@ -200,70 +254,23 @@ const DeveloperSnapshotCard = ({ profileData, onNavigateToEdit }) => {
 
         {hasLinks ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            {socialLinks.portfolio && (
+            {allLinks.map((item) => (
               <a
-                href={socialLinks.portfolio}
+                key={item.url}
+                href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 rounded-lg bg-surface-secondary/50 border border-border-subtle flex items-center justify-between text-xs sm:text-sm text-ink hover:border-cyan/50 hover:bg-surface-secondary transition-colors group"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="text-cyan font-bold font-mono text-xs">PORTFOLIO</span>
-                  <span className="truncate text-muted group-hover:text-ink font-sans">{socialLinks.portfolio}</span>
+                  <span className="text-cyan font-bold font-mono text-xs shrink-0">{item.label}</span>
+                  <span className="truncate text-muted group-hover:text-ink font-sans">{item.url}</span>
                 </div>
                 <svg className="w-3.5 h-3.5 text-muted group-hover:text-cyan shrink-0 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>
               </a>
-            )}
-            {socialLinks.github && (
-              <a
-                href={socialLinks.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-lg bg-surface-secondary/50 border border-border-subtle flex items-center justify-between text-xs sm:text-sm text-ink hover:border-cyan/50 hover:bg-surface-secondary transition-colors group"
-              >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="text-cyan font-bold font-mono text-xs">GITHUB</span>
-                  <span className="truncate text-muted group-hover:text-ink font-sans">{socialLinks.github}</span>
-                </div>
-                <svg className="w-3.5 h-3.5 text-muted group-hover:text-cyan shrink-0 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              </a>
-            )}
-            {socialLinks.linkedin && (
-              <a
-                href={socialLinks.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-lg bg-surface-secondary/50 border border-border-subtle flex items-center justify-between text-xs sm:text-sm text-ink hover:border-cyan/50 hover:bg-surface-secondary transition-colors group"
-              >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="text-cyan font-bold font-mono text-xs">LINKEDIN</span>
-                  <span className="truncate text-muted group-hover:text-ink font-sans">{socialLinks.linkedin}</span>
-                </div>
-                <svg className="w-3.5 h-3.5 text-muted group-hover:text-cyan shrink-0 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              </a>
-            )}
-            {socialLinks.twitter && (
-              <a
-                href={socialLinks.twitter}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-lg bg-surface-secondary/50 border border-border-subtle flex items-center justify-between text-xs sm:text-sm text-ink hover:border-cyan/50 hover:bg-surface-secondary transition-colors group"
-              >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="text-cyan font-bold font-mono text-xs">TWITTER</span>
-                  <span className="truncate text-muted group-hover:text-ink font-sans">{socialLinks.twitter}</span>
-                </div>
-                <svg className="w-3.5 h-3.5 text-muted group-hover:text-cyan shrink-0 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              </a>
-            )}
+            ))}
           </div>
         ) : (
           <p className="text-sm text-muted italic font-sans">

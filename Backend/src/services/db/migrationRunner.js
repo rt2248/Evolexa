@@ -87,6 +87,12 @@ const DEFAULT_MIGRATION_MANIFEST = [
         isAlreadyApplied: async (client) => tableExists(client, "user_profiles"),
     },
     {
+        filename: "profile_custom_links.sql",
+        transactional: true,
+        isAlreadyApplied: async (client) =>
+            columnExists(client, "user_profiles", "custom_links"),
+    },
+    {
         filename: "resume.sql",
         transactional: true,
         isAlreadyApplied: async (client) => tableExists(client, "user_resumes"),

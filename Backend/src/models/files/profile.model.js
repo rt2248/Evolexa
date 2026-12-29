@@ -47,6 +47,7 @@ const formatProfileRow = (row) => {
             linkedin: row.linkedin_url || "",
             twitter: row.twitter_url || "",
         },
+        customLinks: Array.isArray(row.custom_links) ? row.custom_links : [],
         skills: Array.isArray(row.skills) ? row.skills : [],
         experience: Array.isArray(row.experience) ? row.experience : [],
         isPublicProfile: Boolean(row.is_public_profile),
@@ -82,6 +83,7 @@ const getProfileByUserId = async (userId) => {
             p.github_url,
             p.linkedin_url,
             p.twitter_url,
+            COALESCE(p.custom_links, '[]'::jsonb) AS custom_links,
             COALESCE(p.skills, '[]'::jsonb) AS skills,
             COALESCE(p.experience, '[]'::jsonb) AS experience,
             COALESCE(p.is_public_profile, false) AS is_public_profile,
@@ -124,6 +126,7 @@ const getProfileByUsername = async (username) => {
             p.github_url,
             p.linkedin_url,
             p.twitter_url,
+            COALESCE(p.custom_links, '[]'::jsonb) AS custom_links,
             COALESCE(p.skills, '[]'::jsonb) AS skills,
             COALESCE(p.experience, '[]'::jsonb) AS experience,
             COALESCE(p.is_public_profile, false) AS is_public_profile,
@@ -218,6 +221,15 @@ const updateProfileByUserId = async (userId, updatePayload) => {
         if (updatePayload.linkedinUrl !== undefined) linkedinUrl = updatePayload.linkedinUrl;
         if (updatePayload.twitterUrl !== undefined) twitterUrl = updatePayload.twitterUrl;
 
+        // Clean & sanitize custom links (additional URLs beyond the 4 default slots)
+        const customLinks = updatePayload.customLinks !== undefined
+            ? JSON.stringify(
+                updatePayload.customLinks
+                    .map((u) => (typeof u === "string" ? u.trim() : ""))
+                    .filter(Boolean)
+            )
+            : JSON.stringify(Array.isArray(current.custom_links) ? current.custom_links : []);
+
         // Clean & sanitize skills
         const skills = updatePayload.skills !== undefined
             ? JSON.stringify(updatePayload.skills.map((s) => (typeof s === "string" ? s.trim() : s)))
@@ -262,12 +274,13 @@ const updateProfileByUserId = async (userId, updatePayload) => {
                 github_url,
                 linkedin_url,
                 twitter_url,
+                custom_links,
                 skills,
                 experience,
                 is_public_profile,
                 visibility_settings,
                 updated_at
-            ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::jsonb, $11::jsonb, $12, $13::jsonb, CURRENT_TIMESTAMP)
+            ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::jsonb, $11::jsonb, $12::jsonb, $13, $14::jsonb, CURRENT_TIMESTAMP)
             ON CONFLICT (user_id)
             DO UPDATE SET
                 headline = EXCLUDED.headline,
@@ -278,6 +291,7 @@ const updateProfileByUserId = async (userId, updatePayload) => {
                 github_url = EXCLUDED.github_url,
                 linkedin_url = EXCLUDED.linkedin_url,
                 twitter_url = EXCLUDED.twitter_url,
+                custom_links = EXCLUDED.custom_links,
                 skills = EXCLUDED.skills,
                 experience = EXCLUDED.experience,
                 is_public_profile = EXCLUDED.is_public_profile,
@@ -296,6 +310,7 @@ const updateProfileByUserId = async (userId, updatePayload) => {
             githubUrl || null,
             linkedinUrl || null,
             twitterUrl || null,
+            customLinks,
             skills,
             experience,
             isPublicProfile,

@@ -7,6 +7,17 @@ import { cn } from "../../utils/cn";
  * edge speedlines, subtle ambient halo surge, impact ripple, specular sheen,
  * and pass-through wave on skipped tabs).
  */
+function getTabGeometry(el, track) {
+  if (!el || !track) return { left: 0, width: 0 };
+  const elRect = el.getBoundingClientRect();
+  const trackRect = track.getBoundingClientRect();
+  const scaleX = track.offsetWidth > 0 ? trackRect.width / track.offsetWidth : 1;
+  return {
+    left: (elRect.left - trackRect.left) / scaleX - track.clientLeft + track.scrollLeft,
+    width: elRect.width / scaleX,
+  };
+}
+
 export default function SlidingTabs({
   value,
   onChange,
@@ -39,17 +50,18 @@ export default function SlidingTabs({
     }
 
     const el = tabRefs.current[activeIndex];
-    if (!el) return;
+    const track = trackRef.current;
+    if (!el || !track) return;
 
-    const toLeft = el.offsetLeft;
-    const toWidth = el.offsetWidth;
+    const { left: toLeft, width: toWidth } = getTabGeometry(el, track);
     const prevIndex = prevIndexRef.current;
     prevIndexRef.current = activeIndex;
 
     if (prevIndex !== -1 && prevIndex !== activeIndex) {
       const prevEl = tabRefs.current[prevIndex];
-      let fromLeft = prevEl ? prevEl.offsetLeft : toLeft;
-      let fromWidth = prevEl ? prevEl.offsetWidth : toWidth;
+      const prevGeom = prevEl ? getTabGeometry(prevEl, track) : { left: toLeft, width: toWidth };
+      let fromLeft = prevGeom.left;
+      let fromWidth = prevGeom.width;
 
       // Rapid mid-flight switches launch from the pill's live rendered position
       if (pillRef.current && typeof window !== "undefined") {
@@ -116,15 +128,17 @@ export default function SlidingTabs({
     if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(() => {
       const currentEl = tabRefs.current[activeIndex];
-      if (!currentEl) return;
+      const currentTrack = trackRef.current;
+      if (!currentEl || !currentTrack) return;
+      const { left, width } = getTabGeometry(currentEl, currentTrack);
       setIndicator((prev) => {
-        if (prev.left === currentEl.offsetLeft && prev.width === currentEl.offsetWidth) {
+        if (Math.abs(prev.left - left) < 0.05 && Math.abs(prev.width - width) < 0.05) {
           return prev;
         }
         return {
           ...prev,
-          left: currentEl.offsetLeft,
-          width: currentEl.offsetWidth,
+          left,
+          width,
           blitz: null,
         };
       });
@@ -297,7 +311,7 @@ export default function SlidingTabs({
                 isPassed && "golden-tab-pass"
               )}
             >
-              <span className="inline-grid">
+              <span className="inline-grid justify-items-center">
                 <span
                   aria-hidden="true"
                   className="col-start-1 row-start-1 font-semibold invisible pointer-events-none select-none"

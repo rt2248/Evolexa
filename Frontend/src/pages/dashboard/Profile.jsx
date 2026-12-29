@@ -96,10 +96,14 @@ const Profile = () => {
 
   const measureNavIndicator = useCallback((tabId, shouldAnimate) => {
     const btn = tabButtonRefs.current[tabId]
-    if (!btn) return null
+    const track = navTrackRef.current
+    if (!btn || !track) return null
+    const btnRect = btn.getBoundingClientRect()
+    const trackRect = track.getBoundingClientRect()
+    const scaleX = track.offsetWidth > 0 ? trackRect.width / track.offsetWidth : 1
     return {
-      left: btn.offsetLeft,
-      width: btn.offsetWidth,
+      left: (btnRect.left - trackRect.left) / scaleX - track.clientLeft + track.scrollLeft,
+      width: btnRect.width / scaleX,
       ready: true,
       animate: shouldAnimate,
     }
@@ -564,7 +568,7 @@ const Profile = () => {
           {/* Profile Horizontal Navbar — Open Hairline Track + Sliding Solar Underline */}
           <nav
             ref={navTrackRef}
-            className="shrink-0 relative flex items-center gap-6 sm:gap-9 w-full border-b border-border-subtle/80 overflow-x-auto overflow-y-hidden scrollbar-rail flex-nowrap"
+            className="shrink-0 relative flex items-center gap-1 sm:gap-2 w-full border-b border-border-subtle/80 overflow-x-auto overflow-y-hidden scrollbar-rail flex-nowrap"
             role="tablist"
             aria-label="Profile navigation sections"
           >
@@ -599,7 +603,7 @@ const Profile = () => {
                   type="button"
                   onClick={() => handleTabChange(item.id)}
                   className={cn(
-                    "group relative z-10 flex items-center gap-2 pb-3.5 pt-2 whitespace-nowrap text-left transition-colors duration-200 outline-none cursor-pointer select-none",
+                    "group relative z-10 flex items-center justify-center gap-2 px-2.5 sm:px-3.5 pb-3.5 pt-2 whitespace-nowrap text-center transition-colors duration-200 outline-none cursor-pointer select-none",
                     "focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:rounded-md",
                     "after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-ink/25 after:origin-center after:scale-x-0 after:transition-transform after:duration-200",
                     !isActive && "hover:after:scale-x-100",
@@ -619,7 +623,7 @@ const Profile = () => {
                     {item.icon}
                   </span>
 
-                  <span className="inline-grid text-sm sm:text-base tracking-tight">
+                  <span className="inline-grid justify-items-center text-sm sm:text-base tracking-tight">
                     <span className="col-start-1 row-start-1 font-semibold invisible pointer-events-none select-none" aria-hidden="true">
                       {item.label}
                     </span>
@@ -690,7 +694,7 @@ const Profile = () => {
               aria-labelledby="profile-tab-edit"
               aria-hidden={activeTab !== "edit"}
               className={cn(
-                "w-full profile-tab-panel lg:h-full lg:overflow-y-auto custom-scrollbar lg:pr-2 lg:pb-8",
+                "w-full profile-tab-panel lg:h-full",
                 activeTab === "edit"
                   ? (useFallbackSlide
                       ? (slideDirection === "forward"
@@ -703,6 +707,7 @@ const Profile = () => {
               <EditProfileTab
                 key={editFormResetKey}
                 initialData={userData}
+                isActive={activeTab === "edit"}
                 onSaveProfile={handleSaveProfile}
                 onCancelEdits={handleCancelEdits}
                 isSaving={isSavingProfile}
