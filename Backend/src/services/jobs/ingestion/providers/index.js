@@ -1,11 +1,17 @@
 const { fetchGreenhouseJobs } = require("./greenhouse");
 const { fetchLeverJobs } = require("./lever");
 const { fetchAshbyJobs } = require("./ashby");
+const { fetchHimalayasJobs } = require("./himalayas");
+const { fetchRemotiveJobs } = require("./remotive");
+const { fetchArbeitnowJobs } = require("./arbeitnow");
 
 const PROVIDER_ADAPTERS = Object.freeze({
     greenhouse: fetchGreenhouseJobs,
     lever: fetchLeverJobs,
     ashby: fetchAshbyJobs,
+    himalayas: fetchHimalayasJobs,
+    remotive: fetchRemotiveJobs,
+    arbeitnow: fetchArbeitnowJobs,
 });
 
 function getProviderAdapter(provider) {

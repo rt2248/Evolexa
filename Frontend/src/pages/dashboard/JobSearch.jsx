@@ -57,6 +57,8 @@ const JobSearch = () => {
         updateFilter,
         clearFilters,
         listings: catalogListings,
+        pagination: catalogPagination,
+        setPage: setCatalogPage,
         isLoading: isCatalogLoading,
         error: catalogError,
     } = useJobListings();
@@ -115,6 +117,8 @@ const JobSearch = () => {
         setIsMobileDetailOpen(true);
     };
 
+    const catalogTotal = catalogPagination?.total ?? catalogListings.length;
+
     const tabItems = [
         {
             value: "for-you",
@@ -122,7 +126,7 @@ const JobSearch = () => {
         },
         {
             value: "jobs",
-            label: `Jobs${catalogListings.length > 0 ? ` (${catalogListings.length})` : ""}`,
+            label: `Jobs${catalogTotal > 0 ? ` (${catalogTotal})` : ""}`,
         },
     ];
 
@@ -425,6 +429,35 @@ const JobSearch = () => {
                                             showMatch={false}
                                         />
                                     ))}
+
+                                    {catalogPagination?.totalPages > 1 && (
+                                        <nav
+                                            aria-label="Job listings pagination"
+                                            className="flex items-center justify-between gap-3 pt-3 mt-1 border-t border-border-subtle text-sm"
+                                        >
+                                            <Button
+                                                variant="secondary"
+                                                size="sm"
+                                                disabled={catalogPagination.page <= 1}
+                                                onClick={() => setCatalogPage((p) => Math.max(p - 1, 1))}
+                                                className="px-3.5 py-1.5 text-xs sm:text-sm"
+                                            >
+                                                Previous
+                                            </Button>
+                                            <span className="font-mono text-xs text-ink-secondary">
+                                                Page {catalogPagination.page} of {catalogPagination.totalPages}
+                                            </span>
+                                            <Button
+                                                variant="secondary"
+                                                size="sm"
+                                                disabled={!catalogPagination.hasMore}
+                                                onClick={() => setCatalogPage((p) => p + 1)}
+                                                className="px-3.5 py-1.5 text-xs sm:text-sm"
+                                            >
+                                                Next
+                                            </Button>
+                                        </nav>
+                                    )}
                                 </div>
                             )}
                         </>

@@ -62,6 +62,11 @@ const DEFAULT_JOB_SOURCES = Object.freeze([
     { provider: "ashby", sourceKey: "sentry", displayName: "Sentry" },
     { provider: "ashby", sourceKey: "modal", displayName: "Modal" },
     { provider: "ashby", sourceKey: "ashby", displayName: "Ashby" },
+
+    // Free Remote & Global Tech Boards (Attribution required in UI)
+    { provider: "himalayas", sourceKey: "global", displayName: "Himalayas" },
+    { provider: "remotive", sourceKey: "software-dev", displayName: "Remotive (Software Dev)" },
+    { provider: "arbeitnow", sourceKey: "global", displayName: "Arbeitnow" },
 ]);
 
 module.exports = {

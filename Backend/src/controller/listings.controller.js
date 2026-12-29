@@ -70,6 +70,8 @@ function createListingsController({
         salaryMax,
         postedWithin,
         tags,
+        page,
+        limit,
       } = req.query;
 
       const filters = {
@@ -84,13 +86,31 @@ function createListingsController({
         tags: tags ? tags.split(",").map((t) => t.trim()).filter(Boolean) : undefined,
       };
 
-      const listings = await listingsModel.getListings(filters);
+      const usePagination = page !== undefined || limit !== undefined;
+      let rawListings;
+      let pagination = null;
 
-      const formattedListings = listings.map((listing) => ({
+      if (usePagination && typeof listingsModel.getListingsPage === "function") {
+        const result = await listingsModel.getListingsPage(filters, { page, limit });
+        rawListings = result.rows;
+        pagination = {
+          page: result.page,
+          limit: result.limit,
+          total: result.total,
+          totalPages: result.totalPages,
+          hasMore: result.hasMore,
+        };
+      } else {
+        rawListings = await listingsModel.getListings(filters);
+      }
+
+      const formattedListings = rawListings.map((listing) => ({
         id: listing.id,
         title: listing.title,
         company: listing.company,
         location: listing.location,
+        rawLocation: listing.raw_location || null,
+        department: listing.department || null,
         jobType: listing.job_type,
         workMode: listing.work_mode,
         experienceLevel: listing.experience_level,
@@ -102,6 +122,8 @@ function createListingsController({
         description: listing.description,
         requirements: listing.requirements,
         link: listing.link,
+        source: listing.source || null,
+        sourceUrl: listing.source_url || null,
         createdAt: listing.created_at,
         tags: listing.tags,
       }));
@@ -109,6 +131,7 @@ function createListingsController({
       res.status(200).json({
         message: "Listings fetched successfully",
         listings: formattedListings,
+        ...(pagination ? { pagination } : {}),
       });
     } catch (error) {
       console.error("[ListingsController] Error fetching job listings:", error.message || error);
@@ -186,6 +209,10 @@ function createListingsController({
         requirements: listing.requirements,
         tags: listing.tags,
         link: listing.link,
+        source: listing.source || null,
+        sourceUrl: listing.source_url || null,
+        rawLocation: listing.raw_location || null,
+        department: listing.department || null,
         createdAt: listing.created_at,
       }));
 

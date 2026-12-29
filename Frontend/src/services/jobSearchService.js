@@ -14,11 +14,13 @@ const buildQueryString = (filters) => {
     if (filters.salaryMax) params.set("salaryMax", filters.salaryMax);
     if (filters.postedWithin) params.set("postedWithin", filters.postedWithin);
     if (filters.tags && filters.tags.length > 0) params.set("tags", filters.tags.join(","));
+    if (filters.page) params.set("page", String(filters.page));
+    if (filters.limit) params.set("limit", String(filters.limit));
 
     return params.toString();
 };
 
-export const getListings = async (filters = {}) => {
+export const getListingsPage = async (filters = {}) => {
     const token = localStorage.getItem("token");
     const queryString = buildQueryString(filters);
     const url = queryString ? `${BASE_URL}?${queryString}` : BASE_URL;
@@ -33,7 +35,21 @@ export const getListings = async (filters = {}) => {
         throw new Error(result.message || "Failed to fetch listings");
     }
 
-    return result.listings;
+    return {
+        listings: result.listings || [],
+        pagination: result.pagination || {
+            page: filters.page || 1,
+            limit: filters.limit || (result.listings?.length || 0),
+            total: result.listings?.length || 0,
+            totalPages: 1,
+            hasMore: false,
+        },
+    };
+};
+
+export const getListings = async (filters = {}) => {
+    const data = await getListingsPage(filters);
+    return data.listings;
 };
 
 export const getTags = async () => {

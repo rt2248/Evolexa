@@ -14,6 +14,23 @@ import { formatCompensation } from "../../utils/formatCompensation";
 import arrowBack from "../../assets/icons/navigation/arrow-back.svg";
 import { cn } from "../../utils/cn";
 
+const SOURCE_LABELS = {
+    greenhouse: "Greenhouse",
+    lever: "Lever",
+    ashby: "Ashby",
+    himalayas: "Himalayas",
+    remotive: "Remotive",
+    arbeitnow: "Arbeitnow",
+    jooble: "Jooble",
+    adzuna: "Adzuna",
+};
+
+function getSourceLabel(source) {
+    if (!source || typeof source !== "string") return null;
+    const key = source.trim().toLowerCase();
+    return SOURCE_LABELS[key] || (key ? key.charAt(0).toUpperCase() + key.slice(1) : null);
+}
+
 export default function ListingDetailPane({ listing, onBack, className }) {
     const { isTracked, getJobId, addToTracker, isInFlight } = useTrackListing();
     const navigate = useNavigate();
@@ -83,6 +100,23 @@ export default function ListingDetailPane({ listing, onBack, className }) {
                             </>
                         )}
                     </p>
+                    {getSourceLabel(listing.source) && (
+                        <p className="mt-2 font-mono text-xs text-ink-secondary">
+                            Source:{" "}
+                            {listing.sourceUrl ? (
+                                <a
+                                    href={listing.sourceUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-ink hover:text-brand underline underline-offset-2 transition-colors"
+                                >
+                                    {getSourceLabel(listing.source)}
+                                </a>
+                            ) : (
+                                <span className="text-ink">{getSourceLabel(listing.source)}</span>
+                            )}
+                        </p>
+                    )}
                 </div>
 
                 {/* Match Compatibility Breakdown (For You View) */}
