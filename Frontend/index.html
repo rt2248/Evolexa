@@ -6,6 +6,49 @@
     <title>Evolexa — Intelligent Career Navigation &amp; Job Tracking System</title>
     <meta name="description" content="Evolexa replaces chaotic spreadsheets with stage-enforced Kanban pipelines, indexed engineering roles, and linked resume document management." />
     <meta name="theme-color" content="#07090d" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="64x64"
+      media="(prefers-color-scheme: light)"
+      href="https://res.cloudinary.com/sfgdruev/image/upload/w_64,h_64,c_fit,f_png/v1798036905/evolexa-logo-black.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="64x64"
+      media="(prefers-color-scheme: dark)"
+      href="https://res.cloudinary.com/sfgdruev/image/upload/w_64,h_64,c_fit,f_png/v1798036906/evolexa-logo-white.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="https://res.cloudinary.com/sfgdruev/image/upload/w_180,h_180,c_fit,f_png/v1798036906/evolexa-logo-white.png"
+    />
+    <script>
+      (function () {
+        var lightHref = "https://res.cloudinary.com/sfgdruev/image/upload/w_64,h_64,c_fit,f_png/v1798036905/evolexa-logo-black.png";
+        var darkHref = "https://res.cloudinary.com/sfgdruev/image/upload/w_64,h_64,c_fit,f_png/v1798036906/evolexa-logo-white.png";
+        if (!window.matchMedia) return;
+        var mq = window.matchMedia("(prefers-color-scheme: dark)");
+        function applyFavicon(isDark) {
+          var existing = document.querySelectorAll('link[rel="icon"]');
+          existing.forEach(function (el) { el.remove(); });
+          var link = document.createElement("link");
+          link.rel = "icon";
+          link.type = "image/png";
+          link.sizes = "64x64";
+          link.href = isDark ? darkHref : lightHref;
+          document.head.appendChild(link);
+        }
+        applyFavicon(mq.matches);
+        if (mq.addEventListener) {
+          mq.addEventListener("change", function (e) { applyFavicon(e.matches); });
+        } else if (mq.addListener) {
+          mq.addListener(function (e) { applyFavicon(e.matches); });
+        }
+      })();
+    </script>
   </head>
   <body class="bg-[#07090d] text-white">
     <div id="root"></div>
