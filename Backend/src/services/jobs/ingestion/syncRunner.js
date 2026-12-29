@@ -106,6 +106,7 @@ async function runJobSync({
         seeded: seededCount,
         sourcesTotal: sources.length,
         sourcesSucceeded: 0,
+        sourcesSkipped: 0,
         sourcesFailed: 0,
         received: 0,
         filteredNonTech: 0,
@@ -128,6 +129,12 @@ async function runJobSync({
         const label = `${source.provider}:${source.sourceKey}`;
         try {
             const fetched = await fetchJobsForSource(source, fetchOptions);
+            if (fetched?.skipped) {
+                summary.sourcesSkipped++;
+                summary.results.push({ label, status: "skipped", reason: fetched.reason || "Skipped" });
+                logger.log(`[JOB-SYNC] ${label} SKIPPED — ${fetched.reason || "not configured"}`);
+                return;
+            }
             const stats = await repository.reconcileBatch({
                 source: source.provider,
                 sourceKey: source.sourceKey,

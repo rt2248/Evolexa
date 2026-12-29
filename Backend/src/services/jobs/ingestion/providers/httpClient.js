@@ -44,8 +44,49 @@ async function fetchJson(
     }
 }
 
+async function postJson(
+    url,
+    body,
+    { fetchImpl = globalThis.fetch, timeoutMs = DEFAULT_TIMEOUT_MS, headers = {} } = {}
+) {
+    if (typeof fetchImpl !== "function") {
+        throw new Error("Global fetch is unavailable; provide fetchImpl or use Node 18+");
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+    try {
+        const response = await fetchImpl(url, {
+            method: "POST",
+            headers: {
+                Accept: "application/json",
+                "Content-Type": "application/json",
+                "User-Agent": DEFAULT_USER_AGENT,
+                ...headers,
+            },
+            body: JSON.stringify(body ?? {}),
+            signal: controller.signal,
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status} posting to ${url}`);
+        }
+
+        return await response.json();
+    } catch (err) {
+        if (err && err.name === "AbortError") {
+            throw new Error(`Request timed out after ${timeoutMs}ms posting to ${url}`, { cause: err });
+        }
+        throw err;
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
 module.exports = {
     fetchJson,
+    postJson,
     DEFAULT_TIMEOUT_MS,
     DEFAULT_USER_AGENT,
 };

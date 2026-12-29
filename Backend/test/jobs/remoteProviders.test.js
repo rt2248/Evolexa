@@ -79,6 +79,12 @@ describe("remote job board adapters & catalog filtering", () => {
             currency: "EUR",
             period: "yearly",
         });
+        assert.deepEqual(parseRemotiveSalary("₹12L - ₹18L"), {
+            min: 1200000,
+            max: 1800000,
+            currency: "INR",
+            period: "yearly",
+        });
         assert.equal(parseRemotiveSalary("$45/hr"), null);
 
         const mock = mockFetchSequence([

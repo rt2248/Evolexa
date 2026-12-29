@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useMemo, useRef } from "react"
-import { useOutletContext } from "react-router-dom"
-import KanbanColumn from "../../components/dashboard_page/KanbanColumn"
+import React, { useState, useEffect, useMemo } from "react"
+import { useNavigate, useOutletContext } from "react-router-dom"
+import PipelineBoard, { PipelineBoardKeyHint } from "../../components/shared/PipelineBoard"
 import JobDetailModal from "../../components/shared/JobDetailModal"
 import Input from "../../components/shared/Input"
 import Select from "../../components/shared/Select"
@@ -13,19 +13,16 @@ import UpcomingDeadlinesCard from "../../components/dashboard_page/UpcomingDeadl
 import PipelineJourneyBar from "../../components/dashboard_page/PipelineJourneyBar"
 import Loader from "../../components/shared/Loader"
 import { useJobs } from "../../hooks/useJobs"
+import { useMoveJobStatus } from "../../hooks/useMoveJobStatus"
 import useInsights from "../../hooks/useInsights"
-import { useToast } from "../../hooks/useToast"
-import { getApiUrl } from "../../utils/config"
-import { STATUS_ORDER } from "../../constants/jobStatus"
 
 const Dashboard = () => {
+  const navigate = useNavigate()
   const outletContext = useOutletContext()
   const { jobs: initialJobs, isLoading, error } = useJobs()
   const [jobsList, setJobsList] = useState(initialJobs || [])
   const [selectedJob, setSelectedJob] = useState(null)
   const [selectedStage, setSelectedStage] = useState(null)
-  const boardScrollRef = useRef(null)
-  const toast = useToast()
 
   // Shared Insights summary hook for Next Best Action, Metrics Sparkline & Analytics Deck
   const insightsState = useInsights({
@@ -58,37 +55,6 @@ const Dashboard = () => {
     }
   }
 
-  // Smooth horizontal keyboard navigation when the Pipeline Board region is focused
-  const handleBoardKeyDown = (e) => {
-    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return
-    if (e.altKey || e.ctrlKey || e.metaKey) return
-
-    const target = e.target
-    if (
-      target !== e.currentTarget &&
-      target?.closest?.(
-        "input, textarea, select, button, a, summary, [role='button'], [role='menuitem'], [role='option'], [contenteditable='true']"
-      )
-    ) {
-      return
-    }
-
-    const container = boardScrollRef.current
-    if (!container || container.scrollWidth <= container.clientWidth) return
-
-    e.preventDefault()
-    const firstCol = container.firstElementChild
-    const step = firstCol ? firstCol.getBoundingClientRect().width + 20 : 340
-    const direction = e.key === "ArrowRight" ? 1 : -1
-
-    container.scrollBy({
-      left: direction * step,
-      behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches
-        ? "auto"
-        : "smooth",
-    })
-  }
-
   // Filter jobs dynamically by search query & job type
   const filteredJobs = useMemo(() => {
     return jobsList.filter((job) => {
@@ -103,14 +69,6 @@ const Dashboard = () => {
     })
   }, [jobsList, searchQuery, selectedType])
 
-  // Group filtered jobs by status column
-  const jobsByStatus = useMemo(() => {
-    return STATUS_ORDER.reduce((acc, status) => {
-      acc[status] = filteredJobs.filter((job) => job.status === status)
-      return acc
-    }, {})
-  }, [filteredJobs])
-
   // Calculate real summary metrics from current application data
   const metrics = useMemo(() => {
     const total = jobsList.length
@@ -121,64 +79,12 @@ const Dashboard = () => {
     return { total, active, interviews, offers }
   }, [jobsList])
 
-  // Interactive Drag & Drop status update handler with backend persistence
-  const handleDropCard = async (targetStatus, jobId) => {
-    if (!jobId || !targetStatus) return
-
-    const currentJob = jobsList.find((j) => String(j.id) === String(jobId))
-    if (!currentJob || currentJob.status === targetStatus) return
-
-    const previousJobs = [...jobsList]
-
-    // Optimistic update
-    setJobsList((prevJobs) =>
-      prevJobs.map((j) =>
-        String(j.id) === String(jobId)
-          ? {
-              ...j,
-              status: targetStatus,
-              appliedDate:
-                j.status === "saved" && targetStatus === "applied" && !j.appliedDate
-                  ? new Date().toISOString().split("T")[0]
-                  : j.appliedDate,
-            }
-          : j
-      )
-    )
-
-    const token = localStorage.getItem("token")
-    if (!token) return
-
-    try {
-      const response = await fetch(getApiUrl(`/api/jobs/${jobId}/status`), {
-        method: "PATCH",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ status: targetStatus }),
-      })
-
-      const data = await response.json()
-
-      if (!response.ok) {
-        setJobsList(previousJobs)
-        toast.error(data.message || "Failed to update application status")
-        return
-      }
-
-      if (data.job) {
-        setJobsList((prevJobs) =>
-          prevJobs.map((j) => (String(j.id) === String(jobId) ? { ...j, ...data.job } : j))
-        )
-      }
-      refetchInsights?.()
-    } catch (err) {
-      console.error("Error updating job status:", err)
-      setJobsList(previousJobs)
-      toast.error("Network error while updating status")
-    }
-  }
+  // Shared optimistic drag & drop status update handler with backend persistence
+  const handleDropCard = useMoveJobStatus({
+    jobs: jobsList,
+    setJobs: setJobsList,
+    onMoved: () => refetchInsights?.(),
+  })
 
   return (
     <>
@@ -189,9 +95,6 @@ const Dashboard = () => {
         {/* Dashboard Header Section */}
         <header className="flex items-start justify-between gap-4 mb-9 shrink-0">
           <div>
-            <span className="font-mono text-[13px] uppercase tracking-widest text-ink-secondary block mb-1.5">
-              Workspace / Dashboard
-            </span>
             <h1 className="font-display text-2xl sm:text-3xl text-ink font-bold tracking-tight">
               Application Pipeline
             </h1>
@@ -282,24 +185,26 @@ const Dashboard = () => {
               <span className="text-muted/60 text-sm hidden sm:inline" aria-hidden="true">
                 ·
               </span>
-              <span
-                className="inline-flex items-center gap-1.5 text-[13px] sm:text-sm font-sans text-ink-secondary"
-                aria-label="Use Left and Right Arrow keys to navigate stages"
-              >
-                <span className="inline-flex items-center gap-1" aria-hidden="true">
-                  <kbd className="inline-flex items-center justify-center w-[22px] h-[22px] rounded border border-border-subtle bg-surface-secondary text-ink">
-                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.1" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                    </svg>
-                  </kbd>
-                  <kbd className="inline-flex items-center justify-center w-[22px] h-[22px] rounded border border-border-subtle bg-surface-secondary text-ink">
-                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.1" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                  </kbd>
-                </span>
-                <span>Navigate stages</span>
+              <PipelineBoardKeyHint />
+              <span className="text-muted/60 text-sm hidden sm:inline" aria-hidden="true">
+                ·
               </span>
+              <button
+                type="button"
+                onClick={() =>
+                  navigate(
+                    selectedStage
+                      ? `/applications?view=board&stage=${selectedStage}`
+                      : "/applications?view=board"
+                  )
+                }
+                className="inline-flex items-center gap-1 text-[13px] sm:text-sm font-sans font-semibold text-brand hover:text-brand/80 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand/70 rounded whitespace-nowrap"
+              >
+                Open Board
+                <svg viewBox="0 0 16 16" className="w-3.5 h-3.5" fill="none" stroke="currentColor" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M6 4l4 4-4 4" />
+                </svg>
+              </button>
             </div>
 
             {/* Clean Inline Search & Filter Controls */}
@@ -387,26 +292,13 @@ const Dashboard = () => {
 
           {/* Kanban Board Area */}
           {!isLoading && !error && (
-            <div
-              ref={boardScrollRef}
-              tabIndex={0}
-              role="region"
-              aria-label="Pipeline Board stages, use Left and Right Arrow keys to navigate horizontally"
-              onKeyDown={handleBoardKeyDown}
-              className="flex gap-4 sm:gap-5 overflow-x-auto flex-1 pb-4 pipeline-board-scrollbar snap-x min-w-0 min-h-[480px] rounded-xl focus:outline-none focus-visible:ring-1 focus-visible:ring-brand/60"
-            >
-              {STATUS_ORDER.map((status) => (
-                <div key={status} className="snap-start shrink-0">
-                  <KanbanColumn
-                    status={status}
-                    jobs={jobsByStatus[status] || []}
-                    onCardClick={setSelectedJob}
-                    onDropCard={handleDropCard}
-                    isHighlighted={selectedStage === status}
-                  />
-                </div>
-              ))}
-            </div>
+            <PipelineBoard
+              jobs={filteredJobs}
+              onSelectJob={setSelectedJob}
+              onDropCard={handleDropCard}
+              selectedStage={selectedStage}
+              className="min-h-[480px]"
+            />
           )}
         </section>
       </main>

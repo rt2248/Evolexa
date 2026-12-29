@@ -18,12 +18,16 @@ function parseRemotiveSalary(rawSalary) {
     else if (/₹|\binr\b/i.test(text)) currency = "INR";
     else if (/\$|\busd\b/i.test(text)) currency = "USD";
 
-    const matches = Array.from(text.matchAll(/(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(k)?/gi));
+    // Support both Western (1,200,000) and Indian (20,00,000) comma grouping plus k/lakh suffixes
+    const matches = Array.from(text.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(k|lakhs?|l\b)?/gi));
     const amounts = matches
         .map((m) => {
             const base = Number(m[1].replace(/,/g, ""));
             if (!Number.isFinite(base) || base <= 0) return null;
-            return m[2] ? base * 1000 : base;
+            const suffix = (m[2] || "").toLowerCase();
+            if (suffix === "k") return base * 1000;
+            if (suffix === "l" || suffix === "lakh" || suffix === "lakhs") return base * 100000;
+            return base;
         })
         .filter((n) => n !== null);
 

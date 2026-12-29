@@ -6,7 +6,7 @@ import ListingDetailPane from "../../components/job_search_page/ListingDetailPan
 import RecommendationBucketHeader from "../../components/job_search_page/RecommendationBucketHeader";
 import Button from "../../components/shared/Button";
 import ThemeToggleButton from "../../components/shared/ThemeToggleButton";
-import Tabs from "../../components/shared/Tabs";
+import SlidingTabs from "../../components/shared/SlidingTabs";
 import { useJobListings } from "../../hooks/useJobListings";
 import { useJobRecommendations } from "../../hooks/useJobRecommendations";
 import warningIcon from "../../assets/icons/status/warning.svg";
@@ -148,11 +148,11 @@ const JobSearch = () => {
                 </div>
 
                 <div className="flex items-center gap-3 self-end sm:self-auto shrink-0">
-                    <Tabs
+                    <SlidingTabs
                         value={activeTab}
                         onChange={handleTabChange}
                         items={tabItems}
-                        className="text-sm font-medium"
+                        ariaLabel="Job discovery view"
                     />
                     <ThemeToggleButton className="hidden md:inline-flex" />
                 </div>

@@ -67,6 +67,11 @@ const DEFAULT_JOB_SOURCES = Object.freeze([
     { provider: "himalayas", sourceKey: "global", displayName: "Himalayas" },
     { provider: "remotive", sourceKey: "software-dev", displayName: "Remotive (Software Dev)" },
     { provider: "arbeitnow", sourceKey: "global", displayName: "Arbeitnow" },
+
+    // Optional Regional Aggregators (auto-skipped until country API key is configured)
+    { provider: "jooble", sourceKey: "in", displayName: "Jooble (India)" },
+    { provider: "jooble", sourceKey: "us", displayName: "Jooble (US)" },
+    { provider: "jooble", sourceKey: "gb", displayName: "Jooble (UK)" },
 ]);
 
 module.exports = {

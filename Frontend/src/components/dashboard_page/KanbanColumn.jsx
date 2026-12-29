@@ -3,7 +3,16 @@ import { STATUS_META } from "../../constants/jobStatus";
 import KanbanCard from "./KanbanCard";
 import { cn } from "../../utils/cn";
 
-function KanbanColumn({ status, jobs = [], onCardClick, onDropCard, draggingCardId, isHighlighted = false }) {
+function KanbanColumn({
+    status,
+    jobs = [],
+    onCardClick,
+    onDropCard,
+    onCardDragStart,
+    onCardDragEnd,
+    draggingCardId,
+    isHighlighted = false,
+}) {
     const [isDragOver, setIsDragOver] = useState(false);
     const meta = STATUS_META[status] || { label: status, color: "muted" };
 
@@ -92,7 +101,9 @@ function KanbanColumn({ status, jobs = [], onCardClick, onDropCard, draggingCard
                         <KanbanCard
                             key={job.id}
                             job={job}
-                            isDragging={draggingCardId === job.id}
+                            isDragging={String(draggingCardId) === String(job.id)}
+                            onDragStart={onCardDragStart}
+                            onDragEnd={onCardDragEnd}
                             onClick={() => onCardClick(job)}
                         />
                     ))

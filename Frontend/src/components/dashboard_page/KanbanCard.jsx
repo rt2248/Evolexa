@@ -4,7 +4,7 @@ import { formatCompensation } from "../../utils/formatCompensation";
 import JobTypeBadge from "../shared/JobTypeBadge";
 import { cn } from "../../utils/cn";
 
-function KanbanCard({ job, onClick, onDragStart, isDragging }) {
+function KanbanCard({ job, onClick, onDragStart, onDragEnd, isDragging }) {
     const compensation = formatCompensation(job);
     const isDraggingRef = useRef(false);
 
@@ -17,6 +17,7 @@ function KanbanCard({ job, onClick, onDragStart, isDragging }) {
     };
 
     const handleDragEnd = () => {
+        if (onDragEnd) onDragEnd(job);
         // Guard against triggering onClick immediately after drop
         setTimeout(() => {
             isDraggingRef.current = false;

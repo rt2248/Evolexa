@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import useCareerStrategist from "../../hooks/useCareerStrategist";
 import Button from "../../components/shared/Button";
 import ThemeToggleButton from "../../components/shared/ThemeToggleButton";
-import Tabs from "../../components/shared/Tabs";
+import SlidingTabs from "../../components/shared/SlidingTabs";
 import { clearPromptStorageOnLogout } from "../../utils/promptStorage";
 import {
   FallbackNoticeBanner,
@@ -131,10 +131,11 @@ export default function CareerStrategist({ initialMode = "chat" }) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto shrink-0">
-          <Tabs
+          <SlidingTabs
             value={activeMode}
             onChange={setActiveMode}
             items={STRATEGY_MODES}
+            ariaLabel="Career strategist mode"
           />
 
           {activeMode === "studio" && (

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Button from "../shared/Button";
-import Tabs from "../shared/Tabs";
+import SlidingTabs from "../shared/SlidingTabs";
 import {
   Modal,
   ModalHeader,
@@ -254,13 +254,15 @@ export default function StrategyWorkflowModal({
       <ModalHeader onClose={onClose}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 w-full pr-6">
           <ModalTitle>Career Strategy Hub</ModalTitle>
-          <Tabs
+          <SlidingTabs
             value={activeTab}
             onChange={(val) => {
               setActiveTab(val);
               onClearError?.();
             }}
             items={MODAL_TABS}
+            ariaLabel="Career strategy hub section"
+            size="sm"
           />
         </div>
       </ModalHeader>

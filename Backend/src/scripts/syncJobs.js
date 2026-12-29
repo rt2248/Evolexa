@@ -66,7 +66,7 @@ async function main() {
         const elapsedSec = ((Date.now() - startedAt) / 1000).toFixed(1);
         console.log(
             `[JOB-SYNC] Complete in ${elapsedSec}s — ` +
-            `sources=${summary.sourcesSucceeded}/${summary.sourcesTotal} ok (${summary.sourcesFailed} failed), ` +
+            `sources=${summary.sourcesSucceeded}/${summary.sourcesTotal} ok (${summary.sourcesSkipped || 0} skipped, ${summary.sourcesFailed} failed), ` +
             `seeded=${summary.seeded}, received=${summary.received}, ` +
             `inserted=${summary.inserted}, updated=${summary.updated}, ` +
             `filteredNonTech=${summary.filteredNonTech}, invalidated=${summary.invalid}, ` +

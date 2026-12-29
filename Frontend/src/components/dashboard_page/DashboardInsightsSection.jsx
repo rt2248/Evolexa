@@ -93,25 +93,6 @@ function DashboardInsightsView({
         <div className="flex items-center gap-3 self-start sm:self-auto shrink-0">
           <button
             type="button"
-            onClick={() => navigate("/career-strategist")}
-            className="glass-interactive inline-flex items-center gap-1.5 text-[13px] font-sans font-semibold text-ink hover:text-brand transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand/70 rounded-lg px-3 py-2 bg-surface/65 border border-border-primary shadow-xs whitespace-nowrap shrink-0"
-            aria-label="Launch AI Career Strategist"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              className="w-3.5 h-3.5 text-brand shrink-0"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.9"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="9" />
-              <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" fill="currentColor" stroke="none" />
-            </svg>
-            <span>Career Strategist</span>
-          </button>
-          <button
-            type="button"
             onClick={() => navigate("/insights")}
             className="inline-flex items-center gap-1 text-sm font-sans font-semibold text-brand hover:text-brand/80 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand/70 rounded whitespace-nowrap shrink-0"
             aria-label="View all insights on dedicated page"

@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       provider:
-        description: "Optional provider filter (greenhouse, lever, ashby, himalayas, remotive, arbeitnow)"
+        description: "Optional provider filter (greenhouse, lever, ashby, himalayas, remotive, arbeitnow, jooble)"
         required: false
         default: ""
       source:
@@ -47,10 +47,13 @@ jobs:
           NODE_ENV: production
         run: npm run db:migrate
 
-      - name: Sync ATS & remote job listings
+      - name: Sync ATS, remote & regional job listings
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           HIMALAYAS_API_KEY: ${{ secrets.HIMALAYAS_API_KEY }}
+          JOOBLE_API_KEY_IN: ${{ secrets.JOOBLE_API_KEY_IN }}
+          JOOBLE_API_KEY_US: ${{ secrets.JOOBLE_API_KEY_US }}
+          JOOBLE_API_KEY_GB: ${{ secrets.JOOBLE_API_KEY_GB }}
           NODE_ENV: production
           PROVIDER_FILTER: ${{ inputs.provider }}
           SOURCE_FILTER: ${{ inputs.source }}
