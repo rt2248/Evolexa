@@ -8,19 +8,20 @@ import RouteLoader from '../components/shared/RouteLoader'
 
 import Login from '../pages/auth/Login'
 import SignUp from '../pages/auth/Signup'
+import { routeImporters } from './routePrefetch'
 
 // Route-level code splitting so heavier pages load cleanly with Evolexa's full/workspace loader
 const LandingPage = lazy(() => import('../pages/LandingPage'))
 const OAuthCallback = lazy(() => import('../pages/auth/OAuthCallback'))
 const NotFound = lazy(() => import('../pages/NotFound'))
-const Dashboard = lazy(() => import('../pages/dashboard/Dashboard'))
-const Profile = lazy(() => import('../pages/dashboard/Profile'))
-const Applications = lazy(() => import('../pages/dashboard/Applications'))
-const Network = lazy(() => import('../pages/dashboard/Network'))
-const JobSearch = lazy(() => import('../pages/dashboard/JobSearch'))
-const Insights = lazy(() => import('../pages/dashboard/Insights'))
-const CareerStrategist = lazy(() => import('../pages/dashboard/CareerStrategist'))
-const DocsPage = lazy(() => import('../pages/docs/DocsPage'))
+const Dashboard = lazy(routeImporters['/dashboard'])
+const Profile = lazy(routeImporters['/profile'])
+const Applications = lazy(routeImporters['/applications'])
+const Network = lazy(routeImporters['/network'])
+const JobSearch = lazy(routeImporters['/jobsearch'])
+const Insights = lazy(routeImporters['/insights'])
+const CareerStrategist = lazy(routeImporters['/career-strategist'])
+const DocsPage = lazy(routeImporters['/docs'])
 
 const AppRoutes = () => {
   return (

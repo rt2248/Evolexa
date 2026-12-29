@@ -5,7 +5,7 @@ import { ToastProvider } from "./context/ToastContext"
 
 const App = () => {
   return (
-    <BrowserRouter future={{v7_startTransition: true, v7_relativeSplatPath: true}}>
+    <BrowserRouter future={{ v7_relativeSplatPath: true }}>
       <ToastProvider>
         <AppRoutes />
       </ToastProvider>

@@ -5,6 +5,8 @@ import SideBar from "../dashboard_page/SideBar";
 import ThemeToggleButton from "../shared/ThemeToggleButton";
 import AmbientBackdrop from "../shared/AmbientBackdrop";
 import RouteLoader from "../shared/RouteLoader";
+import RouteErrorBoundary from "../shared/RouteErrorBoundary";
+import { prefetchWorkspaceRoutes } from "../../routes/routePrefetch";
 import useAppTheme from "../../hooks/useAppTheme";
 import { getApiUrl } from "../../utils/config";
 
@@ -68,8 +70,10 @@ export default function DashboardLayout() {
       }
     };
     window.addEventListener("profile:updated", handleProfileUpdate);
+    const cancelPrefetch = prefetchWorkspaceRoutes();
     return () => {
       cancelled = true;
+      cancelPrefetch();
       window.removeEventListener("profile:updated", handleProfileUpdate);
     };
   }, []);
@@ -105,21 +109,23 @@ export default function DashboardLayout() {
           <ThemeToggleButton className="w-9 h-9" />
         </header>
 
-        <Suspense
-          fallback={
-            <RouteLoader
-              variant="workspace"
-              label={ROUTE_LABELS[location.pathname] || "Loading workspace..."}
-            />
-          }
-        >
-          <div
-            key={location.pathname}
-            className="flex-1 flex flex-col min-w-0 overflow-hidden animate-workspace-enter"
+        <RouteErrorBoundary key={location.pathname}>
+          <Suspense
+            fallback={
+              <RouteLoader
+                variant="workspace"
+                label={ROUTE_LABELS[location.pathname] || "Loading workspace..."}
+              />
+            }
           >
-            <Outlet context={{ userData, isLoadingUser }} />
-          </div>
-        </Suspense>
+            <div
+              key={location.pathname}
+              className="flex-1 flex flex-col min-w-0 overflow-hidden animate-workspace-enter"
+            >
+              <Outlet context={{ userData, isLoadingUser }} />
+            </div>
+          </Suspense>
+        </RouteErrorBoundary>
       </div>
     </div>
   );

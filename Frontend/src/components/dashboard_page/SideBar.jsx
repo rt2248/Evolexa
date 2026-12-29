@@ -10,6 +10,7 @@ import careerStrategistIcon from "../../assets/icons/navigation/career-strategis
 import SidebarProfilePopover from "./SidebarProfilePopover"
 import UserAvatar from "../shared/UserAvatar"
 import { getApiUrl } from "../../utils/config"
+import { prefetchRoute } from "../../routes/routePrefetch"
 import { cn } from "../../utils/cn"
 
 const navItems = [
@@ -567,6 +568,8 @@ const SideBar = ({
                                     ref={(el) => { navItemRefs.current[index] = el }}
                                     type="button"
                                     onClick={() => handleNavigation(item)}
+                                    onMouseEnter={() => prefetchRoute(item.link)}
+                                    onFocus={() => prefetchRoute(item.link)}
                                     title={!isSidebarOpen ? item.title : undefined}
                                     aria-label={item.title}
                                     aria-current={isActive ? "page" : undefined}
@@ -638,6 +641,8 @@ const SideBar = ({
                         ref={profileButtonRef}
                         type="button"
                         onClick={toggleProfileMenu}
+                        onMouseEnter={() => prefetchRoute("/profile")}
+                        onFocus={() => prefetchRoute("/profile")}
                         aria-haspopup="menu"
                         aria-expanded={isProfileMenuOpen}
                         aria-label="User Profile & Account Menu"
