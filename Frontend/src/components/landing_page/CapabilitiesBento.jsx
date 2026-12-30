@@ -1,6 +1,25 @@
 import React, { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import useAppTheme from '../../hooks/useAppTheme'
+import SectionIntro from './SectionIntro'
+
+const BENTO_NOTES = [
+  {
+    title: 'Four-dimension scoring rules',
+    description:
+      'Every role is weighted across skills, seniority, title, and location using deterministic rules—never black-box grades.',
+  },
+  {
+    title: 'Warm context & history',
+    description:
+      'Keep referrals, recruiters, and immutable stage timestamps right next to the company and active interview loop.',
+  },
+  {
+    title: 'Two themes & focused views',
+    description:
+      'Switch cleanly between Obsidian Glass and Solar Frost, with dedicated Board, List, and Analytics views backed by full docs.',
+  },
+]
 
 const SKILL_SIGNALS = [
   { id: 'react', label: 'React / TypeScript', weight: 32, defaultOn: true },
@@ -16,10 +35,10 @@ const HISTORY_EVENTS = [
   { stage: 'Role Saved', note: 'Added from Discovery', time: '14d ago', color: 'var(--lp-ink-secondary)' },
 ]
 
-const SHORTCUTS = [
-  { action: 'Global search', keys: ['/', 'or', 'Cmd K'] },
-  { action: 'Jump to pipeline', keys: ['G', 'P'] },
-  { action: 'Switch theme', keys: ['T'] },
+const WORKSPACE_DETAILS = [
+  { label: 'Pipeline views', value: 'Kanban & List' },
+  { label: 'Resume storage', value: 'PDF per profile' },
+  { label: 'Documentation', value: '6 guide modules' },
 ]
 
 export default function CapabilitiesBento() {
@@ -49,25 +68,21 @@ export default function CapabilitiesBento() {
   return (
     <section
       id="features"
-      className="lp-reveal relative py-24 lg:py-32 border-t border-[var(--lp-line)]"
+      className="lp-reveal relative py-28 lg:py-36 border-t border-[var(--lp-line)]"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-14">
-        {/* Heading */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="max-w-xl space-y-4">
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-[var(--lp-brand)]">
-              Built as a System
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.035em] leading-[1.06] text-[var(--lp-ink)]">
-              Every signal, <span className="lp-italic-accent">accounted for.</span>
-            </h2>
-          </div>
-          <p className="text-[15.5px] leading-[1.68] text-[var(--lp-ink-secondary)] max-w-sm md:text-right">
-            No black-box AI scores or buried spreadsheets. Each module plays a single clear role across your search.
-          </p>
-        </div>
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-16 lg:space-y-24">
+        {/* Evolexa-native Chapter Header + Narrative Context */}
+        <SectionIntro
+          index="02"
+          eyebrow="Built as a System"
+          heading="Every signal,"
+          accent="accounted for."
+          description="Each module owns a single clear job across your search—no crowded tables or vague AI grades."
+          docLink={{ to: '/docs/job-search', label: 'Scoring docs' }}
+          notes={BENTO_NOTES}
+        />
 
-        {/* Asymmetric 12-Col Bento (Apple / Linear rhythm — varied proportions & surfaces) */}
+        {/* Asymmetric 12-Col Bento (varied proportions & surfaces) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
           {/* Tile 1 (7-col Anchor): Live Deterministic 0-100 Score Calculator */}
           <article className="lp-bento-tile lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-8">
@@ -192,7 +207,7 @@ export default function CapabilitiesBento() {
                 <li key={ev.stage} className="relative flex items-baseline justify-between gap-3">
                   <span
                     aria-hidden="true"
-                    className="absolute -left-5 top-1.5 w-[11px] h-[11px] rounded-full border-2 border-[var(--lp-surface)]"
+                    className="absolute -left-5 top-1.5 w-[11px] h-[11px] rounded-full border-2 border-[var(--lp-tile-bg)]"
                     style={{ background: ev.color }}
                   />
                   <div className="min-w-0">
@@ -249,29 +264,16 @@ export default function CapabilitiesBento() {
                 Product Craft
               </p>
               <h3 className="font-display text-xl font-bold tracking-tight text-[var(--lp-ink)]">
-                Fast, keyboard-friendly, documented.
+                Structured, documented, calm.
               </h3>
             </div>
 
             <ul className="divide-y divide-[var(--lp-line)] border-t border-[var(--lp-line)]">
-              {SHORTCUTS.map((sc) => (
-                <li key={sc.action} className="py-2.5 flex items-center justify-between gap-3 text-sm">
-                  <span className="text-[var(--lp-ink-secondary)]">{sc.action}</span>
-                  <span className="flex items-center gap-1 font-mono text-[11px] text-[var(--lp-ink)]">
-                    {sc.keys.map((k) =>
-                      k === 'or' ? (
-                        <span key={k} className="text-[var(--lp-ink-muted)] px-0.5">
-                          or
-                        </span>
-                      ) : (
-                        <kbd
-                          key={k}
-                          className="px-1.5 py-0.5 rounded bg-[var(--lp-surface-subtle)] border border-[var(--lp-line-strong)]"
-                        >
-                          {k}
-                        </kbd>
-                      )
-                    )}
+              {WORKSPACE_DETAILS.map((detail) => (
+                <li key={detail.label} className="py-2.5 flex items-center justify-between gap-3 text-sm">
+                  <span className="text-[var(--lp-ink-secondary)]">{detail.label}</span>
+                  <span className="font-mono text-xs text-[var(--lp-ink)] shrink-0">
+                    {detail.value}
                   </span>
                 </li>
               ))}

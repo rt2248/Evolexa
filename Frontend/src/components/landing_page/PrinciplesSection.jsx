@@ -31,19 +31,37 @@ export default function PrinciplesSection() {
   return (
     <section
       aria-label="Core engineering principles"
-      className="lp-reveal relative py-20 lg:py-24 border-t border-[var(--lp-line)]"
+      className="lp-reveal relative py-28 lg:py-36 border-t border-[var(--lp-line)]"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-0 lg:divide-x divide-[var(--lp-line)]">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-14 lg:space-y-16">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+          <div className="space-y-5">
+            <div className="flex items-center gap-3.5 font-mono text-[13px] uppercase tracking-[0.18em]">
+              <span className="text-[var(--lp-ink-muted)]">04</span>
+              <span aria-hidden="true" className="w-7 h-px bg-[var(--lp-line-strong)]" />
+              <span className="text-[var(--lp-brand)] font-medium">Design Restraint</span>
+            </div>
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-[-0.038em] leading-[1.06] text-[var(--lp-ink)]">
+              Quiet software, built for{' '}
+              <span className="lp-italic-accent">clarity.</span>
+            </h2>
+            <div aria-hidden="true" className="lp-chapter-rule" />
+          </div>
+          <p className="text-[17px] leading-[1.68] text-[var(--lp-ink-secondary)] max-w-sm md:text-right">
+            Four structural choices that keep Evolexa readable after your fortieth application.
+          </p>
+        </div>
+
+        <div className="pt-12 border-t border-[var(--lp-line)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-0 lg:divide-x divide-[var(--lp-line)]">
           {PRINCIPLES.map((item, idx) => (
             <div
               key={item.label}
               className={
                 idx === 0
-                  ? 'lg:pr-8 space-y-2'
+                  ? 'lg:pr-8 space-y-3'
                   : idx === PRINCIPLES.length - 1
-                  ? 'lg:pl-8 space-y-2'
-                  : 'lg:px-8 space-y-2'
+                  ? 'lg:pl-8 space-y-3'
+                  : 'lg:px-8 space-y-3'
               }
             >
               <p
@@ -52,10 +70,10 @@ export default function PrinciplesSection() {
               >
                 {item.value}
               </p>
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--lp-ink)] pt-2">
+              <p className="font-mono text-[13px] uppercase tracking-[0.14em] text-[var(--lp-ink)] pt-2">
                 {item.label}
               </p>
-              <p className="text-sm leading-relaxed text-[var(--lp-ink-secondary)]">
+              <p className="text-[15.5px] leading-[1.62] text-[var(--lp-ink-secondary)]">
                 {item.note}
               </p>
             </div>

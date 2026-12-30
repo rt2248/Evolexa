@@ -220,11 +220,9 @@ export default function Hero({ theme = 'dark' }) {
           mask={`url(#lp-hero-arc-mask-${theme})`}
         />
 
-        {MILESTONES.map((node, idx) => {
+        {MILESTONES.map((node) => {
           const color = toneColors[node.tone]
           const isHovered = hoveredNode === node.id
-          const detailAnchor = idx === 0 ? 'start' : idx === 3 ? 'end' : 'middle'
-          const detailX = idx === 0 ? node.x - 10 : idx === 3 ? node.x + 12 : node.x
 
           return (
             <g
@@ -244,7 +242,7 @@ export default function Hero({ theme = 'dark' }) {
                 <circle
                   cx={node.x}
                   cy={node.y}
-                  r="14"
+                  r="15"
                   fill={color}
                   fillOpacity="0.14"
                 />
@@ -258,7 +256,7 @@ export default function Hero({ theme = 'dark' }) {
                 r={isHovered ? '11' : '9.5'}
                 fill="none"
                 stroke={color}
-                strokeOpacity={isHovered ? '0.88' : '0.48'}
+                strokeOpacity={isHovered ? '0.9' : '0.48'}
                 strokeWidth={isHovered ? '1.6' : '1.25'}
                 className="lp-hero-node-ring"
               />
@@ -276,20 +274,6 @@ export default function Hero({ theme = 'dark' }) {
                 letterSpacing="1.6"
               >
                 {node.num} {node.label}
-              </text>
-
-              {/* Calm whisper detail line revealed only on hover/focus */}
-              <text
-                x={detailX}
-                y={node.y - 24}
-                textAnchor={detailAnchor}
-                fill={isLight ? '#17191E' : '#F5F5F5'}
-                fillOpacity={isHovered ? '0.92' : '0'}
-                fontFamily="Evolexa Andika, sans-serif"
-                fontSize="12.5"
-                style={{ transition: 'fill-opacity 240ms ease' }}
-              >
-                {node.detail}
               </text>
             </g>
           )
@@ -334,9 +318,36 @@ export default function Hero({ theme = 'dark' }) {
           </div>
         </div>
 
-        <div className="flex items-center justify-between pt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--lp-ink-muted)] pointer-events-auto">
-          <span className="hidden sm:inline">Hover nodes to inspect stages</span>
-          <a href="#workspace" className="sm:ml-auto hover:text-[var(--lp-brand)] transition-colors">
+        <div className="flex items-center justify-between gap-4 pt-2 min-h-[28px] font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--lp-ink-muted)] pointer-events-auto">
+          {(() => {
+            const active = MILESTONES.find((m) => m.id === hoveredNode)
+            if (!active) {
+              return (
+                <span className="hidden sm:inline">Hover nodes to inspect stages</span>
+              )
+            }
+            const dotColor = toneColors[active.tone]
+            return (
+              <span
+                key={active.id}
+                aria-live="polite"
+                className="hidden sm:inline-flex items-center gap-2.5 lp-panel-in"
+              >
+                <span
+                  aria-hidden="true"
+                  className="w-1.5 h-1.5 rounded-full shrink-0"
+                  style={{ background: dotColor }}
+                />
+                <span style={{ color: dotColor }} className="font-semibold">
+                  {active.num} {active.label}
+                </span>
+                <span className="normal-case tracking-normal font-sans text-[13px] text-[var(--lp-ink)]">
+                  {active.detail}
+                </span>
+              </span>
+            )
+          })()}
+          <a href="#workspace" className="sm:ml-auto hover:text-[var(--lp-brand)] transition-colors shrink-0">
             Scroll to inspect
           </a>
         </div>

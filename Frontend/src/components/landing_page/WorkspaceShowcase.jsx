@@ -1,8 +1,26 @@
 import React, { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
 import BrandLogo from '../shared/BrandLogo'
 import SlidingTabs from '../shared/SlidingTabs'
 import ToggleSwitch from '../shared/ToggleSwitch'
+import SectionIntro from './SectionIntro'
+
+const WORKSPACE_NOTES = [
+  {
+    title: 'Seven-stage pipeline control',
+    description:
+      'Move roles from Saved through Offer, Accepted, or Rejected while keeping each timestamp and next step attached.',
+  },
+  {
+    title: 'Fit-scored discovery ledger',
+    description:
+      'Filter listings by stack, company, or location with repeatable 0–100 compatibility rails matched to your profile.',
+  },
+  {
+    title: 'Analytics & opt-in strategy',
+    description:
+      'Inspect 30-day, 90-day, and all-time funnels alongside permission toggles that govern Career Strategist access.',
+  },
+]
 
 const VIEW_TABS = [
   { value: 'pipeline', label: 'Pipeline' },
@@ -668,74 +686,64 @@ export default function WorkspaceShowcase() {
   return (
     <section
       id="workspace"
-      className="lp-reveal lp-band-alt relative py-20 lg:py-28"
+      className="lp-reveal lp-band-alt relative py-28 lg:py-36"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
-        {/* Section Heading */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-2xl space-y-4">
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-[var(--lp-brand)]">
-              Live Product Stage
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.035em] leading-[1.06] text-[var(--lp-ink)]">
-              One workspace, built for{' '}
-              <span className="lp-italic-accent">momentum.</span>
-            </h2>
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-16 lg:space-y-24">
+        {/* Evolexa-native Chapter Header + Narrative Context */}
+        <SectionIntro
+          index="01"
+          eyebrow="Live Product Stage"
+          heading="One workspace, built for"
+          accent="momentum."
+          description="Switch modules below to test the pipeline, discovery ledger, funnels, and permission gates live."
+          docLink={{ to: '/docs/pipeline-and-dashboard', label: 'Pipeline docs' }}
+          notes={WORKSPACE_NOTES}
+        />
+
+        {/* Full-Width Hardware-Grade Interactive App Bezel */}
+        <div className="space-y-5">
+          <div className="lp-hero-orbit-shell">
+            <div aria-hidden="true" className="lp-hero-orbit-halo">
+              <div className="lp-hero-orbit-spinner" />
+            </div>
+            <div aria-hidden="true" className="lp-hero-orbit-clip">
+              <div className="lp-hero-orbit-spinner" />
+            </div>
+
+            <div className="lp-hero-orbit-inner">
+              {/* Application Chrome Bar */}
+              <div className="px-4 sm:px-6 py-3.5 border-b border-[var(--lp-line)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <BrandLogo className="h-5 w-5 shrink-0" alt="" />
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--lp-ink-muted)] truncate">
+                    Evolexa Workspace · Sample Data
+                  </span>
+                </div>
+
+                <div className="overflow-x-auto -mx-1 px-1">
+                  <SlidingTabs
+                    value={activeView}
+                    onChange={setActiveView}
+                    size="sm"
+                    ariaLabel="Interactive workspace preview modules"
+                    items={VIEW_TABS}
+                  />
+                </div>
+              </div>
+
+              {/* Live Module Body */}
+              <div key={activeView} role="tabpanel" className="lp-panel-in">
+                {activeView === 'pipeline' && <PipelineView />}
+                {activeView === 'discovery' && <DiscoveryView />}
+                {activeView === 'analytics' && <AnalyticsView />}
+                {activeView === 'strategist' && <StrategistView />}
+              </div>
+            </div>
           </div>
 
-          <p className="text-[15.5px] leading-[1.68] text-[var(--lp-ink-secondary)] max-w-md">
-            Click through four live modules below — move a role across stages, filter listings, inspect funnels, or toggle AI data permissions.
+          <p className="font-mono text-xs text-[var(--lp-ink-muted)]">
+            Interactive preview using sample roles.
           </p>
-        </div>
-
-        {/* Full-Width Hardware-Grade Interactive App Bezel (Linear Signature) */}
-        <div className="lp-hero-orbit-shell">
-          <div aria-hidden="true" className="lp-hero-orbit-halo">
-            <div className="lp-hero-orbit-spinner" />
-          </div>
-          <div aria-hidden="true" className="lp-hero-orbit-clip">
-            <div className="lp-hero-orbit-spinner" />
-          </div>
-
-          <div className="lp-hero-orbit-inner">
-            {/* Application Chrome Bar */}
-            <div className="px-4 sm:px-6 py-3.5 border-b border-[var(--lp-line)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-3 min-w-0">
-                <BrandLogo className="h-5 w-5 shrink-0" alt="" />
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--lp-ink-muted)] truncate">
-                  Evolexa Workspace · Sample Data
-                </span>
-              </div>
-
-              <div className="overflow-x-auto -mx-1 px-1">
-                <SlidingTabs
-                  value={activeView}
-                  onChange={setActiveView}
-                  size="sm"
-                  ariaLabel="Interactive workspace preview modules"
-                  items={VIEW_TABS}
-                />
-              </div>
-            </div>
-
-            {/* Live Module Body */}
-            <div key={activeView} role="tabpanel" className="lp-panel-in">
-              {activeView === 'pipeline' && <PipelineView />}
-              {activeView === 'discovery' && <DiscoveryView />}
-              {activeView === 'analytics' && <AnalyticsView />}
-              {activeView === 'strategist' && <StrategistView />}
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-xs text-[var(--lp-ink-muted)]">
-          <span>Interactive simulation using illustrative roles · Zero account required to try.</span>
-          <Link
-            to="/signup"
-            className="font-display text-sm font-semibold text-[var(--lp-ink)] hover:text-[var(--lp-brand)] transition-colors"
-          >
-            Open your real workspace
-          </Link>
         </div>
       </div>
     </section>
