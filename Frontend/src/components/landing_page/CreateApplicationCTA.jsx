@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { ReticleGroup, ReticleItem } from './DirectionReticle'
 
 const QUICK_COMPANIES = [
-  { name: 'Northstar Labs', role: 'Backend Engineer', status: 'interview' },
-  { name: 'Fieldnote', role: 'Product Engineer', status: 'applied' },
-  { name: 'Meridian Systems', role: 'Platform Engineer', status: 'saved' },
+  { name: 'Northstar Labs', role: 'Backend Engineer', status: 'interview', tag: 'Interview', tone: 'var(--lp-brand)' },
+  { name: 'Fieldnote', role: 'Product Engineer', status: 'applied', tag: 'Applied', tone: 'var(--lp-cyan)' },
+  { name: 'Meridian Systems', role: 'Platform Engineer', status: 'saved', tag: 'Saved', tone: 'var(--lp-ink)' },
 ]
 
 const STAGE_OPTIONS = [
@@ -213,18 +214,26 @@ export default function CreateApplicationCTA() {
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--lp-ink-muted)]">
               Prefill an example
             </p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <ReticleGroup
+              padX={9}
+              padY={5}
+              labelPosition="bottom"
+              className="inline-flex flex-wrap items-center gap-x-5 gap-y-2"
+            >
               {QUICK_COMPANIES.map((item) => (
-                <button
+                <ReticleItem
                   key={item.name}
+                  as="button"
                   type="button"
+                  label={item.tag}
+                  tone={item.tone}
                   onClick={() => handleQuickPick(item)}
                   className="text-sm font-display font-medium text-[var(--lp-ink-secondary)] hover:text-[var(--lp-brand)] transition-colors cursor-pointer"
                 >
                   + {item.name}
-                </button>
+                </ReticleItem>
               ))}
-            </div>
+            </ReticleGroup>
           </div>
         </div>
 

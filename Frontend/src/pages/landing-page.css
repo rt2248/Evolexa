@@ -362,20 +362,164 @@
   background: linear-gradient(180deg, #F8FAFC 0%, #EEF2F6 100%);
 }
 
-/* Selective radial-masked architectural grid for System Architecture chapter */
-.lp-arch-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 78% 68% at 50% 50%, #000 18%, transparent 82%);
-  mask-image: radial-gradient(ellipse 78% 68% at 50% 50%, #000 18%, transparent 82%);
+/* Direction-aware Evolexa selection reticle (Solar / semantic accent hairline + corner anchors) */
+.lp-reticle-frame {
+  border: 1px solid color-mix(in srgb, var(--reticle-tone, var(--lp-brand)) 62%, transparent);
+  background: color-mix(in srgb, var(--reticle-tone, var(--lp-brand)) 4.5%, transparent);
+  opacity: 0;
+  will-change: transform, width, height, opacity;
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    background-color 220ms ease,
+    opacity 190ms ease;
 }
 
-.landing-page[data-theme='light'] .lp-arch-grid {
-  background-image:
-    linear-gradient(to right, rgba(23, 25, 30, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(23, 25, 30, 0.055) 1px, transparent 1px);
+.lp-reticle-frame.is-visible {
+  opacity: 1;
+}
+
+.lp-reticle-frame.is-instant {
+  transition: none !important;
+}
+
+.lp-reticle-corner {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--lp-bg);
+  border: 1.5px solid var(--reticle-tone, var(--lp-brand));
+  transition: border-color 220ms ease;
+}
+
+.lp-reticle-corner.is-tl { top: -3px; left: -3px; }
+.lp-reticle-corner.is-tr { top: -3px; right: -3px; }
+.lp-reticle-corner.is-bl { bottom: -3px; left: -3px; }
+.lp-reticle-corner.is-br { bottom: -3px; right: -3px; }
+
+.lp-reticle-chip {
+  position: absolute;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: rgba(12, 15, 20, 0.92);
+  border: 1px solid color-mix(in srgb, var(--reticle-tone, var(--lp-brand)) 40%, rgba(255, 255, 255, 0.10));
+  color: var(--lp-ink);
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.85);
+}
+
+.landing-page[data-theme='light'] .lp-reticle-chip {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: color-mix(in srgb, var(--reticle-tone, var(--lp-brand)) 42%, rgba(23, 25, 30, 0.10));
+  box-shadow: 0 8px 18px -10px rgba(15, 23, 42, 0.18);
+}
+
+.lp-reticle-chip.is-bottom {
+  top: calc(100% + 9px);
+}
+
+.lp-reticle-chip.is-top {
+  bottom: calc(100% + 9px);
+}
+
+@media (hover: none) {
+  .lp-reticle-frame {
+    display: none;
+  }
+}
+
+/* Footer spring-trailing hover image preview cards */
+.lp-hover-preview {
+  will-change: transform, opacity;
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lp-hover-preview.is-visible {
+  opacity: 1;
+}
+
+.lp-hover-preview-inner {
+  transform: scale(0.92);
+  box-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.landing-page[data-theme='light'] .lp-hover-preview-inner {
+  box-shadow: 0 26px 56px -18px rgba(15, 23, 42, 0.24), 0 4px 12px -4px rgba(15, 23, 42, 0.08);
+}
+
+.lp-hover-preview.is-visible .lp-hover-preview-inner {
+  transform: scale(1);
+}
+
+@keyframes lp-preview-swap {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+.lp-preview-swap {
+  animation: lp-preview-swap 240ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@media (hover: none) {
+  .lp-hover-preview {
+    display: none !important;
+  }
+}
+
+/* Logged-out Workspace Preview Modal */
+.lp-preview-modal-backdrop {
+  background: rgba(0, 0, 0, 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: lp-modal-fade 220ms ease backwards;
+}
+
+.landing-page[data-theme='light'] .lp-preview-modal-backdrop {
+  background: rgba(15, 23, 42, 0.42);
+}
+
+.lp-preview-modal-panel {
+  animation: lp-modal-rise 300ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.lp-preview-scrim {
+  background: linear-gradient(180deg, transparent 0%, rgba(10, 12, 16, 0.88) 100%);
+}
+
+.landing-page[data-theme='light'] .lp-preview-scrim {
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.92) 100%);
+}
+
+@keyframes lp-modal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lp-modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 /* Attached traveling line + arrowhead packets flowing across glass Architecture connectors (viewBox 0 0 84 32) */

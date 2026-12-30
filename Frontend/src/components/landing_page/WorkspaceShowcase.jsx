@@ -6,16 +6,19 @@ import SectionIntro from './SectionIntro'
 
 const WORKSPACE_NOTES = [
   {
+    tag: 'Pipeline',
     title: 'Seven-stage pipeline control',
     description:
       'Move roles from Saved through Offer, Accepted, or Rejected while keeping each timestamp and next step attached.',
   },
   {
+    tag: 'Discovery',
     title: 'Fit-scored discovery ledger',
     description:
       'Filter listings by stack, company, or location with repeatable 0–100 compatibility rails matched to your profile.',
   },
   {
+    tag: 'Opt-In AI',
     title: 'Analytics & opt-in strategy',
     description:
       'Inspect 30-day, 90-day, and all-time funnels alongside permission toggles that govern Career Strategist access.',

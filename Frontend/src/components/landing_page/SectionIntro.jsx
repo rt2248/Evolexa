@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { ReticleGroup, ReticleItem } from './DirectionReticle'
 
 /**
  * SectionIntro — Evolexa-native editorial chapter header.
@@ -64,12 +65,19 @@ export default function SectionIntro({
         )}
       </div>
 
-      {/* Lower Context Strip: Spacious 3-column hairline notes */}
+      {/* Lower Context Strip: Spacious 3-column hairline notes with direction-aware reticle */}
       {notes.length > 0 && (
-        <div className="pt-10 lg:pt-12 border-t border-[var(--lp-line)] grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14">
-          {notes.map((note) => (
-            <div
+        <ReticleGroup
+          padX={14}
+          padY={12}
+          labelPosition="bottom"
+          className="pt-10 lg:pt-12 border-t border-[var(--lp-line)] grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14"
+        >
+          {notes.map((note, idx) => (
+            <ReticleItem
               key={note.title}
+              label={note.tag ? `${index ? `${index}.${idx + 1}` : `0${idx + 1}`} · ${note.tag}` : `${index ? `${index}.${idx + 1}` : `0${idx + 1}`}`}
+              tone={idx === 1 ? 'var(--lp-cyan)' : idx === 2 ? 'var(--lp-green)' : 'var(--lp-brand)'}
               className="pl-5 lg:pl-6 border-l border-[var(--lp-line-strong)] space-y-2.5"
             >
               <h3 className="font-display text-[17.5px] sm:text-[19px] font-semibold tracking-tight text-[var(--lp-ink)]">
@@ -78,9 +86,9 @@ export default function SectionIntro({
               <p className="text-[15.5px] sm:text-[16px] leading-[1.65] text-[var(--lp-ink-secondary)]">
                 {note.description}
               </p>
-            </div>
+            </ReticleItem>
           ))}
-        </div>
+        </ReticleGroup>
       )}
     </div>
   )

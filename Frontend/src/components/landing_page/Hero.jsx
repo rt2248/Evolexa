@@ -36,6 +36,10 @@ const MILESTONES = [
     num: '01',
     label: 'SAVED',
     detail: 'Captured with role fit & notes',
+    detailLines: ['Captured with', 'role fit & notes'],
+    detailX: 86,
+    detailY: 556,
+    detailAnchor: 'start',
     tone: 'base',
   },
   {
@@ -45,6 +49,10 @@ const MILESTONES = [
     num: '02',
     label: 'APPLIED',
     detail: 'Resume version & date logged',
+    detailLines: ['Resume version & date logged'],
+    detailX: 590,
+    detailY: 454,
+    detailAnchor: 'middle',
     tone: 'cyan',
   },
   {
@@ -54,6 +62,10 @@ const MILESTONES = [
     num: '03',
     label: 'INTERVIEW',
     detail: 'Prep brief & contacts linked',
+    detailLines: ['Prep brief & contacts linked'],
+    detailX: 1080,
+    detailY: 288,
+    detailAnchor: 'middle',
     tone: 'brand',
   },
   {
@@ -63,6 +75,10 @@ const MILESTONES = [
     num: '04',
     label: 'OFFER',
     detail: 'Decision timeline in focus',
+    detailLines: ['Decision timeline in focus'],
+    detailX: 1377,
+    detailY: 158,
+    detailAnchor: 'end',
     tone: 'green',
   },
 ]
@@ -275,6 +291,24 @@ export default function Hero({ theme = 'dark' }) {
               >
                 {node.num} {node.label}
               </text>
+
+              {/* Properly aligned hover caption anchored clear of the dashed arc */}
+              <text
+                x={node.detailX}
+                y={node.detailY}
+                textAnchor={node.detailAnchor}
+                fill={isLight ? '#17191E' : '#F5F5F5'}
+                fillOpacity={isHovered ? '0.94' : '0'}
+                fontFamily="Evolexa Andika, sans-serif"
+                fontSize="12.5"
+                style={{ transition: 'fill-opacity 240ms ease', pointerEvents: 'none' }}
+              >
+                {node.detailLines.map((line, i) => (
+                  <tspan key={line} x={node.detailX} dy={i === 0 ? 0 : 17}>
+                    {line}
+                  </tspan>
+                ))}
+              </text>
             </g>
           )
         })}
@@ -319,34 +353,7 @@ export default function Hero({ theme = 'dark' }) {
         </div>
 
         <div className="flex items-center justify-between gap-4 pt-2 min-h-[28px] font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--lp-ink-muted)] pointer-events-auto">
-          {(() => {
-            const active = MILESTONES.find((m) => m.id === hoveredNode)
-            if (!active) {
-              return (
-                <span className="hidden sm:inline">Hover nodes to inspect stages</span>
-              )
-            }
-            const dotColor = toneColors[active.tone]
-            return (
-              <span
-                key={active.id}
-                aria-live="polite"
-                className="hidden sm:inline-flex items-center gap-2.5 lp-panel-in"
-              >
-                <span
-                  aria-hidden="true"
-                  className="w-1.5 h-1.5 rounded-full shrink-0"
-                  style={{ background: dotColor }}
-                />
-                <span style={{ color: dotColor }} className="font-semibold">
-                  {active.num} {active.label}
-                </span>
-                <span className="normal-case tracking-normal font-sans text-[13px] text-[var(--lp-ink)]">
-                  {active.detail}
-                </span>
-              </span>
-            )
-          })()}
+          <span className="hidden sm:inline">Hover nodes to inspect stages</span>
           <a href="#workspace" className="sm:ml-auto hover:text-[var(--lp-brand)] transition-colors shrink-0">
             Scroll to inspect
           </a>

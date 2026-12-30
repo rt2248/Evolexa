@@ -4,16 +4,19 @@ import SectionIntro from './SectionIntro'
 
 const ARCH_NOTES = [
   {
+    tag: 'Rules',
     title: 'Repeatable evaluation rules',
     description:
       'Profile skills, experience level, and role criteria produce identical 0–100 compatibility outputs without randomness.',
   },
   {
+    tag: 'Telemetry',
     title: '14-day stale-role telemetry',
     description:
       'Every stage change writes an immutable timestamp, powering conversion funnels and flagging applications untouched for 14 days.',
   },
   {
+    tag: 'Privacy',
     title: 'Strict opt-in AI boundary',
     description:
       'Workspace records stay isolated by default. Career Strategist only reads categories you explicitly switch on.',
@@ -206,9 +209,6 @@ export default function ArchitectureSection({ theme = 'dark' }) {
       id="architecture"
       className="lp-reveal lp-band-alt relative py-28 lg:py-36 border-t border-[var(--lp-line)] overflow-hidden"
     >
-      {/* Selective radial-masked architectural grid */}
-      <div aria-hidden="true" className="lp-arch-grid pointer-events-none absolute inset-0" />
-
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 space-y-16 lg:space-y-24">
         {/* Evolexa-native Chapter Header + Narrative Context */}
         <SectionIntro
@@ -233,7 +233,7 @@ export default function ArchitectureSection({ theme = 'dark' }) {
             />
           </div>
 
-          <div className="lp-bento-tile relative overflow-hidden p-6 sm:p-8 lg:px-9 lg:py-8">
+          <div className="lp-bento-tile relative overflow-hidden p-7 sm:p-10 lg:px-11 lg:py-12">
             {/* Restrained Dashboard-style ambient light orbs behind glassmorphic nodes */}
             <div
               aria-hidden="true"
@@ -253,7 +253,7 @@ export default function ArchitectureSection({ theme = 'dark' }) {
             />
 
             {/* Transitioned content wrapper so every tab switch glides smoothly */}
-            <div key={mode} className="relative z-10 lp-arch-stage-in space-y-7">
+            <div key={mode} className="relative z-10 lp-arch-stage-in space-y-12 lg:space-y-14">
               <p className="text-[15.5px] sm:text-[16px] leading-relaxed text-[var(--lp-ink-secondary)] max-w-2xl">
                 {current.summary}
               </p>
@@ -262,7 +262,7 @@ export default function ArchitectureSection({ theme = 'dark' }) {
               <div
                 role="group"
                 aria-label={`${current.label} architecture flow diagram`}
-                className="hidden md:grid md:grid-cols-[minmax(0,1fr)_84px_minmax(0,1fr)_84px_minmax(0,1fr)] items-center py-3"
+                className="hidden md:grid md:grid-cols-[minmax(0,1fr)_84px_minmax(0,1fr)_84px_minmax(0,1fr)] items-center py-8 lg:py-10"
               >
                 {current.nodes.map((node, idx) => {
                   const isSelected = node.id === activeNode.id
@@ -275,7 +275,7 @@ export default function ArchitectureSection({ theme = 'dark' }) {
                         aria-pressed={isSelected}
                         onClick={() => setFocusedId(node.id)}
                         onMouseEnter={() => setFocusedId(node.id)}
-                        className={`group relative text-left rounded-2xl p-6 transition-all duration-300 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand/60 ${
+                        className={`group relative text-left rounded-2xl px-7 py-8 transition-all duration-300 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand/60 ${
                           isSelected
                             ? 'glass-elevated -translate-y-0.5'
                             : 'glass-primary glass-interactive'
@@ -364,7 +364,7 @@ export default function ArchitectureSection({ theme = 'dark' }) {
               <div
                 key={`${mode}-${activeNode.id}`}
                 aria-live="polite"
-                className="lp-panel-in pt-5 border-t border-[var(--lp-line)] grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline"
+                className="lp-panel-in pt-7 border-t border-[var(--lp-line)] grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline"
               >
                 <div className="md:col-span-4 flex items-center gap-2.5">
                   <span

@@ -1,26 +1,31 @@
 import React from 'react'
+import { ReticleGroup, ReticleItem } from './DirectionReticle'
 
 const PRINCIPLES = [
   {
     value: '07',
+    tag: 'Pipeline',
     label: 'Pipeline stages',
     note: 'Saved through Offer, Accepted, or Rejected with linear history.',
     color: 'var(--lp-brand)',
   },
   {
     value: '0–100',
+    tag: 'Scoring',
     label: 'Deterministic fit',
     note: 'Repeatable weighted scoring you can audit on every role.',
     color: 'var(--lp-cyan)',
   },
   {
     value: '0',
+    tag: 'Privacy',
     label: 'Default AI shares',
     note: 'Context switches stay off until you grant access per prompt.',
     color: 'var(--lp-green)',
   },
   {
     value: '2',
+    tag: 'Themes',
     label: 'Native surfaces',
     note: 'Obsidian Glass and Solar Frost engineered with equal contrast.',
     color: 'var(--lp-ink)',
@@ -52,10 +57,17 @@ export default function PrinciplesSection() {
           </p>
         </div>
 
-        <div className="pt-12 border-t border-[var(--lp-line)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-0 lg:divide-x divide-[var(--lp-line)]">
+        <ReticleGroup
+          padX={14}
+          padY={14}
+          labelPosition="bottom"
+          className="pt-12 border-t border-[var(--lp-line)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-0 lg:divide-x divide-[var(--lp-line)]"
+        >
           {PRINCIPLES.map((item, idx) => (
-            <div
+            <ReticleItem
               key={item.label}
+              label={item.tag}
+              tone={item.color}
               className={
                 idx === 0
                   ? 'lg:pr-8 space-y-3'
@@ -76,9 +88,9 @@ export default function PrinciplesSection() {
               <p className="text-[15.5px] leading-[1.62] text-[var(--lp-ink-secondary)]">
                 {item.note}
               </p>
-            </div>
+            </ReticleItem>
           ))}
-        </div>
+        </ReticleGroup>
       </div>
     </section>
   )
