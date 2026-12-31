@@ -144,7 +144,7 @@ export default function Hero({ theme = 'dark' }) {
       ref={heroRef}
       id="top"
       aria-label="Evolexa Career Operating Environment"
-      className="relative isolate min-h-[88svh] sm:min-h-[100svh] w-full flex flex-col justify-end sm:justify-between overflow-hidden"
+      className="relative isolate min-h-[68svh] sm:min-h-[100svh] w-full flex flex-col justify-end sm:justify-between overflow-hidden"
     >
       {/* Dual-layer cross-fading 4K studio backdrop with local onError fallback (no blank flash on theme switch) */}
       <div className="lp-poster-parallax absolute inset-0 -z-30 overflow-hidden pointer-events-none select-none">
@@ -325,9 +325,6 @@ export default function Hero({ theme = 'dark' }) {
         <span className="lp-poster-title-accent block sm:hidden -mt-0.5">
           In motion.
         </span>
-        <p className="mt-4 sm:mt-5 max-w-md text-base sm:text-[17px] leading-[1.65] text-[var(--lp-ink-secondary)]">
-          Fit scoring, tracking, and opt-in strategy.
-        </p>
       </div>
 
       {/* Bottom Anchor — Static Primary CTA Left, Monumental Italic Accent Right (sm+/desktop untouched) */}
