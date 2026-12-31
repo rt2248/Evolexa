@@ -157,7 +157,7 @@ export function ReticleGroup({
           {/* Optional compact mono context readout */}
           {showLabel && rect.label && (
             <span
-              className={`lp-reticle-chip font-mono text-[10px] font-semibold uppercase tracking-[0.14em] whitespace-nowrap ${
+              className={`lp-reticle-chip font-mono text-[13px] font-semibold uppercase tracking-[0.12em] whitespace-nowrap ${
                 labelPosition === 'top' ? 'is-top' : 'is-bottom'
               }`}
             >

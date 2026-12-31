@@ -26,6 +26,19 @@ export default function NavBar() {
 
   const isFloating = scrolled && !mobileMenuOpen
 
+  const handleAnchorClick = (e, href) => {
+    const targetId = href.replace(/^#/, '')
+    const target = document.getElementById(targetId)
+    if (!target) return
+    e.preventDefault()
+    target.querySelectorAll('.lp-reveal').forEach((el) => el.classList.add('lp-in-view'))
+    window.history.replaceState(null, '', href)
+    target.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start',
+    })
+  }
+
   return (
     <header
       className={`lp-nav-shell fixed top-0 inset-x-0 z-50 pointer-events-none ${
@@ -49,14 +62,19 @@ export default function NavBar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-7 lg:gap-8 text-[14.5px] font-medium">
+          <div className="hidden md:flex items-center gap-5 lg:gap-8 text-[14px] lg:text-[14.5px] font-medium whitespace-nowrap">
             {NAV_LINKS.map((item) =>
               item.external ? (
                 <Link key={item.label} to={item.href} className="lp-nav-link">
                   {item.label}
                 </Link>
               ) : (
-                <a key={item.label} href={item.href} className="lp-nav-link">
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={(e) => handleAnchorClick(e, item.href)}
+                  className="lp-nav-link"
+                >
                   {item.label}
                 </a>
               )
@@ -64,14 +82,14 @@ export default function NavBar() {
           </div>
 
           {/* Desktop Actions */}
-          <div className="hidden md:flex items-center gap-4 lg:gap-5">
+          <div className="hidden md:flex items-center gap-3 lg:gap-5 shrink-0 whitespace-nowrap">
             <ThemeToggleButton className="w-9 h-9" />
-            <Link to="/login" className="lp-nav-link text-[14.5px] font-medium">
+            <Link to="/login" className="lp-nav-link text-[14px] lg:text-[14.5px] font-medium whitespace-nowrap">
               Sign in
             </Link>
             <Link
               to="/signup"
-              className="lp-btn-primary lp-nav-cta inline-flex items-center h-9 px-4 text-[14px]"
+              className="lp-btn-primary lp-nav-cta inline-flex items-center h-9 px-3.5 lg:px-4 text-[13.5px] lg:text-[14px] whitespace-nowrap"
             >
               Start free
             </Link>
@@ -116,7 +134,10 @@ export default function NavBar() {
                   <a
                     key={item.label}
                     href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
+                    onClick={(e) => {
+                      setMobileMenuOpen(false)
+                      handleAnchorClick(e, item.href)
+                    }}
                     className="font-display text-lg font-medium text-[var(--lp-ink-secondary)] hover:text-[var(--lp-ink)]"
                   >
                     {item.label}

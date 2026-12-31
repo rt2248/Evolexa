@@ -35,11 +35,29 @@ export default function LandingPage() {
           }
         })
       },
-      { threshold: 0.1, rootMargin: '0px 0px -36px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px -16px 0px' }
     )
 
     items.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
+
+    const revealHashTarget = () => {
+      const id = window.location.hash.replace(/^#/, '')
+      if (!id) return
+      const target = root.querySelector(`#${CSS.escape(id)}`)
+      if (!target) return
+      target.querySelectorAll('.lp-reveal').forEach((el) => {
+        el.classList.add('lp-in-view')
+        observer.unobserve(el)
+      })
+    }
+
+    revealHashTarget()
+    window.addEventListener('hashchange', revealHashTarget)
+
+    return () => {
+      window.removeEventListener('hashchange', revealHashTarget)
+      observer.disconnect()
+    }
   }, [])
 
   // Whisper-thin reading progress hairline pinned to the top viewport edge

@@ -178,7 +178,7 @@ export default function Footer() {
           <p className="text-[15px] leading-[1.68] text-[var(--lp-ink-secondary)]">
             A calm workspace for job discovery, application tracking, and career strategy.
           </p>
-          <p className="font-mono text-xs text-[var(--lp-ink-muted)] pt-1">
+          <p className="font-mono text-sm text-[var(--lp-ink-muted)] pt-1">
             {year} Evolexa
           </p>
         </div>

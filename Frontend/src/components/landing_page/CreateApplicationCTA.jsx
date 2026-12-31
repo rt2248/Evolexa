@@ -202,10 +202,10 @@ export default function CreateApplicationCTA() {
   return (
     <section
       id="get-started"
-      className="lp-reveal lp-cta-section relative py-28 lg:py-36 border-t border-[var(--lp-line)] overflow-x-clip"
+      className="lp-cta-section relative py-28 lg:py-36 border-t border-[var(--lp-line)] overflow-x-clip"
     >
       <div aria-hidden="true" className="lp-cta-glow pointer-events-none absolute inset-0" />
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-center">
+      <div className="lp-reveal relative z-10 max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-center">
         {/* Left: Direct Editorial Prompt */}
         <div className="lg:col-span-6 space-y-7">
           <p className="font-mono text-[13px] font-medium uppercase tracking-[0.18em] text-[var(--lp-brand)]">
@@ -221,7 +221,7 @@ export default function CreateApplicationCTA() {
           </p>
 
           <div className="pt-2 space-y-2">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--lp-ink-muted)]">
+            <p className="font-mono text-[13px] uppercase tracking-[0.14em] text-[var(--lp-ink-muted)]">
               Prefill an example
             </p>
             <ReticleGroup
@@ -260,7 +260,7 @@ export default function CreateApplicationCTA() {
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="cta-company" className="block font-mono text-xs text-[var(--lp-ink-secondary)]">
+              <label htmlFor="cta-company" className="block font-mono text-[13.5px] text-[var(--lp-ink-secondary)]">
                 Company
               </label>
               <input
@@ -275,7 +275,7 @@ export default function CreateApplicationCTA() {
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="cta-role" className="block font-mono text-xs text-[var(--lp-ink-secondary)]">
+              <label htmlFor="cta-role" className="block font-mono text-[13.5px] text-[var(--lp-ink-secondary)]">
                 Role Title
               </label>
               <input
@@ -293,7 +293,7 @@ export default function CreateApplicationCTA() {
               <label
                 id="cta-status-label"
                 htmlFor="cta-status"
-                className="block font-mono text-xs text-[var(--lp-ink-secondary)]"
+                className="block font-mono text-[13.5px] text-[var(--lp-ink-secondary)]"
               >
                 Current Stage
               </label>

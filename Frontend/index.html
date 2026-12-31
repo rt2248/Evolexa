@@ -49,8 +49,19 @@
         }
       })();
     </script>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("evolexa.theme") || localStorage.getItem("evolexa.landing-theme");
+          var theme = saved === "light" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
   </head>
-  <body class="bg-[#07090d] text-white">
+  <body class="bg-canvas text-ink">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -191,9 +191,9 @@ export default function ArchitectureSection({ theme = 'dark' }) {
 
   const toneHex = {
     base: isLight ? '#3B424D' : '#D4D9E0',
-    cyan: isLight ? '#087FAD' : '#76D9F5',
-    brand: isLight ? '#946B00' : '#FDE047',
-    green: isLight ? '#14875F' : '#22C55E',
+    cyan: isLight ? '#066C92' : '#76D9F5',
+    brand: isLight ? '#7D5900' : '#FDE047',
+    green: isLight ? '#0E6D4C' : '#22C55E',
   }
 
   const inactiveStroke = isLight ? 'rgba(23, 25, 30, 0.16)' : 'rgba(255, 255, 255, 0.16)'
@@ -207,22 +207,24 @@ export default function ArchitectureSection({ theme = 'dark' }) {
   return (
     <section
       id="architecture"
-      className="lp-reveal lp-band-alt relative py-28 lg:py-36 border-t border-[var(--lp-line)] overflow-hidden"
+      className="lp-band-alt relative py-28 lg:py-36 border-t border-[var(--lp-line)] overflow-hidden"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 space-y-16 lg:space-y-24">
         {/* Evolexa-native Chapter Header + Narrative Context */}
-        <SectionIntro
-          index="03"
-          eyebrow="System Architecture"
-          heading="How data moves —"
-          accent="transparently."
-          description="Trace how scoring rules, application history, and opt-in AI permissions stay separated across the platform."
-          docLink={{ to: '/docs/career-strategist', label: 'Privacy docs' }}
-          notes={ARCH_NOTES}
-        />
+        <div className="lp-reveal">
+          <SectionIntro
+            index="03"
+            eyebrow="System Architecture"
+            heading="How data moves —"
+            accent="transparently."
+            description="Trace how scoring rules, application history, and opt-in AI permissions stay separated across the platform."
+            docLink={{ to: '/docs/career-strategist', label: 'Privacy docs' }}
+            notes={ARCH_NOTES}
+          />
+        </div>
 
         {/* Compact Interactive Topology Window + Mode Switcher */}
-        <div className="max-w-6xl mx-auto space-y-6">
+        <div className="lp-reveal max-w-6xl mx-auto space-y-6">
           <div className="flex sm:justify-end">
             <SlidingTabs
               value={mode}
@@ -289,7 +291,7 @@ export default function ArchitectureSection({ theme = 'dark' }) {
                             : undefined,
                         }}
                       >
-                        <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em]">
+                        <div className="flex items-center gap-2 font-mono text-[13px] font-semibold uppercase tracking-[0.14em]">
                           <span
                             aria-hidden="true"
                             className="w-2 h-2 rounded-full shrink-0"
@@ -302,7 +304,7 @@ export default function ArchitectureSection({ theme = 'dark' }) {
                           {node.title}
                         </p>
 
-                        <p className="font-mono text-[11px] text-[var(--lp-ink-muted)] mt-2">
+                        <p className="font-mono text-[13px] text-[var(--lp-ink-muted)] mt-2">
                           {isSelected ? 'Inspecting below' : 'Hover or click'}
                         </p>
                       </button>
@@ -339,7 +341,7 @@ export default function ArchitectureSection({ theme = 'dark' }) {
                       }}
                     >
                       <div
-                        className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em]"
+                        className="flex items-center justify-between font-mono text-[13px] uppercase tracking-[0.14em]"
                         style={{ color }}
                       >
                         <span className="inline-flex items-center gap-2">
@@ -373,7 +375,7 @@ export default function ArchitectureSection({ theme = 'dark' }) {
                     aria-hidden="true"
                   />
                   <span
-                    className="font-mono text-xs uppercase tracking-[0.14em]"
+                    className="font-mono text-[13px] uppercase tracking-[0.14em]"
                     style={{ color: activeStroke }}
                   >
                     {activeNode.tag}

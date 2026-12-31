@@ -26,7 +26,7 @@ export default function ThemeToggleButton({ className }) {
           className={cn(
             "absolute inset-0 w-[20px] h-[20px] text-brand",
             "stroke-[1.75]",
-            "transition-all duration-300 ease-in-out motion-reduce:transition-none motion-reduce:transform-none",
+            "transition-[transform,opacity] duration-300 ease-in-out motion-reduce:transition-none motion-reduce:transform-none",
             isDark
               ? "rotate-0 scale-100 opacity-100"
               : "rotate-90 scale-0 opacity-0 pointer-events-none"
@@ -49,7 +49,7 @@ export default function ThemeToggleButton({ className }) {
           className={cn(
             "absolute inset-0 w-[20px] h-[20px] text-ink",
             "stroke-[1.75]",
-            "transition-all duration-300 ease-in-out motion-reduce:transition-none motion-reduce:transform-none",
+            "transition-[transform,opacity] duration-300 ease-in-out motion-reduce:transition-none motion-reduce:transform-none",
             isDark
               ? "-rotate-90 scale-0 opacity-0 pointer-events-none"
               : "rotate-0 scale-100 opacity-100"

@@ -252,15 +252,15 @@ function PipelineView() {
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-12 divide-y xl:divide-y-0 xl:divide-x divide-[var(--lp-line)]">
-      {/* Horizontal 7-stage interactive board */}
-      <div className="xl:col-span-8 p-5 sm:p-6 overflow-x-auto pipeline-board-scrollbar">
-        <div className="grid grid-flow-col auto-cols-[minmax(168px,1fr)] gap-3.5 min-w-max sm:min-w-0">
+      {/* Horizontal 7-stage interactive board — compact cards on narrow/mobile screens, spacious on desktop */}
+      <div className="xl:col-span-8 p-3.5 sm:p-5 lg:p-6 overflow-x-auto pipeline-board-scrollbar">
+        <div className="grid grid-flow-col auto-cols-[158px] sm:auto-cols-[172px] lg:auto-cols-[192px] gap-2.5 sm:gap-3 lg:gap-3.5 w-max">
           {STAGES.map((stage) => {
             const columnItems = apps.filter((a) => a.stage === stage.id)
             return (
-              <div key={stage.id} className="space-y-3 min-w-[168px]">
-                <div className="flex items-center justify-between pb-2 border-b border-[var(--lp-line)]">
-                  <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--lp-ink-secondary)]">
+              <div key={stage.id} className="space-y-2.5 sm:space-y-3 min-w-0">
+                <div className="flex items-center justify-between pb-1.5 sm:pb-2 border-b border-[var(--lp-line)]">
+                  <span className="flex items-center gap-1.5 sm:gap-2 font-mono text-[13px] uppercase tracking-[0.08em] sm:tracking-[0.1em] text-[var(--lp-ink-secondary)] truncate">
                     <span
                       className="w-1.5 h-1.5 rounded-full shrink-0"
                       style={{ background: stage.color }}
@@ -268,12 +268,12 @@ function PipelineView() {
                     />
                     {stage.label}
                   </span>
-                  <span className="font-mono text-[11px] text-[var(--lp-ink-muted)]">
+                  <span className="font-mono text-[13px] text-[var(--lp-ink-muted)] shrink-0 ml-1">
                     {columnItems.length}
                   </span>
                 </div>
 
-                <div className="space-y-2.5 min-h-[120px]">
+                <div className="space-y-2 sm:space-y-2.5 min-h-[108px] sm:min-h-[120px]">
                   {columnItems.length > 0 ? (
                     columnItems.map((item) => {
                       const isSelected = item.id === selectedId
@@ -282,29 +282,29 @@ function PipelineView() {
                           key={item.id}
                           type="button"
                           onClick={() => setSelectedId(item.id)}
-                          className={`w-full text-left p-3 rounded-lg border transition-all duration-200 cursor-pointer ${
+                          className={`w-full text-left p-2.5 sm:p-3 lg:p-3.5 rounded-lg border transition-all duration-200 cursor-pointer ${
                             isSelected
                               ? 'bg-[var(--lp-surface-active)] border-[var(--lp-brand)]'
                               : 'bg-[var(--lp-surface-subtle)] border-[var(--lp-line)] hover:border-[var(--lp-line-strong)]'
                           }`}
                         >
-                          <p className="font-display text-[13.5px] font-semibold text-[var(--lp-ink)] truncate">
+                          <p className="font-display text-[13.5px] sm:text-[14px] lg:text-[14.5px] font-semibold text-[var(--lp-ink)] truncate">
                             {item.company}
                           </p>
-                          <p className="text-[12px] text-[var(--lp-ink-secondary)] truncate mt-0.5">
+                          <p className="text-[13px] text-[var(--lp-ink-secondary)] truncate mt-0.5">
                             {item.role}
                           </p>
-                          <div className="mt-2.5 flex items-center justify-between font-mono text-[11px]">
-                            <span style={{ color: getFitTier(item.score).color }}>
+                          <div className="mt-2 sm:mt-2.5 flex items-center justify-between gap-1 font-mono text-[13px]">
+                            <span style={{ color: getFitTier(item.score).color }} className="shrink-0">
                               {item.score}% fit
                             </span>
-                            <span className="text-[var(--lp-ink-muted)]">{stage.label}</span>
+                            <span className="text-[var(--lp-ink-muted)] truncate">{stage.label}</span>
                           </div>
                         </button>
                       )
                     })
                   ) : (
-                    <p className="py-6 text-center font-mono text-[11px] text-[var(--lp-ink-muted)]">
+                    <p className="py-5 sm:py-6 text-center font-mono text-[13px] text-[var(--lp-ink-muted)]">
                       Empty
                     </p>
                   )}
@@ -320,35 +320,35 @@ function PipelineView() {
         <div className="space-y-4">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--lp-ink-muted)]">
+              <p className="font-mono text-[13px] uppercase tracking-[0.12em] text-[var(--lp-ink-muted)]">
                 Selected Role
               </p>
-              <h3 className="font-display text-lg font-bold text-[var(--lp-ink)] mt-1 truncate">
+              <h3 className="font-display text-xl font-bold text-[var(--lp-ink)] mt-1 truncate">
                 {selected.company}
               </h3>
-              <p className="text-sm text-[var(--lp-ink-secondary)] truncate">{selected.role}</p>
+              <p className="text-[14.5px] text-[var(--lp-ink-secondary)] truncate">{selected.role}</p>
             </div>
             <span className="font-mono text-2xl font-bold shrink-0" style={{ color: 'var(--lp-cyan)' }}>
               {selected.score}
             </span>
           </div>
 
-          <p className="font-mono text-xs text-[var(--lp-ink-muted)]">{selected.meta}</p>
+          <p className="font-mono text-[13px] text-[var(--lp-ink-muted)]">{selected.meta}</p>
 
           <div className="pt-4 border-t border-[var(--lp-line)] space-y-1.5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--lp-ink-muted)]">
+            <p className="font-mono text-[13px] uppercase tracking-[0.12em] text-[var(--lp-ink-muted)]">
               Current Stage
             </p>
-            <p className="font-display text-sm font-semibold" style={{ color: STAGES[stageIdx]?.color }}>
+            <p className="font-display text-[15px] font-semibold" style={{ color: STAGES[stageIdx]?.color }}>
               {STAGES[stageIdx]?.fullLabel}
             </p>
           </div>
 
           <div className="pt-4 border-t border-[var(--lp-line)] space-y-1.5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--lp-ink-muted)]">
+            <p className="font-mono text-[13px] uppercase tracking-[0.12em] text-[var(--lp-ink-muted)]">
               Next Action
             </p>
-            <p className="text-sm leading-relaxed text-[var(--lp-ink)]">
+            <p className="text-[14.5px] leading-relaxed text-[var(--lp-ink)]">
               {selected.next}
             </p>
           </div>
@@ -359,7 +359,7 @@ function PipelineView() {
             type="button"
             disabled={stageIdx === 0}
             onClick={() => moveStage(selected.id, -1)}
-            className="lp-btn-ghost flex-1 h-9 rounded-lg text-xs font-semibold disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+            className="lp-btn-ghost flex-1 h-10 rounded-lg text-[13.5px] font-semibold disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
           >
             Previous
           </button>
@@ -367,7 +367,7 @@ function PipelineView() {
             type="button"
             disabled={stageIdx === STAGES.length - 1}
             onClick={() => moveStage(selected.id, 1)}
-            className="lp-btn-primary flex-1 h-9 rounded-lg text-xs disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+            className="lp-btn-primary flex-1 h-10 rounded-lg text-[13.5px] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
           >
             Advance stage
           </button>
@@ -427,7 +427,7 @@ function DiscoveryView() {
             <button
               type="button"
               onClick={() => setQuery('')}
-              className="absolute right-0 top-1/2 -translate-y-1/2 font-mono text-[11px] text-[var(--lp-ink-muted)] hover:text-[var(--lp-ink)] cursor-pointer"
+              className="absolute right-0 top-1/2 -translate-y-1/2 font-mono text-[13px] text-[var(--lp-ink-muted)] hover:text-[var(--lp-ink)] cursor-pointer"
             >
               Clear
             </button>
@@ -444,7 +444,7 @@ function DiscoveryView() {
                 key={preset}
                 type="button"
                 onClick={() => setQuery(preset === 'All' ? '' : preset)}
-                className={`pb-1 text-xs font-mono uppercase tracking-[0.1em] border-b-[1.5px] transition-colors cursor-pointer ${
+                className={`pb-1 text-[13px] font-mono uppercase tracking-[0.1em] border-b-[1.5px] transition-colors cursor-pointer ${
                   active
                     ? 'text-[var(--lp-ink)] border-[var(--lp-brand)] font-semibold'
                     : 'text-[var(--lp-ink-muted)] border-transparent hover:text-[var(--lp-ink)]'
@@ -469,19 +469,19 @@ function DiscoveryView() {
               >
                 <div className="min-w-0 space-y-0.5">
                   <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                    <h4 className="font-display text-[15.5px] font-semibold text-[var(--lp-ink)]">
+                    <h4 className="font-display text-[16px] font-semibold text-[var(--lp-ink)]">
                       {item.role}
                     </h4>
-                    <span className="text-xs text-[var(--lp-ink-secondary)]">
+                    <span className="text-[13.5px] text-[var(--lp-ink-secondary)]">
                       {item.company} · {item.location}
                     </span>
                   </div>
-                  <p className="font-mono text-[11.5px] text-[var(--lp-ink-muted)]">{item.stack}</p>
+                  <p className="font-mono text-[13px] text-[var(--lp-ink-muted)]">{item.stack}</p>
                 </div>
 
                 <div className="flex items-center justify-between sm:justify-end gap-6 shrink-0">
-                  <div className="w-32 space-y-1">
-                    <div className="flex items-baseline justify-between font-mono text-[11.5px]">
+                  <div className="w-36 space-y-1">
+                    <div className="flex items-baseline justify-between font-mono text-[13px]">
                       <span className="font-semibold text-[var(--lp-ink)]">{item.score}%</span>
                       <span style={{ color: tier.color }}>{tier.label}</span>
                     </div>
@@ -495,7 +495,7 @@ function DiscoveryView() {
                   <button
                     type="button"
                     onClick={() => toggleSave(item.id)}
-                    className={`min-w-[74px] text-right font-mono text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`min-w-[82px] text-right font-mono text-[13px] font-semibold transition-colors cursor-pointer ${
                       isSaved
                         ? 'text-[var(--lp-green)]'
                         : 'text-[var(--lp-ink-secondary)] hover:text-[var(--lp-brand)]'
@@ -513,7 +513,7 @@ function DiscoveryView() {
           <p className="font-display text-base font-semibold text-[var(--lp-ink)]">
             No sample roles match "{query}"
           </p>
-          <p className="text-xs text-[var(--lp-ink-secondary)] mt-1">
+          <p className="text-sm text-[var(--lp-ink-secondary)] mt-1">
             Try Frontend, Go, Platform, or Remote.
           </p>
         </div>
@@ -530,7 +530,7 @@ function AnalyticsView() {
     <div className="p-5 sm:p-7 space-y-7">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--lp-line)]">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--lp-ink-muted)]">
+          <p className="font-mono text-[13px] uppercase tracking-[0.12em] text-[var(--lp-ink-muted)]">
             Pipeline Telemetry
           </p>
           <h4 className="font-display text-lg font-bold text-[var(--lp-ink)] mt-0.5">
@@ -554,13 +554,13 @@ function AnalyticsView() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-0 sm:divide-x divide-[var(--lp-line)]">
         {data.metrics.map((m, i) => (
           <div key={m.label} className={i === 0 ? 'sm:pr-6' : i === 1 ? 'sm:px-6' : 'sm:pl-6'}>
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--lp-ink-muted)]">
+            <p className="font-mono text-[13px] uppercase tracking-[0.1em] text-[var(--lp-ink-muted)]">
               {m.label}
             </p>
             <p className="font-display text-3xl sm:text-4xl font-bold tracking-tight mt-1" style={{ color: m.color }}>
               {m.value}
             </p>
-            <p className="font-mono text-xs text-[var(--lp-ink-secondary)] mt-1">{m.delta}</p>
+            <p className="font-mono text-[13.5px] text-[var(--lp-ink-secondary)] mt-1">{m.delta}</p>
           </div>
         ))}
       </div>
@@ -570,7 +570,7 @@ function AnalyticsView() {
         <div className="lg:col-span-6 space-y-4">
           {data.funnel.map((row) => (
             <div key={`${windowKey}-${row.stage}`} className="space-y-1.5">
-              <div className="flex items-baseline justify-between font-mono text-xs">
+              <div className="flex items-baseline justify-between font-mono text-[13px]">
                 <span className="text-[var(--lp-ink)] font-medium">{row.stage}</span>
                 <span className="text-[var(--lp-ink-secondary)]">
                   {row.count} · {row.pct}% of tracked
@@ -588,7 +588,7 @@ function AnalyticsView() {
 
         {/* Clean SVG Velocity Sparkline */}
         <div className="lg:col-span-6 space-y-2">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--lp-ink-muted)]">
+          <p className="font-mono text-[13px] uppercase tracking-[0.12em] text-[var(--lp-ink-muted)]">
             Submission Activity Trend
           </p>
           <svg
@@ -637,7 +637,7 @@ function StrategistView() {
     <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--lp-line)]">
       {/* Left: Opt-in permission switches */}
       <div className="lg:col-span-6 p-5 sm:p-7 space-y-5">
-        <div className="flex items-center justify-between pb-3 border-b border-[var(--lp-line)] font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--lp-ink-muted)]">
+        <div className="flex items-center justify-between pb-3 border-b border-[var(--lp-line)] font-mono text-[13px] uppercase tracking-[0.12em] text-[var(--lp-ink-muted)]">
           <span>Explicit Context Gates</span>
           <span style={{ color: activeCount > 0 ? 'var(--lp-green)' : 'var(--lp-ink-muted)' }}>
             {activeCount} / {STRATEGIST_GATES.length} Enabled
@@ -653,7 +653,7 @@ function StrategistView() {
                   <p className="font-display text-[14.5px] font-semibold text-[var(--lp-ink)]">
                     {gate.title}
                   </p>
-                  <p className="text-xs text-[var(--lp-ink-muted)] mt-0.5">{gate.desc}</p>
+                  <p className="text-[13.5px] text-[var(--lp-ink-muted)] mt-0.5">{gate.desc}</p>
                 </div>
                 <ToggleSwitch
                   checked={on}
@@ -670,7 +670,7 @@ function StrategistView() {
       {/* Right: Live context response reflecting toggled gates */}
       <div className="lg:col-span-6 p-5 sm:p-7 flex flex-col justify-between gap-6 bg-[var(--lp-surface-subtle)]">
         <div className="space-y-4">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--lp-brand)]">
+          <p className="font-mono text-[13px] uppercase tracking-[0.12em] text-[var(--lp-brand)]">
             Grounded Strategy Preview
           </p>
           <p className="font-display text-lg font-semibold text-[var(--lp-ink)] leading-snug">
@@ -732,7 +732,7 @@ function StrategistView() {
           </div>
         </div>
 
-        <p className="pt-4 border-t border-[var(--lp-line)] font-mono text-[11px] text-[var(--lp-ink-muted)]">
+        <p className="pt-4 border-t border-[var(--lp-line)] font-mono text-[13px] text-[var(--lp-ink-muted)]">
           All 7 categories default to off in your account; 2 are pre-enabled here for preview.
         </p>
       </div>
@@ -746,36 +746,33 @@ export default function WorkspaceShowcase() {
   return (
     <section
       id="workspace"
-      className="lp-reveal lp-band-alt relative py-28 lg:py-36"
+      className="lp-band-alt relative py-28 lg:py-36"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-16 lg:space-y-24">
         {/* Evolexa-native Chapter Header + Narrative Context */}
-        <SectionIntro
-          index="01"
-          eyebrow="Live Product Stage"
-          heading="One workspace, built for"
-          accent="momentum."
-          description="Switch modules below to test the pipeline, discovery ledger, funnels, and permission gates live."
-          docLink={{ to: '/docs/pipeline-and-dashboard', label: 'Pipeline docs' }}
-          notes={WORKSPACE_NOTES}
-        />
+        <div className="lp-reveal">
+          <SectionIntro
+            index="01"
+            eyebrow="Live Product Stage"
+            heading="One workspace, built for"
+            accent="momentum."
+            description="Switch modules below to test the pipeline, discovery ledger, funnels, and permission gates live."
+            docLink={{ to: '/docs/pipeline-and-dashboard', label: 'Pipeline docs' }}
+            notes={WORKSPACE_NOTES}
+          />
+        </div>
 
         {/* Full-Width Hardware-Grade Interactive App Bezel */}
-        <div className="space-y-5">
+        <div className="lp-reveal space-y-5">
           <div className="lp-hero-orbit-shell">
-            <div aria-hidden="true" className="lp-hero-orbit-halo">
-              <div className="lp-hero-orbit-spinner" />
-            </div>
-            <div aria-hidden="true" className="lp-hero-orbit-clip">
-              <div className="lp-hero-orbit-spinner" />
-            </div>
+            <div aria-hidden="true" className="lp-hero-orbit-halo" />
 
             <div className="lp-hero-orbit-inner">
               {/* Application Chrome Bar */}
-              <div className="px-4 sm:px-6 py-3.5 border-b border-[var(--lp-line)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="px-3.5 sm:px-6 py-3 sm:py-3.5 border-b border-[var(--lp-line)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <BrandLogo className="h-5 w-5 shrink-0" alt="" />
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--lp-ink-muted)] truncate">
+                  <span className="font-mono text-[13px] uppercase tracking-[0.12em] text-[var(--lp-ink-muted)] truncate">
                     Evolexa Workspace · Sample Data
                   </span>
                 </div>
@@ -801,7 +798,7 @@ export default function WorkspaceShowcase() {
             </div>
           </div>
 
-          <p className="font-mono text-xs text-[var(--lp-ink-muted)]">
+          <p className="font-mono text-[13.5px] text-[var(--lp-ink-muted)]">
             Interactive preview using sample roles.
           </p>
         </div>

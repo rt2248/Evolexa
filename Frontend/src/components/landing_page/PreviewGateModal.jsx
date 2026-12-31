@@ -86,17 +86,17 @@ export default function PreviewGateModal({ items = [], activeId, onSelect, onClo
               className="w-2 h-2 rounded-full shrink-0"
               style={{ background: 'var(--lp-brand)' }}
             />
-            <span className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--lp-ink)] font-semibold truncate">
+            <span className="font-mono text-[13px] uppercase tracking-[0.12em] text-[var(--lp-ink)] font-semibold truncate">
               {item.label} Preview
             </span>
-            <span className="hidden sm:inline font-mono text-xs text-[var(--lp-ink-muted)] truncate">
+            <span className="hidden sm:inline font-mono text-[13px] text-[var(--lp-ink-muted)] truncate">
               evolexa.app{item.to}
             </span>
           </div>
 
           <div className="flex items-center gap-4 shrink-0">
             {/* Compact tour stepper */}
-            <div className="hidden sm:flex items-center gap-2 font-mono text-xs text-[var(--lp-ink-muted)]">
+            <div className="hidden sm:flex items-center gap-2 font-mono text-[13px] text-[var(--lp-ink-muted)]">
               <button
                 type="button"
                 onClick={() => goStep(-1)}

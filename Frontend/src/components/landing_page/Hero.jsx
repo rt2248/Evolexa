@@ -61,8 +61,8 @@ const MILESTONES = [
     y: 330,
     num: '03',
     label: 'INTERVIEW',
-    detail: 'Prep brief & contacts linked',
-    detailLines: ['Prep brief & contacts linked'],
+    detail: 'Prep brief & timeline logged',
+    detailLines: ['Prep brief & timeline logged'],
     detailX: 1080,
     detailY: 288,
     detailAnchor: 'middle',
@@ -93,9 +93,9 @@ export default function Hero({ theme = 'dark' }) {
   const nodeCutout = isLight ? '#F2F0EC' : '#0E1013'
   const toneColors = {
     base: isLight ? '#3B424D' : '#D4D9E0',
-    cyan: isLight ? '#087FAD' : '#76D9F5',
-    brand: isLight ? '#946B00' : '#FDE047',
-    green: isLight ? '#14875F' : '#22C55E',
+    cyan: isLight ? '#066C92' : '#76D9F5',
+    brand: isLight ? '#7D5900' : '#FDE047',
+    green: isLight ? '#0E6D4C' : '#22C55E',
   }
 
   // Serene mount entrance + scroll-linked parallax + scroll-scrubbed trajectory highlight
@@ -144,7 +144,7 @@ export default function Hero({ theme = 'dark' }) {
       ref={heroRef}
       id="top"
       aria-label="Evolexa Career Operating Environment"
-      className="relative isolate min-h-[100svh] w-full flex flex-col justify-between overflow-hidden"
+      className="relative isolate min-h-[88svh] sm:min-h-[100svh] w-full flex flex-col justify-end sm:justify-between overflow-hidden"
     >
       {/* Dual-layer cross-fading 4K studio backdrop with local onError fallback (no blank flash on theme switch) */}
       <div className="lp-poster-parallax absolute inset-0 -z-30 overflow-hidden pointer-events-none select-none">
@@ -185,11 +185,11 @@ export default function Hero({ theme = 'dark' }) {
       {/* Directional contrast vignette blending seamlessly into the page canvas below */}
       <div aria-hidden="true" className="lp-poster-scrim absolute inset-0 -z-20 pointer-events-none" />
 
-      {/* Architectural S-arc trajectory with calm hover whisper captions (never hijacks headline) */}
+      {/* Architectural S-arc trajectory — safe-framed with meet so all 4 nodes stay visible across tablet & desktop */}
       <svg
         viewBox="0 0 1440 900"
-        preserveAspectRatio="xMidYMid slice"
-        className="lp-poster-blueprint pointer-events-none absolute inset-0 w-full h-full z-[5] hidden sm:block"
+        preserveAspectRatio="xMidYMid meet"
+        className="lp-poster-blueprint pointer-events-none absolute inset-x-3 sm:inset-x-5 lg:inset-0 inset-y-0 w-[calc(100%-1.5rem)] sm:w-[calc(100%-2.5rem)] lg:w-full h-full z-[5] hidden sm:block"
         aria-label="Application pipeline trajectory"
       >
         <defs>
@@ -280,14 +280,14 @@ export default function Hero({ theme = 'dark' }) {
 
               <text
                 x={node.x}
-                y={node.y + 33}
+                y={node.y + 36}
                 textAnchor="middle"
                 fill={color}
-                fillOpacity={isHovered ? '1' : '0.88'}
+                fillOpacity={isHovered ? '1' : '0.92'}
                 fontFamily="Evolexa Mono, ui-monospace, monospace"
-                fontSize="11.5"
+                fontSize="14"
                 fontWeight={isHovered ? '700' : '600'}
-                letterSpacing="1.6"
+                letterSpacing="1.4"
               >
                 {node.num} {node.label}
               </text>
@@ -295,16 +295,16 @@ export default function Hero({ theme = 'dark' }) {
               {/* Properly aligned hover caption anchored clear of the dashed arc */}
               <text
                 x={node.detailX}
-                y={node.detailY}
+                y={node.detailY - 4}
                 textAnchor={node.detailAnchor}
                 fill={isLight ? '#17191E' : '#F5F5F5'}
-                fillOpacity={isHovered ? '0.94' : '0'}
+                fillOpacity={isHovered ? '0.96' : '0'}
                 fontFamily="Evolexa Andika, sans-serif"
-                fontSize="12.5"
+                fontSize="15"
                 style={{ transition: 'fill-opacity 240ms ease', pointerEvents: 'none' }}
               >
                 {node.detailLines.map((line, i) => (
-                  <tspan key={line} x={node.detailX} dy={i === 0 ? 0 : 17}>
+                  <tspan key={line} x={node.detailX} dy={i === 0 ? 0 : 20}>
                     {line}
                   </tspan>
                 ))}
@@ -314,45 +314,48 @@ export default function Hero({ theme = 'dark' }) {
         })}
       </svg>
 
-      {/* Top Anchor — Single Confident Brand Headline */}
-      <div className="lp-poster-top relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 pt-28 sm:pt-32 lg:pt-36 pointer-events-none">
-        <p className="font-mono text-sm sm:text-base font-semibold uppercase tracking-[0.22em] text-[var(--lp-brand)] mb-4">
+      {/* Top Anchor — Unified Editorial Lockup on mobile (< sm), original corner-anchored poster on sm+/desktop */}
+      <div className="lp-poster-top relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 pt-24 pb-7 sm:pb-0 sm:pt-32 lg:pt-36 pointer-events-none">
+        <p className="font-mono text-sm sm:text-base font-semibold uppercase tracking-[0.2em] sm:tracking-[0.22em] text-[var(--lp-brand)] mb-3 sm:mb-4">
           Career Operating Environment
         </p>
         <h1 className="lp-poster-title text-[var(--lp-ink)] uppercase">
           Every role.
         </h1>
-        <p className="mt-5 max-w-md text-[15.5px] sm:text-base leading-[1.65] text-[var(--lp-ink-secondary)]">
+        <span className="lp-poster-title-accent block sm:hidden -mt-0.5">
+          In motion.
+        </span>
+        <p className="mt-4 sm:mt-5 max-w-md text-base sm:text-[17px] leading-[1.65] text-[var(--lp-ink-secondary)]">
           Fit scoring, tracking, and opt-in strategy.
         </p>
       </div>
 
-      {/* Bottom Anchor — Static Primary CTA Left, Monumental Italic Accent Right */}
-      <div className="lp-poster-bottom relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 pb-8 sm:pb-10 flex flex-col gap-6 pointer-events-none">
-        <div className="flex flex-col-reverse lg:flex-row lg:items-end justify-between gap-8 lg:gap-10">
-          <div className="flex flex-wrap items-center gap-6 pointer-events-auto">
+      {/* Bottom Anchor — Static Primary CTA Left, Monumental Italic Accent Right (sm+/desktop untouched) */}
+      <div className="lp-poster-bottom relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 pb-8 sm:pb-10 flex flex-col gap-5 sm:gap-6 pointer-events-none">
+        <div className="flex flex-col-reverse lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 lg:gap-10">
+          <div className="flex flex-wrap items-center gap-5 sm:gap-6 pointer-events-auto">
             <Link
               to="/signup"
-              className="lp-btn-primary inline-flex items-center justify-center h-12 px-14 sm:px-16 rounded-xl text-lg sm:text-[19px] font-semibold tracking-tight"
+              className="lp-btn-primary inline-flex items-center justify-center h-12 px-12 sm:px-16 rounded-xl text-lg sm:text-[19px] font-semibold tracking-tight"
             >
               Start free
             </Link>
             <Link
               to="/docs"
-              className="lp-nav-link font-display text-[15px] font-semibold"
+              className="lp-nav-link font-display text-base font-semibold"
             >
               Read docs
             </Link>
           </div>
 
-          <div className="lg:text-right pb-2">
+          <div className="hidden sm:block lg:text-right pb-2">
             <span className="lp-poster-title-accent block">
               In motion.
             </span>
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-4 pt-2 min-h-[28px] font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--lp-ink-muted)] pointer-events-auto">
+        <div className="flex items-center justify-between gap-4 pt-2 min-h-[28px] font-mono text-[13px] sm:text-sm uppercase tracking-[0.14em] text-[var(--lp-ink-muted)] pointer-events-auto">
           <span className="hidden sm:inline">Hover nodes to inspect stages</span>
           <a href="#workspace" className="sm:ml-auto hover:text-[var(--lp-brand)] transition-colors shrink-0">
             Scroll to inspect

@@ -105,11 +105,11 @@
   --lp-ink-muted: #545D68;
   --lp-line: rgba(23, 25, 30, 0.10);
   --lp-line-strong: rgba(23, 25, 30, 0.20);
-  --lp-brand: #946B00;
+  --lp-brand: #7D5900;
   --lp-hover-link: #17191E;
   --lp-brand-ink: #FFFFFF;
-  --lp-cyan: #087FAD;
-  --lp-green: #14875F;
+  --lp-cyan: #066C92;
+  --lp-green: #0E6D4C;
   --lp-shadow-hero:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
     0 28px 64px -32px rgba(15, 23, 42, 0.18),
@@ -139,7 +139,7 @@
 }
 
 .landing-page[data-theme='light'] .lp-italic-accent {
-  background: linear-gradient(100deg, #946B00 0%, #4E5B3A 48%, #087FAD 100%);
+  background: linear-gradient(100deg, #7D5900 0%, #445333 48%, #066C92 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -188,8 +188,38 @@
   transition: padding 620ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Soft top-edge feather veil behind the floating gap so scrolling copy dissolves instead of slicing hard */
+.lp-nav-shell::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--lp-bg) 88%, transparent) 0%,
+    color-mix(in srgb, var(--lp-bg) 48%, transparent) 46%,
+    transparent 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lp-nav-shell.is-floating::before {
+  opacity: 1;
+}
+
 .lp-nav-shell.is-floating {
-  padding: 14px 20px 0;
+  padding: 10px 10px 0;
+}
+
+@media (min-width: 768px) {
+  .lp-nav-shell.is-floating {
+    padding: 14px 20px 0;
+  }
 }
 
 .lp-nav {
@@ -236,13 +266,14 @@
 .lp-nav-floating {
   width: min(100%, 1024px);
   border-radius: 28px;
-  background-color: rgba(12, 14, 19, 0.80);
+  background-color: rgba(11, 13, 18, 0.84);
   border-color: rgba(255, 255, 255, 0.14);
-  -webkit-backdrop-filter: blur(24px) saturate(175%);
-  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(36px) saturate(150%);
+  backdrop-filter: blur(36px) saturate(150%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.10),
-    0 18px 42px -18px rgba(0, 0, 0, 0.85);
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+    0 18px 44px -18px rgba(0, 0, 0, 0.86);
 }
 
 .lp-nav-floating .lp-nav-inner {
@@ -251,11 +282,12 @@
 }
 
 .landing-page[data-theme='light'] .lp-nav-floating {
-  background-color: rgba(255, 255, 255, 0.82);
+  background-color: rgba(255, 255, 255, 0.84);
   border-color: rgba(23, 25, 30, 0.12);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    0 16px 38px -18px rgba(15, 23, 42, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(23, 25, 30, 0.04),
+    0 16px 40px -18px rgba(15, 23, 42, 0.18),
     0 4px 12px -4px rgba(15, 23, 42, 0.06);
 }
 
@@ -633,65 +665,67 @@
   animation: lp-arch-stage-in 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-/* Calm revolving perimeter beam on the flagship interactive Workspace stage */
+/* Seamless CSS @property conic border — zero rotating square clipping or subpixel seams on any viewport */
+@property --lp-orbit-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
 .lp-hero-orbit-shell {
+  --lp-orbit-angle: 0deg;
   position: relative;
   border-radius: 1rem;
-  padding: 1.5px;
-  background: var(--lp-line);
+  padding: 1px;
+  background:
+    conic-gradient(
+      from var(--lp-orbit-angle),
+      transparent 0deg,
+      transparent 196deg,
+      rgba(253, 224, 71, 0.10) 238deg,
+      rgba(253, 224, 71, 0.72) 280deg,
+      rgba(254, 248, 220, 0.66) 310deg,
+      rgba(118, 217, 245, 0.62) 336deg,
+      rgba(34, 197, 94, 0.50) 352deg,
+      transparent 360deg
+    ),
+    var(--lp-line);
+  animation: lp-orbit-angle-spin 14s linear infinite;
   isolation: isolate;
 }
 
-.lp-hero-orbit-clip {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.lp-hero-orbit-spinner {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 170%;
-  aspect-ratio: 1 / 1;
-  transform: translate(-50%, -50%) rotate(0deg);
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    transparent 200deg,
-    rgba(253, 224, 71, 0.08) 244deg,
-    rgba(253, 224, 71, 0.56) 284deg,
-    rgba(254, 248, 220, 0.48) 312deg,
-    rgba(118, 217, 245, 0.46) 338deg,
-    rgba(34, 197, 94, 0.36) 352deg,
-    transparent 360deg
-  );
-  animation: lp-orbit-revolve 14s linear infinite;
-  will-change: transform;
-}
-
-.landing-page[data-theme='light'] .lp-hero-orbit-spinner {
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    transparent 200deg,
-    rgba(148, 107, 0, 0.06) 244deg,
-    rgba(148, 107, 0, 0.48) 284deg,
-    rgba(176, 135, 26, 0.40) 312deg,
-    rgba(8, 127, 173, 0.42) 338deg,
-    rgba(20, 135, 95, 0.32) 352deg,
-    transparent 360deg
-  );
+.landing-page[data-theme='light'] .lp-hero-orbit-shell {
+  background:
+    conic-gradient(
+      from var(--lp-orbit-angle),
+      transparent 0deg,
+      transparent 196deg,
+      rgba(125, 89, 0, 0.08) 238deg,
+      rgba(125, 89, 0, 0.58) 280deg,
+      rgba(176, 135, 26, 0.48) 310deg,
+      rgba(6, 108, 146, 0.52) 336deg,
+      rgba(14, 109, 76, 0.42) 352deg,
+      transparent 360deg
+    ),
+    var(--lp-line);
 }
 
 .lp-hero-orbit-halo {
   position: absolute;
   inset: -4px;
   border-radius: calc(1rem + 4px);
-  overflow: hidden;
+  background: conic-gradient(
+    from var(--lp-orbit-angle),
+    transparent 0deg,
+    transparent 196deg,
+    rgba(253, 224, 71, 0.08) 238deg,
+    rgba(253, 224, 71, 0.56) 280deg,
+    rgba(254, 248, 220, 0.48) 310deg,
+    rgba(118, 217, 245, 0.46) 336deg,
+    rgba(34, 197, 94, 0.36) 352deg,
+    transparent 360deg
+  );
+  animation: lp-orbit-angle-spin 14s linear infinite;
   filter: blur(15px);
   opacity: 0.18;
   pointer-events: none;
@@ -699,6 +733,17 @@
 }
 
 .landing-page[data-theme='light'] .lp-hero-orbit-halo {
+  background: conic-gradient(
+    from var(--lp-orbit-angle),
+    transparent 0deg,
+    transparent 196deg,
+    rgba(125, 89, 0, 0.06) 238deg,
+    rgba(125, 89, 0, 0.48) 280deg,
+    rgba(176, 135, 26, 0.40) 310deg,
+    rgba(6, 108, 146, 0.42) 336deg,
+    rgba(14, 109, 76, 0.32) 352deg,
+    transparent 360deg
+  );
   opacity: 0.11;
   filter: blur(16px);
 }
@@ -706,7 +751,7 @@
 .lp-hero-orbit-inner {
   position: relative;
   z-index: 1;
-  border-radius: calc(1rem - 1.5px);
+  border-radius: calc(1rem - 1px);
   background: #0F1217;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 32px 72px -28px rgba(0, 0, 0, 0.90);
   overflow: hidden;
@@ -720,18 +765,19 @@
     0 4px 16px -4px rgba(15, 23, 42, 0.06);
 }
 
-@keyframes lp-orbit-revolve {
+@keyframes lp-orbit-angle-spin {
   from {
-    transform: translate(-50%, -50%) rotate(0deg);
+    --lp-orbit-angle: 0deg;
   }
   to {
-    transform: translate(-50%, -50%) rotate(360deg);
+    --lp-orbit-angle: 360deg;
   }
 }
 
 /* Full-bleed poster hero protective vignette melting into the band below */
 .lp-poster-scrim {
   background:
+    radial-gradient(58% 42% at 14% 16%, rgba(0, 0, 0, 0.50) 0%, transparent 72%),
     linear-gradient(180deg, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0.06) 36%, rgba(0, 0, 0, 0.22) 66%, #06080B 100%),
     linear-gradient(90deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.06) 52%, rgba(0, 0, 0, 0.22) 100%);
 }
@@ -740,6 +786,19 @@
   background:
     linear-gradient(180deg, rgba(245, 246, 248, 0.72) 0%, rgba(245, 246, 248, 0.14) 36%, rgba(245, 246, 248, 0.24) 64%, #EDF0F4 100%),
     linear-gradient(90deg, rgba(245, 246, 248, 0.66) 0%, rgba(245, 246, 248, 0.08) 54%, rgba(245, 246, 248, 0.36) 100%);
+}
+
+/* Mobile-only bottom grounding scrim so the unified Option 1 hero lockup reads crisply over the desk */
+@media (max-width: 639px) {
+  .lp-poster-scrim {
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.06) 30%, rgba(0, 0, 0, 0.52) 60%, rgba(6, 8, 11, 0.90) 88%, #06080B 100%);
+  }
+
+  .landing-page[data-theme='light'] .lp-poster-scrim {
+    background:
+      linear-gradient(180deg, rgba(245, 246, 248, 0.42) 0%, rgba(245, 246, 248, 0.06) 28%, rgba(245, 246, 248, 0.56) 60%, rgba(237, 240, 244, 0.92) 88%, #EDF0F4 100%);
+  }
 }
 
 /* Monumental poster hero display type */
@@ -768,7 +827,7 @@
 }
 
 .landing-page[data-theme='light'] .lp-poster-title-accent {
-  background: linear-gradient(100deg, #946B00 0%, #4E5B3A 48%, #087FAD 100%);
+  background: linear-gradient(100deg, #7D5900 0%, #445333 48%, #066C92 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -858,16 +917,51 @@
   box-shadow: 0 0 0 3px rgba(148, 107, 0, 0.16);
 }
 
+/* Symmetric full-page Dark <-> Light dissolve via CSS View Transitions API */
+@keyframes lp-theme-vt-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+html[data-theme-vt='true']::view-transition-group(root) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme-vt='true']::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  z-index: 1;
+}
+
+html[data-theme-vt='true']::view-transition-new(root) {
+  animation: lp-theme-vt-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  mix-blend-mode: normal;
+  z-index: 2;
+}
+
+/* Snap child image/icon transitions during View Transition capture so new snapshot is fully settled */
+html[data-theme-vt='true'] .lp-poster-parallax img,
+html[data-theme-vt='true'] .lp-nav-link,
+html[data-theme-vt='true'] .lp-nav,
+html[data-theme-vt='true'] button svg {
+  transition: none !important;
+}
+
 html:has(.landing-page) {
   scroll-behavior: smooth;
 }
 
 .landing-page .lp-reveal {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(16px);
   transition:
-    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .landing-page .lp-reveal.lp-in-view {
@@ -916,9 +1010,10 @@ html:has(.landing-page) {
   .lp-preview-sparkles {
     display: none !important;
   }
-  .lp-hero-orbit-spinner {
+  .lp-hero-orbit-shell,
+  .lp-hero-orbit-halo {
     animation: none !important;
-    transform: translate(-50%, -50%) rotate(40deg) !important;
+    --lp-orbit-angle: 40deg !important;
   }
   .lp-arch-link-packet-1,
   .lp-arch-link-packet-2 {

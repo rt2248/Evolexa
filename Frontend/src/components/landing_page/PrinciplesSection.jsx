@@ -35,10 +35,11 @@ const PRINCIPLES = [
 export default function PrinciplesSection() {
   return (
     <section
+      id="principles"
       aria-label="Core engineering principles"
-      className="lp-reveal relative py-28 lg:py-36 border-t border-[var(--lp-line)]"
+      className="relative py-28 lg:py-36 border-t border-[var(--lp-line)]"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-14 lg:space-y-16">
+      <div className="lp-reveal max-w-7xl mx-auto px-5 sm:px-8 space-y-14 lg:space-y-16">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
           <div className="space-y-5">
             <div className="flex items-center gap-3.5 font-mono text-[13px] uppercase tracking-[0.18em]">

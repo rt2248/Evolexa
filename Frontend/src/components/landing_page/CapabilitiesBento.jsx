@@ -72,26 +72,28 @@ export default function CapabilitiesBento() {
   return (
     <section
       id="features"
-      className="lp-reveal relative py-28 lg:py-36 border-t border-[var(--lp-line)]"
+      className="relative py-28 lg:py-36 border-t border-[var(--lp-line)]"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-20 lg:space-y-28">
         {/* Evolexa-native Chapter Header + Narrative Context */}
-        <SectionIntro
-          index="02"
-          eyebrow="Built as a System"
-          heading="Every signal,"
-          accent="accounted for."
-          description="Each module owns a single clear job across your search—no crowded tables or vague AI grades."
-          docLink={{ to: '/docs/job-search', label: 'Scoring docs' }}
-          notes={BENTO_NOTES}
-        />
+        <div className="lp-reveal">
+          <SectionIntro
+            index="02"
+            eyebrow="Built as a System"
+            heading="Every signal,"
+            accent="accounted for."
+            description="Each module owns a single clear job across your search—no crowded tables or vague AI grades."
+            docLink={{ to: '/docs/job-search', label: 'Scoring docs' }}
+            notes={BENTO_NOTES}
+          />
+        </div>
 
         {/* Row 1 — Deterministic Scoring centered symmetrically (cols 2..11); arrow callout floats independently */}
-        <div className="grid grid-cols-1 lg:grid-cols-12">
+        <div className="lp-reveal grid grid-cols-1 lg:grid-cols-12">
           <article className="lp-bento-tile lg:col-start-2 lg:col-span-10 p-7 sm:p-10 flex flex-col justify-between gap-10">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
               <div className="space-y-3 max-w-lg">
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--lp-brand)]">
+                <p className="font-mono text-sm uppercase tracking-[0.16em] text-[var(--lp-brand)]">
                   Deterministic Scoring
                 </p>
                 <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] leading-tight text-[var(--lp-ink)]">
@@ -106,7 +108,7 @@ export default function CapabilitiesBento() {
                 <p className="font-mono text-5xl sm:text-6xl font-bold tracking-tight leading-none" style={{ color: tier.color }}>
                   {score}
                 </p>
-                <p className="font-mono text-xs uppercase tracking-[0.14em] mt-2" style={{ color: tier.color }}>
+                <p className="font-mono text-sm uppercase tracking-[0.14em] mt-2" style={{ color: tier.color }}>
                   {tier.label}
                 </p>
               </div>
@@ -189,12 +191,12 @@ export default function CapabilitiesBento() {
                           >
                             {signal.label}
                           </span>
-                          <span className="block text-[12px] text-[var(--lp-ink-muted)] truncate mt-0.5">
+                          <span className="block text-[14px] text-[var(--lp-ink-muted)] truncate mt-0.5">
                             {signal.note}
                           </span>
                         </span>
                       </span>
-                      <span className="font-mono text-xs text-[var(--lp-ink-muted)] shrink-0 ml-3">
+                      <span className="font-mono text-sm text-[var(--lp-ink-muted)] shrink-0 ml-3">
                         +{signal.weight}
                       </span>
                     </button>
@@ -206,7 +208,7 @@ export default function CapabilitiesBento() {
         </div>
 
         {/* Row 2 — Dedicated Network Graph Roadmap Band */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="lp-reveal grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-5">
             <p className="font-mono text-sm font-semibold uppercase tracking-[0.18em] text-[var(--lp-cyan)]">
               Network Graph · Coming Soon
@@ -252,7 +254,7 @@ export default function CapabilitiesBento() {
         </div>
 
         {/* Row 3 — Stage History (5-col card left, big readable lead right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="lp-reveal grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <article className="lp-bento-tile lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-7 order-2 lg:order-1">
             <div className="space-y-2">
               <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--lp-green)]">
@@ -300,7 +302,7 @@ export default function CapabilitiesBento() {
         </div>
 
         {/* Row 4 — Dual Native Themes (big readable lead left, compact interactive 5-col card right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="lp-reveal grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-5">
             <p className="font-mono text-sm font-semibold uppercase tracking-[0.18em] text-[var(--lp-brand)]">
               Obsidian &amp; Solar Frost

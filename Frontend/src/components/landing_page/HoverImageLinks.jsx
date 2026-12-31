@@ -546,7 +546,7 @@ export default function HoverImageLinks({
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 lg:gap-12 items-start">
         {groups.map((group) => (
           <div key={group.title} className="min-w-0">
-            <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-[var(--lp-ink-muted)] pb-3 border-b border-[var(--lp-line-strong)]">
+            <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.16em] text-[var(--lp-ink-muted)] pb-3 border-b border-[var(--lp-line-strong)]">
               {group.title}
             </p>
             <ul className="divide-y divide-[var(--lp-line)]">
