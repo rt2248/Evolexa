@@ -9,6 +9,7 @@ import Loader from '../../components/shared/Loader';
 import googleIcon from '../../assets/logos/platforms/google.svg';
 import githubIcon from '../../assets/logos/platforms/github.svg';
 import { getApiUrl } from '../../utils/config';
+import { resolvePostAuthDestination } from '../../utils/authRedirect';
 
 const SignUp = () => {
     const navigate = useNavigate();
@@ -48,7 +49,8 @@ const SignUp = () => {
             }
             console.log("Signup successful: ", result);
             localStorage.setItem('token', result.token);
-            navigate('/dashboard');
+            const destination = await resolvePostAuthDestination(result.token);
+            navigate(destination);
         }
         catch (error) {
             console.error("Network error: ", error);

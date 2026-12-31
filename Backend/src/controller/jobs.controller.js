@@ -1,6 +1,7 @@
 const {
     getJobsByUserId,
     getTrackedListingMap,
+    createManualJob,
     createJobFromListing,
     updateJobStatus,
 } = require("../models/files/jobs.model");
@@ -96,6 +97,44 @@ const addJobFromListing = async (req, res) => {
 };
 
 const VALID_STATUSES = ["saved", "applied", "oa", "interview", "offer", "accepted", "rejected"];
+const MAX_FIELD_LENGTH = 160;
+
+const addManualJob = async (req, res) => {
+    try {
+        const company = typeof req.body?.company === "string" ? req.body.company.trim() : "";
+        const role = typeof req.body?.role === "string" ? req.body.role.trim() : "";
+        const rawStatus = typeof req.body?.status === "string" ? req.body.status.trim().toLowerCase() : "applied";
+        const status = rawStatus || "applied";
+
+        if (!company || company.length > MAX_FIELD_LENGTH) {
+            return res.status(400).json({ message: `Company is required (max ${MAX_FIELD_LENGTH} characters)` });
+        }
+        if (!role || role.length > MAX_FIELD_LENGTH) {
+            return res.status(400).json({ message: `Role is required (max ${MAX_FIELD_LENGTH} characters)` });
+        }
+        if (!VALID_STATUSES.includes(status)) {
+            return res.status(400).json({ message: `Status must be one of: ${VALID_STATUSES.join(", ")}` });
+        }
+
+        const result = await createManualJob(req.user.userId, { company, role, status });
+
+        if (!result.created) {
+            return res.status(409).json({
+                message: "This job is already in your tracker",
+                job: formatJob(result.job),
+            });
+        }
+
+        res.status(201).json({
+            message: "Job added to tracker",
+            job: formatJob(result.job),
+        });
+    }
+    catch (error) {
+        console.log(error);
+        res.status(500).json({ message: "Server error" });
+    }
+};
 
 const changeJobStatus = async (req, res) => {
     try {
@@ -125,4 +164,4 @@ const changeJobStatus = async (req, res) => {
     }
 };
 
-module.exports = { getJobs, getTrackedListings, addJobFromListing, changeJobStatus };
+module.exports = { getJobs, getTrackedListings, addManualJob, addJobFromListing, changeJobStatus };

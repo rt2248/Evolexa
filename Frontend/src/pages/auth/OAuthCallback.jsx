@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import useAppTheme from '../../hooks/useAppTheme';
 import Loader from '../../components/shared/Loader';
+import { resolvePostAuthDestination } from '../../utils/authRedirect';
 import './auth-page.css';
 
 const OAuthCallback = () => {
@@ -23,7 +24,9 @@ const OAuthCallback = () => {
 
         if (token && token.split('.').length === 3) {
             localStorage.setItem('token', token);
-            navigate('/dashboard', { replace: true });
+            resolvePostAuthDestination(token).then((destination) => {
+                navigate(destination, { replace: true });
+            });
             return;
         }
 

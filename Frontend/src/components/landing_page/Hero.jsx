@@ -83,14 +83,12 @@ const MILESTONES = [
   },
 ]
 
-const preloaded = new Set()
-
 export default function Hero({ theme = 'dark' }) {
   const isLight = theme === 'light'
   const heroRef = useRef(null)
   const [hoveredNode, setHoveredNode] = useState(null)
+  const [fallbackModes, setFallbackModes] = useState({ dark: false, light: false })
 
-  const bg = HERO_BACKDROPS[isLight ? 'light' : 'dark']
   const baseStrokeColor = isLight ? 'rgba(23, 25, 30, 0.24)' : 'rgba(255, 255, 255, 0.22)'
   const nodeCutout = isLight ? '#F2F0EC' : '#0E1013'
   const toneColors = {
@@ -99,19 +97,6 @@ export default function Hero({ theme = 'dark' }) {
     brand: isLight ? '#946B00' : '#FDE047',
     green: isLight ? '#14875F' : '#22C55E',
   }
-
-  // Preload alternate theme hero photograph once so Dark <-> Light switches feel instantaneous
-  useEffect(() => {
-    const other = HERO_BACKDROPS[isLight ? 'dark' : 'light']
-    const preloadUrl = other.cloudinary
-      ? other.cloudinary.replace('/upload/', '/upload/f_auto,q_auto:best,w_1920/')
-      : other.jpg
-    if (!preloaded.has(preloadUrl) && typeof Image !== 'undefined') {
-      preloaded.add(preloadUrl)
-      const img = new Image()
-      img.src = preloadUrl
-    }
-  }, [isLight])
 
   // Serene mount entrance + scroll-linked parallax + scroll-scrubbed trajectory highlight
   useEffect(() => {
@@ -154,11 +139,6 @@ export default function Hero({ theme = 'dark' }) {
     return () => ctx.revert()
   }, [])
 
-  const cloudSrcSet = buildCloudinarySrcSet(bg.cloudinary)
-  const cloudFallback = bg.cloudinary
-    ? bg.cloudinary.replace('/upload/', '/upload/f_auto,q_auto:best,w_1920/')
-    : null
-
   return (
     <section
       ref={heroRef}
@@ -166,20 +146,40 @@ export default function Hero({ theme = 'dark' }) {
       aria-label="Evolexa Career Operating Environment"
       className="relative isolate min-h-[100svh] w-full flex flex-col justify-between overflow-hidden"
     >
-      {/* Full-bleed 4K studio backdrop with gentle scroll-linked depth */}
+      {/* Dual-layer cross-fading 4K studio backdrop with local onError fallback (no blank flash on theme switch) */}
       <div className="lp-poster-parallax absolute inset-0 -z-30 overflow-hidden pointer-events-none select-none">
-        <img
-          src={cloudFallback || bg.jpg}
-          srcSet={cloudSrcSet || undefined}
-          sizes={cloudSrcSet ? '100vw' : undefined}
-          alt=""
-          aria-hidden="true"
-          width={cloudSrcSet ? undefined : 3840}
-          height={cloudSrcSet ? undefined : 2160}
-          decoding="async"
-          fetchPriority="high"
-          className="w-full h-full object-cover object-center"
-        />
+        {['dark', 'light'].map((mode) => {
+          const entry = HERO_BACKDROPS[mode]
+          const useLocal = fallbackModes[mode] || !entry.cloudinary
+          const modeSrcSet = useLocal ? null : buildCloudinarySrcSet(entry.cloudinary)
+          const modeSrc = useLocal
+            ? entry.jpg
+            : entry.cloudinary.replace('/upload/', '/upload/f_auto,q_auto:best,w_1920/')
+          const active = (isLight ? 'light' : 'dark') === mode
+
+          return (
+            <img
+              key={mode}
+              src={modeSrc}
+              srcSet={modeSrcSet || undefined}
+              sizes={modeSrcSet ? '100vw' : undefined}
+              alt=""
+              aria-hidden="true"
+              width={useLocal ? 3840 : undefined}
+              height={useLocal ? 2160 : undefined}
+              decoding={active ? 'sync' : 'async'}
+              fetchPriority={active ? 'high' : 'low'}
+              onError={() => {
+                if (!useLocal) {
+                  setFallbackModes((prev) => (prev[mode] ? prev : { ...prev, [mode]: true }))
+                }
+              }}
+              className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ease-out motion-reduce:transition-none ${
+                active ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          )
+        })}
       </div>
 
       {/* Directional contrast vignette blending seamlessly into the page canvas below */}

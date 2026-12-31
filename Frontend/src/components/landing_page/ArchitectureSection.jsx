@@ -96,7 +96,7 @@ const TOPOLOGY_MODES = {
         id: 'gate',
         tag: 'PERMISSION',
         title: 'Explicit Toggle Gate',
-        detail: 'All four context categories default to off. Enable only what the current coaching question needs.',
+        detail: 'All seven context categories default to off. Enable only what the current coaching question needs.',
         tone: 'green',
       },
       {

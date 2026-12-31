@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import useAppTheme from '../../hooks/useAppTheme'
+import { savePostAuthRedirect } from '../../utils/authRedirect'
 import { renderFooterPreview } from './FooterPreviewCards'
 
 /**
@@ -62,11 +63,7 @@ export default function PreviewGateModal({ items = [], activeId, onSelect, onClo
   }
 
   const handleIntentNav = () => {
-    try {
-      sessionStorage.setItem('post_auth_redirect', item.to)
-    } catch {
-      // Ignore storage restrictions
-    }
+    savePostAuthRedirect(item.to)
     onClose?.()
   }
 

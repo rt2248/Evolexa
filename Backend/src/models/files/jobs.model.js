@@ -54,6 +54,61 @@ const getTrackedListingMap = async (userId) => {
     return result.rows;
 };
 
+// Creates a manual job entry at the chosen stage unless normalized company+role already exists.
+const createManualJob = async (userId, { company, role, status = "applied" }) => {
+    const client = await pool.connect();
+    try {
+        await client.query("BEGIN");
+
+        await client.query("SELECT pg_advisory_xact_lock(hashtext($1))", [userId]);
+
+        const existing = await client.query(
+            `SELECT *
+             FROM jobs
+             WHERE user_id = $1
+               AND ${norm("company")} = ${norm("$2")}
+               AND ${norm("role")} = ${norm("$3")}
+             ORDER BY created_at DESC
+             LIMIT 1`,
+            [userId, company, role]
+        );
+        if (existing.rows.length > 0) {
+            await client.query("ROLLBACK");
+            return { created: false, job: existing.rows[0] };
+        }
+
+        const inserted = await client.query(
+            `INSERT INTO jobs (user_id, company, role, status, applied_date)
+             VALUES (
+                 $1,
+                 $2,
+                 $3,
+                 $4::job_status,
+                 CASE WHEN $4::job_status = 'saved'::job_status THEN NULL ELSE CURRENT_DATE END
+             )
+             RETURNING *`,
+            [userId, company, role, status]
+        );
+
+        await recordStatusHistory(client, {
+            jobId: inserted.rows[0].id,
+            userId,
+            fromStatus: null,
+            toStatus: status,
+        });
+
+        await client.query("COMMIT");
+        return { created: true, job: inserted.rows[0] };
+    }
+    catch (error) {
+        await client.query("ROLLBACK").catch(() => { });
+        throw error;
+    }
+    finally {
+        client.release();
+    }
+};
+
 // Creates a 'saved' job from a listing unless one already matches.
 const createJobFromListing = async (userId, listingId) => {
     const client = await pool.connect();
@@ -213,6 +268,7 @@ const getJobStatusHistory = async (userId, jobId) => {
 module.exports = {
     getJobsByUserId,
     getTrackedListingMap,
+    createManualJob,
     createJobFromListing,
     updateJobStatus,
     getJobStatusHistory,

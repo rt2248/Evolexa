@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react'
 import BrandLogo from '../shared/BrandLogo'
 import SlidingTabs from '../shared/SlidingTabs'
 import ToggleSwitch from '../shared/ToggleSwitch'
+import { STATUS_META, STATUS_ORDER } from '../../constants/jobStatus'
 import SectionIntro from './SectionIntro'
 
 const WORKSPACE_NOTES = [
@@ -9,7 +10,7 @@ const WORKSPACE_NOTES = [
     tag: 'Pipeline',
     title: 'Seven-stage pipeline control',
     description:
-      'Move roles from Saved through Offer, Accepted, or Rejected while keeping each timestamp and next step attached.',
+      'Move roles from Saved through Online Assessment, Interview, Offer, Accepted, or Rejected with every transition logged.',
   },
   {
     tag: 'Discovery',
@@ -21,7 +22,7 @@ const WORKSPACE_NOTES = [
     tag: 'Opt-In AI',
     title: 'Analytics & opt-in strategy',
     description:
-      'Inspect 30-day, 90-day, and all-time funnels alongside permission toggles that govern Career Strategist access.',
+      'Inspect 30-day, 90-day, and all-time funnels alongside seven explicit toggles that govern Career Strategist access.',
   },
 ]
 
@@ -32,12 +33,33 @@ const VIEW_TABS = [
   { value: 'strategist', label: 'Strategist' },
 ]
 
-const STAGES = [
-  { id: 'saved', label: 'Saved', color: 'var(--lp-ink-secondary)' },
-  { id: 'applied', label: 'Applied', color: 'var(--lp-cyan)' },
-  { id: 'interview', label: 'Interview', color: 'var(--lp-brand)' },
-  { id: 'offer', label: 'Offer', color: 'var(--lp-green)' },
-]
+const STAGE_COLORS = {
+  saved: 'var(--lp-ink-secondary)',
+  applied: 'var(--lp-cyan)',
+  oa: 'var(--lp-brand)',
+  interview: 'var(--lp-brand)',
+  offer: 'var(--lp-green)',
+  accepted: 'var(--lp-green)',
+  rejected: 'var(--lp-ink-muted)',
+}
+
+const STAGE_SHORT_LABELS = {
+  oa: 'OA',
+}
+
+const STAGES = STATUS_ORDER.map((id) => ({
+  id,
+  label: STAGE_SHORT_LABELS[id] || STATUS_META[id]?.label || id,
+  fullLabel: STATUS_META[id]?.label || id,
+  color: STAGE_COLORS[id] || 'var(--lp-ink-secondary)',
+}))
+
+function getFitTier(score) {
+  if (score >= 75) return { label: 'Excellent', color: 'var(--lp-green)' }
+  if (score >= 50) return { label: 'Good', color: 'var(--lp-brand)' }
+  if (score >= 25) return { label: 'Potential', color: 'var(--lp-cyan)' }
+  return { label: 'Low Match', color: 'var(--lp-ink-muted)' }
+}
 
 const INITIAL_APPLICATIONS = [
   {
@@ -70,7 +92,7 @@ const INITIAL_APPLICATIONS = [
   {
     id: 'app-4',
     company: 'Kestrel Cloud',
-    role: 'Staff Infrastructure Engineer',
+    role: 'Staff Infra Engineer',
     meta: 'Remote · Distributed Systems',
     score: 94,
     stage: 'offer',
@@ -78,6 +100,15 @@ const INITIAL_APPLICATIONS = [
   },
   {
     id: 'app-5',
+    company: 'Harbor Telemetry',
+    role: 'Systems Engineer',
+    meta: 'Remote · Rust, Linux',
+    score: 82,
+    stage: 'oa',
+    next: 'Complete take-home by Monday',
+  },
+  {
+    id: 'app-6',
     company: 'Alder Health',
     role: 'Full-Stack Engineer',
     meta: 'Hybrid · Python, React',
@@ -95,7 +126,6 @@ const DISCOVERY_ROLES = [
     location: 'Remote',
     stack: 'Go · Kubernetes · Observability',
     score: 94,
-    tier: 'Strong Fit',
   },
   {
     id: 'd-2',
@@ -104,7 +134,6 @@ const DISCOVERY_ROLES = [
     location: 'Remote',
     stack: 'React · TypeScript · Design Systems',
     score: 92,
-    tier: 'Strong Fit',
   },
   {
     id: 'd-3',
@@ -113,7 +142,6 @@ const DISCOVERY_ROLES = [
     location: 'Hybrid · Bengaluru',
     stack: 'Go · PostgreSQL · Distributed',
     score: 88,
-    tier: 'Strong Fit',
   },
   {
     id: 'd-4',
@@ -122,77 +150,86 @@ const DISCOVERY_ROLES = [
     location: 'Remote',
     stack: 'Rust · Networking · Linux',
     score: 82,
-    tier: 'Good Fit',
   },
   {
     id: 'd-5',
-    role: 'Product Engineer',
-    company: 'Fieldnote',
+    role: 'Backend Engineer',
+    company: 'Signalcraft',
     location: 'Remote',
-    stack: 'TypeScript · APIs · Accessibility',
-    score: 78,
-    tier: 'Good Fit',
+    stack: 'Node.js · PostgreSQL · APIs',
+    score: 64,
   },
 ]
 
 const DISCOVERY_FILTERS = ['All', 'Frontend', 'Go', 'Platform', 'Remote']
 
-const ANALYTICS_WINDOWS = {
-  '30d': {
-    label: 'Last 30 Days',
+function buildAnalyticsWindow({ label, tracked, applied, interview, offer, replyDelta, spark, sparkFill, endY }) {
+  const pctOfTracked = (count) => (tracked > 0 ? Math.round((count / tracked) * 100) : 0)
+  const interviewRate = applied > 0 ? Math.round((interview / applied) * 100) : 0
+
+  return {
+    label,
+    endY,
     metrics: [
-      { label: 'Submitted', value: '14', delta: '+4 vs prior', color: 'var(--lp-cyan)' },
-      { label: 'Interview Rate', value: '36%', delta: '5 active loops', color: 'var(--lp-brand)' },
-      { label: 'Median Reply', value: '4.2d', delta: 'Fastest: 18h', color: 'var(--lp-green)' },
+      { label: 'Submitted', value: String(applied).padStart(2, '0'), delta: `${pctOfTracked(applied)}% of tracked`, color: 'var(--lp-cyan)' },
+      { label: 'Interview Rate', value: `${interviewRate}%`, delta: `${interview} / ${applied} applied`, color: 'var(--lp-brand)' },
+      { label: 'Offers Logged', value: String(offer).padStart(2, '0'), delta: replyDelta, color: 'var(--lp-green)' },
     ],
     funnel: [
-      { stage: 'Tracked', count: 18, pct: 100, color: 'var(--lp-ink-secondary)' },
-      { stage: 'Applied', count: 14, pct: 78, color: 'var(--lp-cyan)' },
-      { stage: 'Interview', count: 5, pct: 36, color: 'var(--lp-brand)' },
-      { stage: 'Offer', count: 1, pct: 12, color: 'var(--lp-green)' },
+      { stage: 'Tracked', count: tracked, pct: 100, color: 'var(--lp-ink-secondary)' },
+      { stage: 'Applied', count: applied, pct: pctOfTracked(applied), color: 'var(--lp-cyan)' },
+      { stage: 'Interview', count: interview, pct: pctOfTracked(interview), color: 'var(--lp-brand)' },
+      { stage: 'Offer', count: offer, pct: pctOfTracked(offer), color: 'var(--lp-green)' },
     ],
+    spark,
+    sparkFill,
+  }
+}
+
+const ANALYTICS_WINDOWS = {
+  '30d': buildAnalyticsWindow({
+    label: 'Last 30 Days',
+    tracked: 18,
+    applied: 14,
+    interview: 5,
+    offer: 1,
+    replyDelta: 'Median reply: 4.2d',
     spark: 'M8 82 L68 74 L128 58 L188 64 L248 42 L308 46 L368 24 L428 18',
     sparkFill: 'M8 82 L68 74 L128 58 L188 64 L248 42 L308 46 L368 24 L428 18 L428 96 L8 96 Z',
-  },
-  '90d': {
+    endY: 18,
+  }),
+  '90d': buildAnalyticsWindow({
     label: 'Last 90 Days',
-    metrics: [
-      { label: 'Submitted', value: '32', delta: 'Avg 2.5 / wk', color: 'var(--lp-cyan)' },
-      { label: 'Interview Rate', value: '34%', delta: '11 loops booked', color: 'var(--lp-brand)' },
-      { label: 'Median Reply', value: '5.1d', delta: '3 stalled flagged', color: 'var(--lp-green)' },
-    ],
-    funnel: [
-      { stage: 'Tracked', count: 41, pct: 100, color: 'var(--lp-ink-secondary)' },
-      { stage: 'Applied', count: 32, pct: 78, color: 'var(--lp-cyan)' },
-      { stage: 'Interview', count: 11, pct: 34, color: 'var(--lp-brand)' },
-      { stage: 'Offer', count: 3, pct: 16, color: 'var(--lp-green)' },
-    ],
+    tracked: 41,
+    applied: 32,
+    interview: 11,
+    offer: 3,
+    replyDelta: 'Median reply: 5.1d',
     spark: 'M8 86 L68 68 L128 72 L188 52 L248 48 L308 32 L368 28 L428 14',
     sparkFill: 'M8 86 L68 68 L128 72 L188 52 L248 48 L308 32 L368 28 L428 14 L428 96 L8 96 Z',
-  },
-  all: {
+    endY: 14,
+  }),
+  all: buildAnalyticsWindow({
     label: 'All Time',
-    metrics: [
-      { label: 'Submitted', value: '58', delta: 'Across 4 tracks', color: 'var(--lp-cyan)' },
-      { label: 'Interview Rate', value: '31%', delta: '18 total loops', color: 'var(--lp-brand)' },
-      { label: 'Offers Logged', value: '04', delta: '2 final rounds', color: 'var(--lp-green)' },
-    ],
-    funnel: [
-      { stage: 'Tracked', count: 74, pct: 100, color: 'var(--lp-ink-secondary)' },
-      { stage: 'Applied', count: 58, pct: 78, color: 'var(--lp-cyan)' },
-      { stage: 'Interview', count: 18, pct: 31, color: 'var(--lp-brand)' },
-      { stage: 'Offer', count: 4, pct: 10, color: 'var(--lp-green)' },
-    ],
+    tracked: 74,
+    applied: 58,
+    interview: 18,
+    offer: 4,
+    replyDelta: 'Across 4 role tracks',
     spark: 'M8 88 L68 80 L128 66 L188 60 L248 44 L308 38 L368 22 L428 12',
     sparkFill: 'M8 88 L68 80 L128 66 L188 60 L248 44 L308 38 L368 22 L428 12 L428 96 L8 96 Z',
-  },
+    endY: 12,
+  }),
 }
 
 const STRATEGIST_GATES = [
-  { id: 'skills', title: 'Skills & Tech Stack', desc: 'Rank gaps against saved job requirements', defaultOn: true },
-  { id: 'pipeline', title: 'Active Pipeline', desc: 'Prioritize upcoming rounds and stale follow-ups', defaultOn: true },
-  { id: 'history', title: 'Work History', desc: 'Tailor STAR stories to your past projects', defaultOn: false },
-  { id: 'resume', title: 'Resume PDF', desc: 'Only included when explicitly toggled on', defaultOn: false },
+  { id: 'career_profile', title: 'Career Profile', desc: 'Target role and summary context', defaultOn: false },
+  { id: 'skills', title: 'Skills', desc: 'Matched, transferable, and missing skills', defaultOn: true },
+  { id: 'experience', title: 'Work History', desc: 'Derived seniority and experience duration', defaultOn: false },
+  { id: 'career_insights', title: 'Career Insights', desc: 'Funnel health and stale-role signals', defaultOn: false },
+  { id: 'saved_jobs', title: 'Saved Jobs', desc: 'Tracked roles and linked metadata', defaultOn: true },
+  { id: 'job_matching', title: 'Job Matching', desc: 'Deterministic scores and alignment breakdown', defaultOn: false },
+  { id: 'resume_metadata', title: 'Resume Metadata', desc: 'Filename and upload details only — no PDF parsing', defaultOn: false },
 ]
 
 function PipelineView() {
@@ -215,65 +252,67 @@ function PipelineView() {
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-12 divide-y xl:divide-y-0 xl:divide-x divide-[var(--lp-line)]">
-      {/* Mini 4-column interactive board */}
-      <div className="xl:col-span-8 p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {STAGES.map((stage) => {
-          const columnItems = apps.filter((a) => a.stage === stage.id)
-          return (
-            <div key={stage.id} className="space-y-3 min-w-0">
-              <div className="flex items-center justify-between pb-2 border-b border-[var(--lp-line)]">
-                <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--lp-ink-secondary)]">
-                  <span
-                    className="w-1.5 h-1.5 rounded-full shrink-0"
-                    style={{ background: stage.color }}
-                    aria-hidden="true"
-                  />
-                  {stage.label}
-                </span>
-                <span className="font-mono text-[11px] text-[var(--lp-ink-muted)]">
-                  {columnItems.length}
-                </span>
-              </div>
+      {/* Horizontal 7-stage interactive board */}
+      <div className="xl:col-span-8 p-5 sm:p-6 overflow-x-auto pipeline-board-scrollbar">
+        <div className="grid grid-flow-col auto-cols-[minmax(168px,1fr)] gap-3.5 min-w-max sm:min-w-0">
+          {STAGES.map((stage) => {
+            const columnItems = apps.filter((a) => a.stage === stage.id)
+            return (
+              <div key={stage.id} className="space-y-3 min-w-[168px]">
+                <div className="flex items-center justify-between pb-2 border-b border-[var(--lp-line)]">
+                  <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--lp-ink-secondary)]">
+                    <span
+                      className="w-1.5 h-1.5 rounded-full shrink-0"
+                      style={{ background: stage.color }}
+                      aria-hidden="true"
+                    />
+                    {stage.label}
+                  </span>
+                  <span className="font-mono text-[11px] text-[var(--lp-ink-muted)]">
+                    {columnItems.length}
+                  </span>
+                </div>
 
-              <div className="space-y-2.5 min-h-[120px]">
-                {columnItems.length > 0 ? (
-                  columnItems.map((item) => {
-                    const isSelected = item.id === selectedId
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => setSelectedId(item.id)}
-                        className={`w-full text-left p-3 rounded-lg border transition-all duration-200 cursor-pointer ${
-                          isSelected
-                            ? 'bg-[var(--lp-surface-active)] border-[var(--lp-brand)]'
-                            : 'bg-[var(--lp-surface-subtle)] border-[var(--lp-line)] hover:border-[var(--lp-line-strong)]'
-                        }`}
-                      >
-                        <p className="font-display text-[13.5px] font-semibold text-[var(--lp-ink)] truncate">
-                          {item.company}
-                        </p>
-                        <p className="text-[12px] text-[var(--lp-ink-secondary)] truncate mt-0.5">
-                          {item.role}
-                        </p>
-                        <div className="mt-2.5 flex items-center justify-between font-mono text-[11px]">
-                          <span style={{ color: item.score >= 88 ? 'var(--lp-brand)' : 'var(--lp-cyan)' }}>
-                            {item.score}% fit
-                          </span>
-                          <span className="text-[var(--lp-ink-muted)]">{stage.label}</span>
-                        </div>
-                      </button>
-                    )
-                  })
-                ) : (
-                  <p className="py-6 text-center font-mono text-[11px] text-[var(--lp-ink-muted)]">
-                    Empty
-                  </p>
-                )}
+                <div className="space-y-2.5 min-h-[120px]">
+                  {columnItems.length > 0 ? (
+                    columnItems.map((item) => {
+                      const isSelected = item.id === selectedId
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => setSelectedId(item.id)}
+                          className={`w-full text-left p-3 rounded-lg border transition-all duration-200 cursor-pointer ${
+                            isSelected
+                              ? 'bg-[var(--lp-surface-active)] border-[var(--lp-brand)]'
+                              : 'bg-[var(--lp-surface-subtle)] border-[var(--lp-line)] hover:border-[var(--lp-line-strong)]'
+                          }`}
+                        >
+                          <p className="font-display text-[13.5px] font-semibold text-[var(--lp-ink)] truncate">
+                            {item.company}
+                          </p>
+                          <p className="text-[12px] text-[var(--lp-ink-secondary)] truncate mt-0.5">
+                            {item.role}
+                          </p>
+                          <div className="mt-2.5 flex items-center justify-between font-mono text-[11px]">
+                            <span style={{ color: getFitTier(item.score).color }}>
+                              {item.score}% fit
+                            </span>
+                            <span className="text-[var(--lp-ink-muted)]">{stage.label}</span>
+                          </div>
+                        </button>
+                      )
+                    })
+                  ) : (
+                    <p className="py-6 text-center font-mono text-[11px] text-[var(--lp-ink-muted)]">
+                      Empty
+                    </p>
+                  )}
+                </div>
               </div>
-            </div>
-          )
-        })}
+            )
+          })}
+        </div>
       </div>
 
       {/* Live Detail Inspector */}
@@ -301,7 +340,7 @@ function PipelineView() {
               Current Stage
             </p>
             <p className="font-display text-sm font-semibold" style={{ color: STAGES[stageIdx]?.color }}>
-              {STAGES[stageIdx]?.label}
+              {STAGES[stageIdx]?.fullLabel}
             </p>
           </div>
 
@@ -422,7 +461,7 @@ function DiscoveryView() {
         <ul className="divide-y divide-[var(--lp-line)] border-t border-[var(--lp-line)]">
           {filtered.map((item) => {
             const isSaved = savedIds.has(item.id)
-            const barColor = item.score >= 88 ? 'var(--lp-brand)' : 'var(--lp-cyan)'
+            const tier = getFitTier(item.score)
             return (
               <li
                 key={item.id}
@@ -441,15 +480,15 @@ function DiscoveryView() {
                 </div>
 
                 <div className="flex items-center justify-between sm:justify-end gap-6 shrink-0">
-                  <div className="w-28 space-y-1">
+                  <div className="w-32 space-y-1">
                     <div className="flex items-baseline justify-between font-mono text-[11.5px]">
                       <span className="font-semibold text-[var(--lp-ink)]">{item.score}%</span>
-                      <span style={{ color: barColor }}>{item.tier}</span>
+                      <span style={{ color: tier.color }}>{tier.label}</span>
                     </div>
                     <div className="h-[3px] w-full rounded-full bg-[var(--lp-line)] overflow-hidden">
                       <div
                         className="h-full rounded-full transition-all duration-300"
-                        style={{ width: `${item.score}%`, background: barColor }}
+                        style={{ width: `${item.score}%`, background: tier.color }}
                       />
                     </div>
                   </div>
@@ -534,7 +573,7 @@ function AnalyticsView() {
               <div className="flex items-baseline justify-between font-mono text-xs">
                 <span className="text-[var(--lp-ink)] font-medium">{row.stage}</span>
                 <span className="text-[var(--lp-ink-secondary)]">
-                  {row.count} · {row.pct}%
+                  {row.count} · {row.pct}% of tracked
                 </span>
               </div>
               <div className="h-[6px] w-full rounded-full bg-[var(--lp-line)] overflow-hidden">
@@ -576,7 +615,7 @@ function AnalyticsView() {
               strokeLinejoin="round"
               className="transition-all duration-500"
             />
-            <circle cx="428" cy={windowKey === '30d' ? '18' : windowKey === '90d' ? '14' : '12'} r="4" fill="var(--lp-brand)" />
+            <circle cx="428" cy={data.endY} r="4" fill="var(--lp-brand)" />
           </svg>
         </div>
       </div>
@@ -643,28 +682,46 @@ function StrategistView() {
           </p>
 
           <div className="space-y-2.5 pt-2 text-sm text-[var(--lp-ink-secondary)]">
+            {gates.career_profile && (
+              <p className="flex items-start gap-2.5">
+                <span className="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style={{ background: 'var(--lp-ink-secondary)' }} />
+                <span>Scopes coaching advice to your target role and career summary.</span>
+              </p>
+            )}
             {gates.skills && (
               <p className="flex items-start gap-2.5">
                 <span className="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style={{ background: 'var(--lp-cyan)' }} />
-                <span>Emphasize distributed caching and TypeScript state architecture in Northstar prep.</span>
+                <span>Highlights matched, transferable, and missing skills against your target roles.</span>
               </p>
             )}
-            {gates.pipeline && (
-              <p className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style={{ background: 'var(--lp-brand)' }} />
-                <span>Prioritize Northstar Thursday architecture screen ahead of new cold applications.</span>
-              </p>
-            )}
-            {gates.history && (
+            {gates.experience && (
               <p className="flex items-start gap-2.5">
                 <span className="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style={{ background: 'var(--lp-green)' }} />
-                <span>Surface your latency-reduction project as your lead system design story.</span>
+                <span>Aligns interview prep framing with your derived seniority and work history.</span>
               </p>
             )}
-            {gates.resume && (
+            {gates.career_insights && (
+              <p className="flex items-start gap-2.5">
+                <span className="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style={{ background: 'var(--lp-brand)' }} />
+                <span>Flags stalled applications and funnel bottlenecks from your telemetry summary.</span>
+              </p>
+            )}
+            {gates.saved_jobs && (
+              <p className="flex items-start gap-2.5">
+                <span className="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style={{ background: 'var(--lp-brand)' }} />
+                <span>Prioritizes Northstar Thursday architecture prep ahead of new cold applications.</span>
+              </p>
+            )}
+            {gates.job_matching && (
+              <p className="flex items-start gap-2.5">
+                <span className="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style={{ background: 'var(--lp-cyan)' }} />
+                <span>Includes deterministic 0–100 score breakdowns for role comparison.</span>
+              </p>
+            )}
+            {gates.resume_metadata && (
               <p className="flex items-start gap-2.5">
                 <span className="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style={{ background: 'var(--lp-ink)' }} />
-                <span>Cross-checking resume bullet metrics against the Meridian Platform JD.</span>
+                <span>Includes filename and upload metadata only—no automated PDF parsing is performed.</span>
               </p>
             )}
             {activeCount === 0 && (
@@ -676,7 +733,7 @@ function StrategistView() {
         </div>
 
         <p className="pt-4 border-t border-[var(--lp-line)] font-mono text-[11px] text-[var(--lp-ink-muted)]">
-          Defaults remain off until you grant access per session.
+          All 7 categories default to off in your account; 2 are pre-enabled here for preview.
         </p>
       </div>
     </div>

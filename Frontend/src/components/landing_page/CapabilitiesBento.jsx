@@ -10,10 +10,10 @@ const BENTO_NOTES = [
       'Every role is weighted across skills, seniority, title, and location using deterministic rules—never black-box grades.',
   },
   {
-    tag: 'Context',
-    title: 'Warm context & history',
+    tag: 'History',
+    title: 'Stage history & roadmap',
     description:
-      'Keep referrals, recruiters, and immutable stage timestamps right next to the company and active interview loop.',
+      'Every stage move writes an immutable timestamp right next to the role. Contact and referral linking is planned next.',
   },
   {
     tag: 'Surfaces',
@@ -24,10 +24,10 @@ const BENTO_NOTES = [
 ]
 
 const SKILL_SIGNALS = [
-  { id: 'react', label: 'React / TypeScript', weight: 32, defaultOn: true },
-  { id: 'go', label: 'Go / APIs', weight: 26, defaultOn: true },
-  { id: 'system', label: 'Distributed Systems', weight: 22, defaultOn: true },
-  { id: 'k8s', label: 'Kubernetes', weight: 20, defaultOn: false },
+  { id: 'skills', label: 'Skills Compatibility', note: 'Direct & transferable credit', weight: 50, defaultOn: true },
+  { id: 'seniority', label: 'Seniority Alignment', note: '3×3 experience matrix', weight: 25, defaultOn: true },
+  { id: 'title', label: 'Title Alignment', note: 'Canonical role taxonomy', weight: 20, defaultOn: true },
+  { id: 'location', label: 'Location Compatibility', note: 'Excluded for remote roles', weight: 5, defaultOn: false },
 ]
 
 const NETWORK_CONTACTS = [
@@ -57,11 +57,13 @@ export default function CapabilitiesBento() {
   )
 
   const tier =
-    score >= 80
-      ? { label: 'Strong Fit', color: 'var(--lp-green)' }
-      : score >= 52
-      ? { label: 'Good Fit', color: 'var(--lp-brand)' }
-      : { label: 'Stretch Role', color: 'var(--lp-cyan)' }
+    score >= 75
+      ? { label: 'Excellent', color: 'var(--lp-green)' }
+      : score >= 50
+      ? { label: 'Good', color: 'var(--lp-brand)' }
+      : score >= 25
+      ? { label: 'Potential', color: 'var(--lp-cyan)' }
+      : { label: 'Low Match', color: 'var(--lp-ink-muted)' }
 
   const toggleSkill = (id) => {
     setSkills((prev) => ({ ...prev, [id]: !prev[id] }))
@@ -93,10 +95,10 @@ export default function CapabilitiesBento() {
                   Deterministic Scoring
                 </p>
                 <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] leading-tight text-[var(--lp-ink)]">
-                  Know exactly why a role ranks 80 — or 54.
+                  Know exactly why a role ranks 95 — or 70.
                 </h3>
                 <p className="text-[15.5px] leading-relaxed text-[var(--lp-ink-secondary)]">
-                  Toggle matching skills below to see the weighted compatibility rule recalculate in real time.
+                  Toggle the four real scoring dimensions below to inspect the 100-point deterministic weighting.
                 </p>
               </div>
 
@@ -179,12 +181,17 @@ export default function CapabilitiesBento() {
                             background: active ? 'var(--lp-brand)' : 'var(--lp-line-strong)',
                           }}
                         />
-                        <span
-                          className={`text-[15px] font-medium truncate transition-colors ${
-                            active ? 'text-[var(--lp-ink)]' : 'text-[var(--lp-ink-muted)] group-hover:text-[var(--lp-ink)]'
-                          }`}
-                        >
-                          {signal.label}
+                        <span className="min-w-0">
+                          <span
+                            className={`block text-[15px] font-medium truncate transition-colors ${
+                              active ? 'text-[var(--lp-ink)]' : 'text-[var(--lp-ink-muted)] group-hover:text-[var(--lp-ink)]'
+                            }`}
+                          >
+                            {signal.label}
+                          </span>
+                          <span className="block text-[12px] text-[var(--lp-ink-muted)] truncate mt-0.5">
+                            {signal.note}
+                          </span>
                         </span>
                       </span>
                       <span className="font-mono text-xs text-[var(--lp-ink-muted)] shrink-0 ml-3">
@@ -198,31 +205,31 @@ export default function CapabilitiesBento() {
           </article>
         </div>
 
-        {/* Row 2 — Dedicated Network Graph Band (no separator, bigger readable lead left, original 5-col card right) */}
+        {/* Row 2 — Dedicated Network Graph Roadmap Band */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-5">
             <p className="font-mono text-sm font-semibold uppercase tracking-[0.18em] text-[var(--lp-cyan)]">
-              Network Graph
+              Network Graph · Coming Soon
             </p>
             <h3 className="font-display text-4xl sm:text-[42px] lg:text-[46px] font-bold tracking-[-0.035em] leading-[1.06] text-[var(--lp-ink)]">
-              Referrals stay beside{' '}
+              Referrals beside{' '}
               <span className="lp-italic-accent">the role.</span>
             </h3>
             <p className="text-[17px] sm:text-[18px] leading-[1.68] text-[var(--lp-ink-secondary)] max-w-md">
-              Track recruiters, hiring managers, and warm intros alongside the company and active interview stage.
+              Planned workspace for linking recruiters, hiring managers, and warm intros straight to active applications.
             </p>
           </div>
 
           <article className="lp-bento-tile lp-bento-alt lg:col-start-8 lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-8">
             <div className="space-y-2.5">
               <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--lp-cyan)]">
-                Network Graph
+                Roadmap Preview
               </p>
               <h4 className="font-display text-2xl font-bold tracking-[-0.025em] leading-tight text-[var(--lp-ink)]">
-                Keep referrals next to every opportunity.
+                Planned contact linking for every interview loop.
               </h4>
               <p className="text-[15px] leading-relaxed text-[var(--lp-ink-secondary)]">
-                Log recruiters, hiring managers, and warm intros once—linked directly to the company and active interview stage.
+                Sample layout showing how recruiters, hiring managers, and warm intros will attach to tracked roles once shipped.
               </p>
             </div>
 

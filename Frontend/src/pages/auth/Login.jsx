@@ -9,6 +9,7 @@ import Loader from '../../components/shared/Loader';
 import googleIcon from '../../assets/logos/platforms/google.svg';
 import githubIcon from '../../assets/logos/platforms/github.svg';
 import { getApiUrl } from '../../utils/config';
+import { resolvePostAuthDestination } from '../../utils/authRedirect';
 
 const OAUTH_ERROR_MESSAGES = {
     google_denied: 'Google sign-in was cancelled.',
@@ -70,7 +71,8 @@ const Login = () => {
             }
             console.log("Login successful: ", result);
             localStorage.setItem('token', result.token);
-            navigate('/dashboard');
+            const destination = await resolvePostAuthDestination(result.token);
+            navigate(destination);
         }
         catch (error) {
             console.error("Network error: ", error);

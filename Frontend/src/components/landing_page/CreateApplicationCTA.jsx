@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { STATUS_META, STATUS_ORDER } from '../../constants/jobStatus'
+import { savePendingIntent } from '../../utils/authRedirect'
 import { ReticleGroup, ReticleItem } from './DirectionReticle'
 
 const QUICK_COMPANIES = [
@@ -8,13 +10,21 @@ const QUICK_COMPANIES = [
   { name: 'Meridian Systems', role: 'Platform Engineer', status: 'saved', tag: 'Saved', tone: 'var(--lp-ink)' },
 ]
 
-const STAGE_OPTIONS = [
-  { value: 'saved', label: 'Saved', color: 'var(--lp-ink-secondary)' },
-  { value: 'applied', label: 'Applied', color: 'var(--lp-cyan)' },
-  { value: 'oa', label: 'Online Assessment', color: 'var(--lp-brand)' },
-  { value: 'interview', label: 'Interview', color: 'var(--lp-brand)' },
-  { value: 'offer', label: 'Offer', color: 'var(--lp-green)' },
-]
+const STAGE_COLOR_BY_STATUS = {
+  saved: 'var(--lp-ink-secondary)',
+  applied: 'var(--lp-cyan)',
+  oa: 'var(--lp-brand)',
+  interview: 'var(--lp-brand)',
+  offer: 'var(--lp-green)',
+  accepted: 'var(--lp-green)',
+  rejected: 'var(--lp-ink-muted)',
+}
+
+const STAGE_OPTIONS = STATUS_ORDER.map((value) => ({
+  value,
+  label: STATUS_META[value]?.label || value,
+  color: STAGE_COLOR_BY_STATUS[value] || 'var(--lp-ink-secondary)',
+}))
 
 function StageDropdown({ id, value, onChange }) {
   const [open, setOpen] = useState(false)
@@ -179,7 +189,7 @@ export default function CreateApplicationCTA() {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    sessionStorage.setItem('pending_intent', JSON.stringify({ company, role, status }))
+    if (!savePendingIntent({ company, role, status })) return
     navigate('/signup')
   }
 

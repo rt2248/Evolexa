@@ -73,6 +73,7 @@
   --lp-line: rgba(255, 255, 255, 0.09);
   --lp-line-strong: rgba(255, 255, 255, 0.17);
   --lp-brand: #FDE047;
+  --lp-hover-link: #FFFFFF;
   --lp-brand-ink: #000000;
   --lp-cyan: #76D9F5;
   --lp-green: #22C55E;
@@ -105,6 +106,7 @@
   --lp-line: rgba(23, 25, 30, 0.10);
   --lp-line-strong: rgba(23, 25, 30, 0.20);
   --lp-brand: #946B00;
+  --lp-hover-link: #17191E;
   --lp-brand-ink: #FFFFFF;
   --lp-cyan: #087FAD;
   --lp-green: #14875F;
@@ -438,7 +440,7 @@
 .lp-hover-preview {
   will-change: transform, opacity;
   opacity: 0;
-  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .lp-hover-preview.is-visible {
@@ -446,38 +448,95 @@
 }
 
 .lp-hover-preview-inner {
-  transform: scale(0.92);
-  box-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(255, 255, 255, 0.06);
-  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  transform: scale(0.95);
+  box-shadow: 0 18px 38px -18px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .landing-page[data-theme='light'] .lp-hover-preview-inner {
-  box-shadow: 0 26px 56px -18px rgba(15, 23, 42, 0.24), 0 4px 12px -4px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 18px 38px -18px rgba(15, 23, 42, 0.2), 0 4px 12px -4px rgba(15, 23, 42, 0.07);
 }
 
 .lp-hover-preview.is-visible .lp-hover-preview-inner {
   transform: scale(1);
 }
 
-@keyframes lp-preview-swap {
+@keyframes lp-preview-layer-in {
   from {
     opacity: 0;
-    transform: scale(1.04);
-    filter: blur(3px);
+    transform: scale(1.022);
   }
   to {
     opacity: 1;
     transform: scale(1);
-    filter: blur(0);
   }
 }
 
-.lp-preview-swap {
-  animation: lp-preview-swap 240ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+.lp-preview-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: opacity, transform;
+}
+
+.lp-preview-layer.is-entering {
+  animation: lp-preview-layer-in 380ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Subtle white sparkle glints trailing a moving footer preview card */
+.lp-preview-sparkle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #FFFFFF;
+  pointer-events: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.6));
+  animation: lp-sparkle-glint var(--sd, 520ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.landing-page[data-theme='light'] .lp-preview-sparkle {
+  color: #B8860B;
+  filter: drop-shadow(0 0 3px rgba(184, 134, 11, 0.34));
+}
+
+.landing-page[data-theme='light'] .lp-preview-sparkle[data-tone='alt'] {
+  color: #0882B3;
+  filter: drop-shadow(0 0 3px rgba(8, 130, 179, 0.3));
+}
+
+@keyframes lp-sparkle-glint {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--sx), var(--sy), 0) scale(0.35) rotate(0deg);
+  }
+  28% {
+    opacity: 0.95;
+    transform: translate3d(
+        calc(var(--sx) + var(--dx) * 0.35),
+        calc(var(--sy) + var(--dy) * 0.35),
+        0
+      )
+      scale(1)
+      rotate(calc(var(--sr) * 0.4));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(
+        calc(var(--sx) + var(--dx)),
+        calc(var(--sy) + var(--dy)),
+        0
+      )
+      scale(0.15)
+      rotate(var(--sr));
+  }
 }
 
 @media (hover: none) {
-  .lp-hover-preview {
+  .lp-hover-preview,
+  .lp-preview-sparkles {
     display: none !important;
   }
 }
@@ -673,8 +732,8 @@
 /* Full-bleed poster hero protective vignette melting into the band below */
 .lp-poster-scrim {
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.14) 36%, rgba(0, 0, 0, 0.28) 64%, #06080B 100%),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.12) 54%, rgba(0, 0, 0, 0.36) 100%);
+    linear-gradient(180deg, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0.06) 36%, rgba(0, 0, 0, 0.22) 66%, #06080B 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.06) 52%, rgba(0, 0, 0, 0.22) 100%);
 }
 
 .landing-page[data-theme='light'] .lp-poster-scrim {
@@ -854,6 +913,9 @@ html:has(.landing-page) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .lp-preview-sparkles {
+    display: none !important;
+  }
   .lp-hero-orbit-spinner {
     animation: none !important;
     transform: translate(-50%, -50%) rotate(40deg) !important;
