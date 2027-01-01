@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { STATUS_META } from "../../constants/jobStatus";
+import { STATUS_META, STATUS_DOT_CLASS } from "../../constants/jobStatus";
 import KanbanCard from "./KanbanCard";
 import { cn } from "../../utils/cn";
 
@@ -64,13 +64,7 @@ function KanbanColumn({
                         aria-hidden="true"
                         className={cn(
                             "w-2 h-2 rounded-full shrink-0",
-                            status === "saved" && "bg-ink-secondary",
-                            status === "applied" && "bg-cyan",
-                            status === "oa" && "bg-brand",
-                            status === "interview" && "bg-red",
-                            status === "offer" && "bg-brand",
-                            status === "accepted" && "bg-green",
-                            status === "rejected" && "bg-red"
+                            STATUS_DOT_CLASS[status] || "bg-ink-secondary"
                         )}
                     />
                     <h3 className="font-display text-ink text-sm sm:text-base font-bold tracking-tight">

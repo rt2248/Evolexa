@@ -34,7 +34,7 @@ const Input = forwardRef(
         )}
         <div className="relative flex items-center w-full">
           {leftIcon && (
-            <div className="absolute left-3 flex items-center justify-center text-muted pointer-events-none">
+            <div className="absolute left-3 z-10 flex items-center justify-center text-muted pointer-events-none">
               {leftIcon}
             </div>
           )}
@@ -57,7 +57,7 @@ const Input = forwardRef(
             {...props}
           />
           {rightIcon && (
-            <div className="absolute right-3 flex items-center justify-center">
+            <div className="absolute right-3 z-10 flex items-center justify-center">
               {rightIcon}
             </div>
           )}

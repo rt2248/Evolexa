@@ -27,7 +27,7 @@ const Select = forwardRef(
         {label && (
           <label
             htmlFor={selectId}
-            className="text-xs font-medium text-ink-secondary"
+            className="text-[13px] font-medium text-ink-secondary"
           >
             {label}
           </label>
@@ -40,7 +40,7 @@ const Select = forwardRef(
             aria-invalid={Boolean(error)}
             aria-describedby={errorId || helperId}
             className={cn(
-              'w-full h-10 px-3 py-2 text-sm bg-surface-secondary/65 backdrop-blur-md text-ink rounded-lg border transition-all outline-none appearance-none pr-8 cursor-pointer',
+              'evolexa-select w-full h-10 px-3 py-2 text-sm bg-surface-secondary/65 backdrop-blur-md text-ink rounded-lg border transition-all outline-none appearance-none pr-8 cursor-pointer',
               'border-border-primary focus:border-brand focus:ring-2 focus:ring-brand/30 focus:bg-surface-elevated/75',
               'disabled:opacity-50 disabled:cursor-not-allowed',
               error && 'border-red focus:border-red focus:ring-red/30',
@@ -72,11 +72,11 @@ const Select = forwardRef(
           </div>
         </div>
         {error ? (
-          <p id={errorId} className="text-xs text-red font-medium">
+          <p id={errorId} className="text-[13px] text-red font-medium">
             {error}
           </p>
         ) : helperText ? (
-          <p id={helperId} className="text-xs text-muted">
+          <p id={helperId} className="text-[13px] text-muted">
             {helperText}
           </p>
         ) : null}

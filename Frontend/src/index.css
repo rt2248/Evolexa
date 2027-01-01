@@ -139,14 +139,14 @@
     --brand-indigo: 193 86% 71%;      /* Harmonized to Information Cyan */
     --brand-indigo-light: 193 86% 80%;
 
-    /* Domain Application Status Tokens */
-    --status-wishlist: 216 9% 66%;    /* #A1A7B0 - Saved */
-    --status-applied: 193 86% 71%;    /* #76D9F5 - Applied */
-    --status-oa: 50 98% 64%;          /* #FDE047 - Online Assessment */
-    --status-interview: 358 83% 65%;  /* #F05B61 - Interview */
-    --status-offer: 50 98% 64%;       /* #FDE047 - Offer */
-    --status-accepted: 156 58% 50%;   /* #36C98F - Accepted */
-    --status-rejected: 358 83% 65%;   /* #F05B61 - Rejected */
+    /* Domain Application Status Tokens (7 Distinct High-Contrast Hues) */
+    --status-wishlist: 216 9% 66%;    /* #A1A7B0 - Saved (Neutral Slate) */
+    --status-applied: 193 86% 71%;    /* #76D9F5 - Applied (Sky Cyan) */
+    --status-oa: 36 92% 62%;          /* #F7B145 - Online Assessment (Warm Amber) */
+    --status-interview: 258 90% 78%;  /* #B89DFB - Interview (Soft Violet) */
+    --status-offer: 50 98% 64%;       /* #FDE047 - Offer (Evolexa Solar Gold) */
+    --status-accepted: 156 58% 50%;   /* #36C98F - Accepted (Emerald) */
+    --status-rejected: 358 83% 65%;   /* #F05B61 - Rejected (Coral Danger) */
 
     /* Obsidian Glass Surface Recipes (Dark) — High-translucency glass with luminous edges */
     --glass-primary-bg: rgba(21, 24, 29, 0.50);
@@ -224,14 +224,14 @@
     --brand-indigo: 197 91% 35%;
     --brand-indigo-light: 197 91% 45%;
 
-    /* Domain Application Status Tokens */
-    --status-wishlist: 214 9% 45%;    /* #68717D - Saved */
-    --status-applied: 197 91% 35%;    /* #087FAD - Applied */
-    --status-oa: 43 100% 29%;         /* #946B00 - Online Assessment */
-    --status-interview: 356 65% 54%;  /* #D63F49 - Interview */
-    --status-offer: 43 100% 29%;      /* #946B00 - Offer */
-    --status-accepted: 159 74% 30%;   /* #14875F - Accepted */
-    --status-rejected: 356 65% 54%;   /* #D63F49 - Rejected */
+    /* Domain Application Status Tokens (7 Distinct AA+ Contrast Hues) */
+    --status-wishlist: 216 11% 38%;   /* #565F6C - Saved (Slate) */
+    --status-applied: 197 92% 30%;    /* #066C92 - Applied (Deep Cyan) */
+    --status-oa: 32 95% 32%;          /* #9F5804 - Online Assessment (Rich Amber) */
+    --status-interview: 258 55% 47%;  /* #6536BB - Interview (Deep Violet) */
+    --status-offer: 43 100% 25%;      /* #7F5B00 - Offer (Evolexa Solar Gold) */
+    --status-accepted: 159 77% 25%;   /* #0F714F - Accepted (Deep Emerald) */
+    --status-rejected: 356 68% 46%;   /* #C52530 - Rejected (Crimson) */
 
     /* Obsidian Frost Glass Surface Recipes (Light) */
     --glass-primary-bg: rgba(255, 255, 255, 0.62);
@@ -503,6 +503,12 @@
     }
   }
 
+  /* Subtle fade edge cue for horizontally scrollable tab strips */
+  .tab-rail-fade-right {
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 36px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 36px), transparent 100%);
+  }
+
   /* Subtle 1px surface border utility */
   .border-subtle {
     border-color: hsl(var(--border-subtle));
@@ -649,6 +655,21 @@
     opacity: 1;
     transform: none;
   }
+}
+
+/* Unlayered native <select> chrome reset so custom chevrons never double up */
+select.evolexa-select {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  background-image: none !important;
+}
+select.evolexa-select::-ms-expand {
+  display: none !important;
+}
+select.evolexa-select::picker-icon {
+  display: none !important;
+  content: none !important;
 }
 
 /* Profile section slide transitions — CSS View Transitions API (Unified Track Push-Slide) */

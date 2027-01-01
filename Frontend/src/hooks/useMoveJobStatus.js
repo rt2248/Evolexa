@@ -1,12 +1,14 @@
 import { useCallback } from "react";
 import { useToast } from "./useToast";
 import { getApiUrl } from "../utils/config";
+import { getLocalDateString } from "../utils/formatDate";
+import { STATUS_META } from "../constants/jobStatus";
 
 /**
  * Shared optimistic job status transition hook with backend PATCH persistence,
  * rollback on error, and toast feedback.
  */
-export function useMoveJobStatus({ jobs, setJobs, onMoved }) {
+export function useMoveJobStatus({ jobs, setJobs, onMoved, showSuccessToast = false }) {
   const toast = useToast();
 
   return useCallback(
@@ -17,6 +19,7 @@ export function useMoveJobStatus({ jobs, setJobs, onMoved }) {
       if (!currentJob || currentJob.status === targetStatus) return;
 
       const previousJobs = [...jobs];
+      const nowIso = new Date().toISOString();
 
       // Optimistic update
       setJobs((prevJobs) =>
@@ -25,9 +28,10 @@ export function useMoveJobStatus({ jobs, setJobs, onMoved }) {
             ? {
                 ...j,
                 status: targetStatus,
+                updatedAt: nowIso,
                 appliedDate:
                   j.status === "saved" && targetStatus === "applied" && !j.appliedDate
-                    ? new Date().toISOString().split("T")[0]
+                    ? getLocalDateString()
                     : j.appliedDate,
               }
             : j
@@ -60,6 +64,10 @@ export function useMoveJobStatus({ jobs, setJobs, onMoved }) {
             prevJobs.map((j) => (String(j.id) === String(jobId) ? { ...j, ...data.job } : j))
           );
         }
+        if (showSuccessToast) {
+          const label = STATUS_META[targetStatus]?.label || targetStatus;
+          toast.success(`Moved ${currentJob.company} to ${label}`);
+        }
         onMoved?.(data.job);
       } catch (err) {
         console.error("Error updating job status:", err);
@@ -67,6 +75,6 @@ export function useMoveJobStatus({ jobs, setJobs, onMoved }) {
         toast.error("Network error while updating status");
       }
     },
-    [jobs, setJobs, onMoved, toast]
+    [jobs, setJobs, onMoved, showSuccessToast, toast]
   );
 }

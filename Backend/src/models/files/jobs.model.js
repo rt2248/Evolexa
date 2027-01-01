@@ -55,7 +55,25 @@ const getTrackedListingMap = async (userId) => {
 };
 
 // Creates a manual job entry at the chosen stage unless normalized company+role already exists.
-const createManualJob = async (userId, { company, role, status = "applied" }) => {
+const createManualJob = async (
+    userId,
+    {
+        company,
+        role,
+        status = "applied",
+        jobType = "fulltime",
+        workMode = null,
+        appliedDate = null,
+        deadline = null,
+        resumeUsed = null,
+        link = null,
+        notes = null,
+        compensationMin = null,
+        compensationMax = null,
+        compensationPeriod = null,
+        compensationCurrency = "INR",
+    }
+) => {
     const client = await pool.connect();
     try {
         await client.query("BEGIN");
@@ -78,16 +96,50 @@ const createManualJob = async (userId, { company, role, status = "applied" }) =>
         }
 
         const inserted = await client.query(
-            `INSERT INTO jobs (user_id, company, role, status, applied_date)
+            `INSERT INTO jobs (
+                user_id, company, role, status, applied_date, deadline,
+                resume_used, link, notes, job_type, work_mode,
+                compensation_min, compensation_max, compensation_period, compensation_currency
+             )
              VALUES (
                  $1,
                  $2,
                  $3,
                  $4::job_status,
-                 CASE WHEN $4::job_status = 'saved'::job_status THEN NULL ELSE CURRENT_DATE END
+                 CASE
+                     WHEN $5::date IS NOT NULL THEN $5::date
+                     WHEN $4::job_status = 'saved'::job_status THEN NULL
+                     ELSE CURRENT_DATE
+                 END,
+                 $6::date,
+                 $7,
+                 $8,
+                 $9,
+                 $10::job_type_enum,
+                 $11::work_mode_enum,
+                 $12,
+                 $13,
+                 $14::compensation_period_enum,
+                 $15
              )
              RETURNING *`,
-            [userId, company, role, status]
+            [
+                userId,
+                company,
+                role,
+                status,
+                appliedDate,
+                deadline,
+                resumeUsed,
+                link,
+                notes,
+                jobType,
+                workMode,
+                compensationMin,
+                compensationMax,
+                compensationPeriod,
+                compensationCurrency,
+            ]
         );
 
         await recordStatusHistory(client, {
@@ -247,6 +299,134 @@ const updateJobStatus = async (userId, jobId, status) => {
     }
 };
 
+const updateJob = async (userId, jobId, fields) => {
+    const client = await pool.connect();
+    try {
+        await client.query("BEGIN");
+
+        const currentJobRes = await client.query(
+            "SELECT * FROM jobs WHERE id = $1 AND user_id = $2 FOR UPDATE",
+            [jobId, userId]
+        );
+        if (currentJobRes.rows.length === 0) {
+            await client.query("ROLLBACK");
+            return null;
+        }
+
+        const currentJob = currentJobRes.rows[0];
+        const nextStatus = Object.prototype.hasOwnProperty.call(fields, "status")
+            ? fields.status
+            : currentJob.status;
+
+        const effectiveMin = Object.prototype.hasOwnProperty.call(fields, "compensationMin")
+            ? fields.compensationMin
+            : currentJob.compensation_min !== null
+            ? Number(currentJob.compensation_min)
+            : null;
+        const effectiveMax = Object.prototype.hasOwnProperty.call(fields, "compensationMax")
+            ? fields.compensationMax
+            : currentJob.compensation_max !== null
+            ? Number(currentJob.compensation_max)
+            : null;
+        if (
+            effectiveMin !== null &&
+            effectiveMax !== null &&
+            Number.isFinite(effectiveMin) &&
+            Number.isFinite(effectiveMax) &&
+            effectiveMin > effectiveMax
+        ) {
+            await client.query("ROLLBACK");
+            return { invalidRange: true };
+        }
+
+        const columnMap = {
+            company: { col: "company", cast: "" },
+            role: { col: "role", cast: "" },
+            status: { col: "status", cast: "::job_status" },
+            appliedDate: { col: "applied_date", cast: "::date" },
+            deadline: { col: "deadline", cast: "::date" },
+            resumeUsed: { col: "resume_used", cast: "" },
+            link: { col: "link", cast: "" },
+            notes: { col: "notes", cast: "" },
+            jobType: { col: "job_type", cast: "::job_type_enum" },
+            workMode: { col: "work_mode", cast: "::work_mode_enum" },
+            compensationMin: { col: "compensation_min", cast: "::numeric" },
+            compensationMax: { col: "compensation_max", cast: "::numeric" },
+            compensationPeriod: { col: "compensation_period", cast: "::compensation_period_enum" },
+            compensationCurrency: { col: "compensation_currency", cast: "" },
+        };
+
+        const setClauses = [];
+        const params = [];
+        for (const [key, spec] of Object.entries(columnMap)) {
+            if (Object.prototype.hasOwnProperty.call(fields, key)) {
+                params.push(fields[key]);
+                setClauses.push(`${spec.col} = $${params.length}${spec.cast}`);
+            }
+        }
+
+        // Automatically stamp applied_date when transitioning saved -> applied without an explicit date
+        if (
+            !Object.prototype.hasOwnProperty.call(fields, "appliedDate") &&
+            currentJob.status === "saved" &&
+            nextStatus === "applied" &&
+            !currentJob.applied_date
+        ) {
+            setClauses.push("applied_date = CURRENT_DATE");
+        }
+
+        if (setClauses.length === 0) {
+            await client.query("COMMIT");
+            return currentJob;
+        }
+
+        setClauses.push("updated_at = CURRENT_TIMESTAMP");
+        params.push(jobId, userId);
+
+        const updateResult = await client.query(
+            `UPDATE jobs
+             SET ${setClauses.join(", ")}
+             WHERE id = $${params.length - 1} AND user_id = $${params.length}
+             RETURNING *`,
+            params
+        );
+        const updatedJob = updateResult.rows[0];
+
+        if (nextStatus !== currentJob.status) {
+            await recordStatusHistory(client, {
+                jobId,
+                userId,
+                fromStatus: currentJob.status,
+                toStatus: nextStatus,
+            });
+        }
+
+        await client.query("COMMIT");
+        return updatedJob;
+    } catch (error) {
+        await client.query("ROLLBACK").catch(() => {});
+        throw error;
+    } finally {
+        client.release();
+    }
+};
+
+const deleteJobById = async (userId, jobId) => {
+    const result = await pool.query(
+        "DELETE FROM jobs WHERE id = $1 AND user_id = $2 RETURNING id",
+        [jobId, userId]
+    );
+    return result.rows[0] || null;
+};
+
+const getJobByIdForUser = async (userId, jobId) => {
+    const result = await pool.query(
+        "SELECT id FROM jobs WHERE id = $1 AND user_id = $2",
+        [jobId, userId]
+    );
+    return result.rows[0] || null;
+};
+
 /**
  * Retrieve chronological status history timeline for a specific job
  * Enforces ownership using both jobId and userId
@@ -271,6 +451,9 @@ module.exports = {
     createManualJob,
     createJobFromListing,
     updateJobStatus,
+    updateJob,
+    deleteJobById,
+    getJobByIdForUser,
     getJobStatusHistory,
     recordStatusHistory,
 };
