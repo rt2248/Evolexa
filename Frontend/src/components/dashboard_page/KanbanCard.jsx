@@ -87,7 +87,7 @@ function KanbanCard({ job, onClick, onMoveStage, onDragStart, onDragEnd, isDragg
         </h4>
 
         {onMoveStage && (
-          <div className="shrink-0 -mt-1 -mr-1.5 lg:m-0 lg:absolute lg:top-2.5 lg:right-2.5 lg:z-10 opacity-80 lg:opacity-0 lg:group-hover/card:opacity-100 lg:focus-within:opacity-100 transition-opacity">
+          <div className="shrink-0 -mt-1 -mr-1.5 lg:m-0 lg:absolute lg:top-2.5 lg:right-2.5 lg:z-10 max-lg:opacity-80 lg:opacity-0 lg:pointer-events-none lg:group-hover/card:opacity-100 lg:group-hover/card:pointer-events-auto lg:focus-within:opacity-100 lg:focus-within:pointer-events-auto transition-opacity">
             <StageQuickSelect
               status={job.status}
               onChange={(targetStatus) => onMoveStage(targetStatus, job.id)}

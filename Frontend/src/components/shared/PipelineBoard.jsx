@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import KanbanColumn from "../dashboard_page/KanbanColumn";
-import { STATUS_DOT_CLASS, STATUS_META, STATUS_ORDER } from "../../constants/jobStatus";
+import { STATUS_META, STATUS_ORDER, STATUS_TEXT_CLASS } from "../../constants/jobStatus";
 import { cn } from "../../utils/cn";
 
 const AUTO_SCROLL_MIN_SPEED = 4; // px per 16.67ms frame at inner edge threshold
@@ -48,6 +48,12 @@ export default function PipelineBoard({
   onDropCard,
   onQuickAdd,
   selectedStage = null,
+  staleCount = 0,
+  overdueCount = 0,
+  staleOnly = false,
+  overdueOnly = false,
+  onToggleStale,
+  onToggleOverdue,
   className,
 }) {
   const boardScrollRef = useRef(null);
@@ -290,30 +296,102 @@ export default function PipelineBoard({
                 onClick={() => jumpToStage(status)}
                 title={`Jump to ${STATUS_META[status].label}`}
                 className={cn(
-                  "inline-flex items-center gap-1.5 px-2.5 h-8 rounded-lg text-[13px] font-sans whitespace-nowrap shrink-0 cursor-pointer transition-colors outline-none",
+                  "inline-flex items-center gap-1.5 px-2.5 h-8 rounded-lg text-[13px] font-sans whitespace-nowrap shrink-0 cursor-pointer outline-none",
+                  "transition-[background-color,color,opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97]",
                   "focus-visible:ring-2 focus-visible:ring-brand/50",
                   isFocused
-                    ? "bg-brand/15 text-ink font-semibold"
+                    ? "bg-brand/15 font-semibold opacity-100"
                     : isVisible
-                    ? "bg-surface-secondary/80 text-ink font-medium"
-                    : "text-ink-secondary hover:text-ink hover:bg-surface-secondary/50 font-medium"
+                    ? "bg-surface-secondary/85 font-semibold opacity-100"
+                    : count === 0
+                    ? "opacity-55 hover:opacity-90 hover:bg-surface-secondary/50 font-medium"
+                    : "opacity-80 hover:opacity-100 hover:bg-surface-secondary/50 font-medium"
                 )}
               >
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "w-1.5 h-1.5 rounded-full shrink-0",
-                    STATUS_DOT_CLASS[status],
-                    !isVisible && !isFocused && count === 0 && "opacity-45"
-                  )}
-                />
-                <span>{STATUS_META[status].shortLabel}</span>
-                <span className="font-mono text-[13px] text-ink-secondary tabular-nums">
+                <span className={cn("transition-colors duration-200", STATUS_TEXT_CLASS[status] || "text-ink-secondary")}>
+                  {STATUS_META[status].shortLabel}
+                </span>
+                <span className="font-mono text-[13px] text-ink-secondary tabular-nums transition-opacity duration-200">
                   {count}
                 </span>
               </button>
             );
           })}
+
+          {(staleCount > 0 || overdueCount > 0) && (onToggleStale || onToggleOverdue) && (
+            <>
+              <span
+                aria-hidden="true"
+                className="mx-1 h-4 w-px bg-border-primary/70 shrink-0"
+              />
+              {staleCount > 0 && onToggleStale && (
+                <button
+                  type="button"
+                  aria-pressed={staleOnly}
+                  onClick={onToggleStale}
+                  title="Filter applied & assessment roles untouched for 14+ days"
+                  className={cn(
+                    "group inline-flex items-center gap-1.5 px-2.5 h-8 rounded-lg text-[13px] font-sans whitespace-nowrap shrink-0 cursor-pointer outline-none",
+                    "transition-[background-color,color,opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97]",
+                    "focus-visible:ring-2 focus-visible:ring-brand/50",
+                    staleOnly
+                      ? "bg-surface-secondary/95 font-semibold opacity-100"
+                      : "opacity-85 hover:opacity-100 hover:bg-surface-secondary/50 font-medium"
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "underline-offset-4 group-hover:underline transition-colors duration-200",
+                      staleOnly ? "text-ink underline" : "text-status-oa"
+                    )}
+                  >
+                    Follow-up
+                  </span>
+                  <span
+                    className={cn(
+                      "font-mono text-[13px] tabular-nums transition-colors duration-200",
+                      staleOnly ? "text-ink font-semibold" : "text-ink-secondary"
+                    )}
+                  >
+                    {staleCount}
+                  </span>
+                </button>
+              )}
+              {overdueCount > 0 && onToggleOverdue && (
+                <button
+                  type="button"
+                  aria-pressed={overdueOnly}
+                  onClick={onToggleOverdue}
+                  title="Filter active roles with passed deadlines"
+                  className={cn(
+                    "group inline-flex items-center gap-1.5 px-2.5 h-8 rounded-lg text-[13px] font-sans whitespace-nowrap shrink-0 cursor-pointer outline-none",
+                    "transition-[background-color,color,opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97]",
+                    "focus-visible:ring-2 focus-visible:ring-brand/50",
+                    overdueOnly
+                      ? "bg-surface-secondary/95 font-semibold opacity-100"
+                      : "opacity-85 hover:opacity-100 hover:bg-surface-secondary/50 font-medium"
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "underline-offset-4 group-hover:underline transition-colors duration-200",
+                      overdueOnly ? "text-ink underline" : "text-status-rejected"
+                    )}
+                  >
+                    Overdue
+                  </span>
+                  <span
+                    className={cn(
+                      "font-mono text-[13px] tabular-nums transition-colors duration-200",
+                      overdueOnly ? "text-ink font-semibold" : "text-ink-secondary"
+                    )}
+                  >
+                    {overdueCount}
+                  </span>
+                </button>
+              )}
+            </>
+          )}
         </div>
 
         {(scrollState.canLeft || scrollState.canRight) && (

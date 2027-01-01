@@ -49,7 +49,6 @@ const JOB_TYPE_FILTER_OPTIONS = [
   { value: "contract", label: "Contract" },
 ];
 
-const ACTIVE_STAGES = new Set(["applied", "oa", "interview", "offer"]);
 const STAGE_RANK = Object.fromEntries(STATUS_ORDER.map((s, idx) => [s, idx]));
 const SORT_STORAGE_KEY = "evolexa_apps_sort";
 const VALID_SORT_VALUES = new Set(SORT_OPTIONS.map((o) => o.value));
@@ -233,24 +232,20 @@ const Applications = () => {
     setSelectedJobId(null);
   };
 
-  // Precompute live pipeline counts & actionable telemetry
+  // Precompute live pipeline counts & actionable attention totals
   const telemetry = useMemo(() => {
     const list = jobs || [];
     const counts = {};
-    let active = 0;
-    let offers = 0;
     let stale = 0;
     let overdue = 0;
 
     for (const job of list) {
       counts[job.status] = (counts[job.status] || 0) + 1;
-      if (ACTIVE_STAGES.has(job.status)) active += 1;
-      if (job.status === "offer") offers += 1;
       if (getStaleMeta(job).isStale) stale += 1;
       if (getDeadlineMeta(job)?.tone === "danger") overdue += 1;
     }
 
-    return { total: list.length, counts, active, offers, stale, overdue };
+    return { total: list.length, counts, stale, overdue };
   }, [jobs]);
 
   // Filter & sort applications deterministically
@@ -341,6 +336,9 @@ const Applications = () => {
       ? Boolean(searchQuery || workModeFilter || typeFilter || staleOnly || overdueOnly || focusedStage)
       : Boolean(searchQuery || statusFilter || workModeFilter || typeFilter || staleOnly || overdueOnly);
 
+  // Key that triggers a gentle fade-settle transition when filters, search, or sort change
+  const listTransitionKey = `${statusFilter}|${workModeFilter}|${typeFilter}|${staleOnly}|${overdueOnly}|${sortBy}|${searchQuery.trim().toLowerCase()}`;
+
   const visibleSortOptions = useMemo(
     () => (activeView === "board" ? SORT_OPTIONS.filter((o) => o.value !== "stage") : SORT_OPTIONS),
     [activeView]
@@ -386,72 +384,11 @@ const Applications = () => {
             : "overflow-y-auto"
         )}
       >
-        {/* Header Section: Direct Title + Live Pipeline Telemetry + Primary CTA */}
-        <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 shrink-0">
-          <div className="min-w-0">
-            <h1 className="font-display text-2xl sm:text-[32px] leading-tight text-ink font-bold tracking-tight">
-              Applications
-            </h1>
-            {!isLoading && !error && telemetry.total > 0 && (
-              <div className="mt-1.5 flex items-center gap-x-2.5 gap-y-1 flex-wrap font-mono text-[13.5px] sm:text-[14px] tabular-nums">
-                <span className="text-ink-secondary">
-                  <strong className="text-ink font-semibold">{telemetry.total}</strong> tracked
-                </span>
-                <span className="text-border-primary" aria-hidden="true">·</span>
-                <span className="text-status-applied font-medium">
-                  {telemetry.active} active
-                </span>
-                {telemetry.offers > 0 && (
-                  <>
-                    <span className="text-border-primary" aria-hidden="true">·</span>
-                    <span className="text-status-offer font-medium">
-                      {telemetry.offers} {telemetry.offers === 1 ? "offer" : "offers"}
-                    </span>
-                  </>
-                )}
-                {telemetry.stale > 0 && (
-                  <button
-                    type="button"
-                    aria-pressed={staleOnly}
-                    onClick={() => setStaleOnly((prev) => !prev)}
-                    className="group/tel inline-flex items-center gap-x-2.5 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 rounded"
-                  >
-                    <span className="hidden sm:inline text-border-primary font-normal" aria-hidden="true">·</span>
-                    <span
-                      className={cn(
-                        "underline-offset-4 group-hover/tel:underline",
-                        staleOnly
-                          ? "text-ink font-semibold underline"
-                          : "text-status-oa font-medium"
-                      )}
-                    >
-                      {telemetry.stale} follow-up due
-                    </span>
-                  </button>
-                )}
-                {telemetry.overdue > 0 && (
-                  <button
-                    type="button"
-                    aria-pressed={overdueOnly}
-                    onClick={() => setOverdueOnly((prev) => !prev)}
-                    className="group/tel inline-flex items-center gap-x-2.5 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 rounded"
-                  >
-                    <span className="hidden sm:inline text-border-primary font-normal" aria-hidden="true">·</span>
-                    <span
-                      className={cn(
-                        "underline-offset-4 group-hover/tel:underline",
-                        overdueOnly
-                          ? "text-ink font-semibold underline"
-                          : "text-status-rejected font-medium"
-                      )}
-                    >
-                      {telemetry.overdue} overdue
-                    </span>
-                  </button>
-                )}
-              </div>
-            )}
-          </div>
+        {/* Header Section: Direct Title + Primary CTA */}
+        <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 shrink-0">
+          <h1 className="font-display text-2xl sm:text-[32px] leading-tight text-ink font-bold tracking-tight">
+            Applications
+          </h1>
 
           <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap md:flex-nowrap shrink-0">
             <Button
@@ -485,6 +422,12 @@ const Applications = () => {
                 onChange={setStatusFilter}
                 counts={telemetry.counts}
                 totalCount={telemetry.total}
+                staleCount={telemetry.stale}
+                overdueCount={telemetry.overdue}
+                staleOnly={staleOnly}
+                overdueOnly={overdueOnly}
+                onToggleStale={() => setStaleOnly((prev) => !prev)}
+                onToggleOverdue={() => setOverdueOnly((prev) => !prev)}
               />
             )}
 
@@ -651,7 +594,10 @@ const Applications = () => {
 
         {/* No Filter Results State */}
         {!isLoading && !error && jobs.length > 0 && filteredJobs.length === 0 && (
-          <div className="glass-primary flex flex-col items-center justify-center px-6 py-14 text-center rounded-xl">
+          <div
+            key={`empty-${listTransitionKey}`}
+            className="glass-primary flex flex-col items-center justify-center px-6 py-14 text-center rounded-xl animate-state-settle"
+          >
             <p className="text-ink font-display text-xl font-semibold">
               {searchQuery.trim()
                 ? `No matches for "${searchQuery.trim()}"`
@@ -687,6 +633,12 @@ const Applications = () => {
                 onDropCard={handleDropCard}
                 onQuickAdd={openAddModal}
                 selectedStage={focusedStage}
+                staleCount={telemetry.stale}
+                overdueCount={telemetry.overdue}
+                staleOnly={staleOnly}
+                overdueOnly={overdueOnly}
+                onToggleStale={() => setStaleOnly((prev) => !prev)}
+                onToggleOverdue={() => setOverdueOnly((prev) => !prev)}
                 className="min-h-[460px] md:min-h-0"
               />
             </div>
@@ -744,7 +696,7 @@ const Applications = () => {
 
               {/* Rows: Either grouped by Stage (when Sort = Stage Order) or flat hairline ledger */}
               {groupedSections ? (
-                <div className="divide-y divide-border-subtle/70">
+                <div key={listTransitionKey} className="divide-y divide-border-subtle/70 animate-state-settle">
                   {groupedSections.map((group) => (
                     <div key={group.stage}>
                       <div className="px-4 sm:px-5 lg:px-6 py-2.5 bg-surface-secondary/55 border-b border-border-subtle/60 flex items-center gap-2">
@@ -773,7 +725,7 @@ const Applications = () => {
                   ))}
                 </div>
               ) : (
-                <div className="divide-y divide-border-subtle/45">
+                <div key={listTransitionKey} className="divide-y divide-border-subtle/45 animate-state-settle">
                   {filteredJobs.map((job) => (
                     <JobCard
                       key={job.id}

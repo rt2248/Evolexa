@@ -71,6 +71,8 @@ function KanbanColumn({
     }
   };
 
+  const cardListKey = jobs.map((j) => j.id).join(",");
+
   return (
     <div
       id={`kanban-col-${status}`}
@@ -120,8 +122,9 @@ function KanbanColumn({
       >
         {jobs.length === 0 ? (
           <div
+            key={`empty-${status}`}
             className={cn(
-              "flex flex-col items-center justify-center flex-1 py-10 px-4 text-center rounded-lg transition-colors",
+              "flex flex-col items-center justify-center flex-1 py-10 px-4 text-center rounded-lg transition-colors animate-state-settle",
               isDragOver ? "bg-brand/10 text-brand" : "text-ink-secondary"
             )}
           >
@@ -130,17 +133,19 @@ function KanbanColumn({
             </p>
           </div>
         ) : (
-          jobs.map((job) => (
-            <KanbanCard
-              key={job.id}
-              job={job}
-              isDragging={String(draggingCardId) === String(job.id)}
-              onDragStart={onCardDragStart}
-              onDragEnd={onCardDragEnd}
-              onClick={() => onCardClick(job)}
-              onMoveStage={onDropCard}
-            />
-          ))
+          <div key={cardListKey} className="flex flex-col gap-3 animate-state-settle">
+            {jobs.map((job) => (
+              <KanbanCard
+                key={job.id}
+                job={job}
+                isDragging={String(draggingCardId) === String(job.id)}
+                onDragStart={onCardDragStart}
+                onDragEnd={onCardDragEnd}
+                onClick={() => onCardClick(job)}
+                onMoveStage={onDropCard}
+              />
+            ))}
+          </div>
         )}
       </div>
     </div>

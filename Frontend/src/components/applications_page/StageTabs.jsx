@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { STATUS_DOT_CLASS, STATUS_META, STATUS_ORDER } from "../../constants/jobStatus";
+import { STATUS_META, STATUS_ORDER, STATUS_TEXT_CLASS } from "../../constants/jobStatus";
 import { cn } from "../../utils/cn";
 
 /**
@@ -7,7 +7,19 @@ import { cn } from "../../utils/cn";
  * Uses a sliding solar-gold active underline and a conditional right fade cue
  * on horizontally overflowing mobile viewports.
  */
-export default function StageTabs({ value, onChange, counts = {}, totalCount = 0, className }) {
+export default function StageTabs({
+  value,
+  onChange,
+  counts = {},
+  totalCount = 0,
+  staleCount = 0,
+  overdueCount = 0,
+  staleOnly = false,
+  overdueOnly = false,
+  onToggleStale,
+  onToggleOverdue,
+  className,
+}) {
   const trackRef = useRef(null);
   const tabRefs = useRef({});
   const hasMeasuredRef = useRef(false);
@@ -16,13 +28,13 @@ export default function StageTabs({ value, onChange, counts = {}, totalCount = 0
   const [hasRightOverflow, setHasRightOverflow] = useState(false);
 
   const items = [
-    { value: "", label: "All", shortLabel: "All", count: totalCount, dotClass: null },
+    { value: "", label: "All", shortLabel: "All", count: totalCount, textClass: "text-ink" },
     ...STATUS_ORDER.map((status) => ({
       value: status,
       label: STATUS_META[status].label,
       shortLabel: STATUS_META[status].shortLabel,
       count: counts[status] || 0,
-      dotClass: STATUS_DOT_CLASS[status],
+      textClass: STATUS_TEXT_CLASS[status] || "text-ink-secondary",
     })),
   ];
 
@@ -128,33 +140,24 @@ export default function StageTabs({ value, onChange, counts = {}, totalCount = 0
               title={item.label}
               onClick={() => onChange?.(item.value)}
               className={cn(
-                "group relative z-10 inline-flex items-center gap-2 px-3 sm:px-3.5 min-h-[44px] py-2.5 whitespace-nowrap shrink-0 cursor-pointer select-none transition-colors duration-150 outline-none",
+                "group relative z-10 inline-flex items-center gap-2 px-3 sm:px-3.5 min-h-[44px] py-2.5 whitespace-nowrap shrink-0 cursor-pointer select-none outline-none",
+                "transition-[opacity,color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97]",
                 "focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:rounded-md",
                 isActive
-                  ? "text-ink font-semibold"
+                  ? "font-semibold opacity-100"
                   : item.count === 0
-                  ? "text-ink-secondary/65 hover:text-ink font-medium"
-                  : "text-ink-secondary hover:text-ink font-medium"
+                  ? "opacity-55 hover:opacity-95 font-medium"
+                  : "opacity-80 hover:opacity-100 font-medium"
               )}
             >
-              {item.dotClass && (
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "w-2 h-2 rounded-full shrink-0 transition-opacity",
-                    item.dotClass,
-                    isActive || item.count > 0 ? "opacity-100" : "opacity-45 group-hover:opacity-80"
-                  )}
-                />
-              )}
-              <span className="font-sans text-[14px]">
+              <span className={cn("font-sans text-[14px] transition-colors duration-200", item.textClass)}>
                 <span className="2xl:hidden">{item.shortLabel}</span>
                 <span className="hidden 2xl:inline">{item.label}</span>
               </span>
               <span
                 className={cn(
-                  "font-mono text-[13px] tabular-nums transition-colors",
-                  isActive ? "text-brand font-semibold" : "text-ink-secondary/80"
+                  "font-mono text-[13px] tabular-nums transition-colors duration-200",
+                  isActive ? "text-ink font-semibold" : "text-ink-secondary/85"
                 )}
               >
                 {item.count}
@@ -162,6 +165,77 @@ export default function StageTabs({ value, onChange, counts = {}, totalCount = 0
             </button>
           );
         })}
+
+        {(staleCount > 0 || overdueCount > 0) && (onToggleStale || onToggleOverdue) && (
+          <>
+            <span
+              aria-hidden="true"
+              className="mx-1.5 h-4 w-px bg-border-primary/70 shrink-0"
+            />
+            {staleCount > 0 && onToggleStale && (
+              <button
+                type="button"
+                aria-pressed={staleOnly}
+                onClick={onToggleStale}
+                title="Filter applied & assessment roles untouched for 14+ days"
+                className={cn(
+                  "group relative z-10 inline-flex items-center gap-2 px-3 sm:px-3.5 min-h-[44px] py-2.5 whitespace-nowrap shrink-0 cursor-pointer select-none outline-none",
+                  "transition-[opacity,color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97]",
+                  "focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:rounded-md",
+                  staleOnly ? "opacity-100 font-semibold" : "opacity-85 hover:opacity-100 font-medium"
+                )}
+              >
+                <span
+                  className={cn(
+                    "font-sans text-[14px] underline-offset-4 group-hover:underline transition-colors duration-200",
+                    staleOnly ? "text-ink underline" : "text-status-oa"
+                  )}
+                >
+                  Follow-up
+                </span>
+                <span
+                  className={cn(
+                    "font-mono text-[13px] tabular-nums transition-colors duration-200",
+                    staleOnly ? "text-ink font-semibold" : "text-ink-secondary/85"
+                  )}
+                >
+                  {staleCount}
+                </span>
+              </button>
+            )}
+            {overdueCount > 0 && onToggleOverdue && (
+              <button
+                type="button"
+                aria-pressed={overdueOnly}
+                onClick={onToggleOverdue}
+                title="Filter active roles with passed deadlines"
+                className={cn(
+                  "group relative z-10 inline-flex items-center gap-2 px-3 sm:px-3.5 min-h-[44px] py-2.5 whitespace-nowrap shrink-0 cursor-pointer select-none outline-none",
+                  "transition-[opacity,color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97]",
+                  "focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:rounded-md",
+                  overdueOnly ? "opacity-100 font-semibold" : "opacity-85 hover:opacity-100 font-medium"
+                )}
+              >
+                <span
+                  className={cn(
+                    "font-sans text-[14px] underline-offset-4 group-hover:underline transition-colors duration-200",
+                    overdueOnly ? "text-ink underline" : "text-status-rejected"
+                  )}
+                >
+                  Overdue
+                </span>
+                <span
+                  className={cn(
+                    "font-mono text-[13px] tabular-nums transition-colors duration-200",
+                    overdueOnly ? "text-ink font-semibold" : "text-ink-secondary/85"
+                  )}
+                >
+                  {overdueCount}
+                </span>
+              </button>
+            )}
+          </>
+        )}
       </nav>
     </div>
   );
