@@ -5,10 +5,9 @@ import StageTabs from "../../components/applications_page/StageTabs";
 import FilterDropdown from "../../components/applications_page/FilterDropdown";
 import AddApplicationModal from "../../components/applications_page/AddApplicationModal";
 import JobDetailModal from "../../components/shared/JobDetailModal";
-import PipelineBoard, { PipelineBoardKeyHint } from "../../components/shared/PipelineBoard";
+import PipelineBoard from "../../components/shared/PipelineBoard";
 import SlidingTabs from "../../components/shared/SlidingTabs";
 import Input from "../../components/shared/Input";
-import Select from "../../components/shared/Select";
 import Button from "../../components/shared/Button";
 import ThemeToggleButton from "../../components/shared/ThemeToggleButton";
 import Loader from "../../components/shared/Loader";
@@ -71,6 +70,7 @@ const Applications = () => {
   const { jobs, setJobs, isLoading, error, refetch } = useJobs();
   const [selectedJobId, setSelectedJobId] = useState(null);
   const [isAddOpen, setIsAddOpen] = useState(false);
+  const [addDefaultStatus, setAddDefaultStatus] = useState("applied");
   const [hasRefetchedForParam, setHasRefetchedForParam] = useState(false);
 
   // Derive selectedJob live from jobs so inline stage moves or edits never go stale
@@ -79,12 +79,17 @@ const Applications = () => {
     return jobs.find((j) => String(j.id) === String(selectedJobId)) || null;
   }, [jobs, selectedJobId]);
 
-  // Shared optimistic status transition with toast feedback in List view
+  // Shared optimistic status transition with toast feedback
   const handleDropCard = useMoveJobStatus({
     jobs,
     setJobs,
-    showSuccessToast: activeView === "list",
+    showSuccessToast: true,
   });
+
+  const openAddModal = (initialStatus = null) => {
+    setAddDefaultStatus(initialStatus || statusFilter || "applied");
+    setIsAddOpen(true);
+  };
 
   // Handle ?job=<id> deep linking parameter
   useEffect(() => {
@@ -147,14 +152,13 @@ const Applications = () => {
 
   const handleResetFilters = () => {
     setSearchQuery("");
+    setWorkModeFilter("");
+    setTypeFilter("");
+    setStaleOnly(false);
     if (activeView === "board") {
-      setTypeFilter("");
       if (focusedStage) clearFocusedStage();
     } else {
       setStatusFilter("");
-      setWorkModeFilter("");
-      setTypeFilter("");
-      setStaleOnly(false);
     }
   };
 
@@ -207,22 +211,22 @@ const Applications = () => {
         job.workMode?.toLowerCase().includes(q) ||
         job.resumeUsed?.toLowerCase().includes(q);
 
-      if (activeView === "board") {
-        const matchesType = !typeFilter || job.jobType === typeFilter;
-        return matchesSearch && matchesType;
-      }
-
-      const matchesStatus = !statusFilter || job.status === statusFilter;
       const matchesMode = !workModeFilter || job.workMode === workModeFilter;
       const matchesType = !typeFilter || job.jobType === typeFilter;
       const matchesStale = !staleOnly || getStaleMeta(job).isStale;
+
+      if (activeView === "board") {
+        return matchesSearch && matchesMode && matchesType && matchesStale;
+      }
+
+      const matchesStatus = !statusFilter || job.status === statusFilter;
       return matchesSearch && matchesStatus && matchesMode && matchesType && matchesStale;
     });
 
-    if (activeView === "board") return matched;
+    const effectiveSort = activeView === "board" && sortBy === "stage" ? "applied_desc" : sortBy;
 
     return [...matched].sort((a, b) => {
-      switch (sortBy) {
+      switch (effectiveSort) {
         case "applied_desc": {
           const tA = getTime(a.appliedDate) ?? getTime(a.createdAt) ?? 0;
           const tB = getTime(b.appliedDate) ?? getTime(b.createdAt) ?? 0;
@@ -278,8 +282,15 @@ const Applications = () => {
 
   const hasActiveFilters =
     activeView === "board"
-      ? Boolean(searchQuery || typeFilter || focusedStage)
+      ? Boolean(searchQuery || workModeFilter || typeFilter || staleOnly || focusedStage)
       : Boolean(searchQuery || statusFilter || workModeFilter || typeFilter || staleOnly);
+
+  const visibleSortOptions = useMemo(
+    () => (activeView === "board" ? SORT_OPTIONS.filter((o) => o.value !== "stage") : SORT_OPTIONS),
+    [activeView]
+  );
+
+  const activeSortValue = activeView === "board" && sortBy === "stage" ? "applied_desc" : sortBy;
 
   const toggleColumnSort = (column) => {
     if (column === "company") {
@@ -342,7 +353,7 @@ const Applications = () => {
                     </span>
                   </>
                 )}
-                {activeView === "list" && telemetry.stale > 0 && (
+                {telemetry.stale > 0 && (
                   <button
                     type="button"
                     onClick={() => setStaleOnly((prev) => !prev)}
@@ -362,7 +373,7 @@ const Applications = () => {
           <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap md:flex-nowrap shrink-0">
             <Button
               variant="primary"
-              onClick={() => setIsAddOpen(true)}
+              onClick={() => openAddModal()}
               className="h-10 px-3.5 sm:px-4 text-[14px] rounded-lg"
             >
               <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -382,15 +393,17 @@ const Applications = () => {
           </div>
         </header>
 
-        {/* List View Controls: Open Underline Stage Tabs + Minimal Utility Strip */}
-        {!isLoading && !error && jobs && jobs.length > 0 && activeView === "list" && (
-          <div className="flex flex-col gap-4 mb-5 shrink-0">
-            <StageTabs
-              value={statusFilter}
-              onChange={setStatusFilter}
-              counts={telemetry.counts}
-              totalCount={telemetry.total}
-            />
+        {/* Unified Controls: Open Stage Tabs (List only) + Shared Minimal Utility Strip */}
+        {!isLoading && !error && jobs && jobs.length > 0 && (
+          <div className={cn("flex flex-col gap-4 shrink-0", activeView === "board" ? "mb-4" : "mb-5")}>
+            {activeView === "list" && (
+              <StageTabs
+                value={statusFilter}
+                onChange={setStatusFilter}
+                counts={telemetry.counts}
+                totalCount={telemetry.total}
+              />
+            )}
 
             <div className="flex flex-col lg:flex-row lg:items-center gap-2.5 sm:gap-3">
               <div className="flex-1 min-w-0">
@@ -442,12 +455,12 @@ const Applications = () => {
 
                 <FilterDropdown
                   label="Sort:"
-                  value={sortBy}
-                  options={SORT_OPTIONS}
+                  value={activeSortValue}
+                  options={visibleSortOptions}
                   onChange={setSortBy}
                   ariaLabel="Sort applications"
                   align="right"
-                  isActive={sortBy !== "applied_desc"}
+                  isActive={activeSortValue !== "applied_desc"}
                   className="w-full sm:w-auto min-w-[186px]"
                 />
 
@@ -463,53 +476,9 @@ const Applications = () => {
                 )}
               </div>
             </div>
-          </div>
-        )}
 
-        {/* Board View Controls (preserved cleanly) */}
-        {!isLoading && !error && jobs && jobs.length > 0 && activeView === "board" && (
-          <div className="glass-floating flex flex-col gap-3 mb-6 p-3.5 sm:p-4 rounded-xl shrink-0">
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <div className="flex-1 min-w-[200px]">
-                <Input
-                  placeholder="Filter applications by role or company..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="h-10 text-sm"
-                />
-              </div>
-
-              <div className="w-full sm:w-48">
-                <Select
-                  value={typeFilter}
-                  onChange={(e) => setTypeFilter(e.target.value)}
-                  placeholder="All Job Types"
-                  className="h-10 text-sm"
-                >
-                  <option value="">All Job Types</option>
-                  <option value="fulltime">Full Time</option>
-                  <option value="parttime">Part Time</option>
-                  <option value="internship">Internship</option>
-                  <option value="contract">Contract</option>
-                </Select>
-              </div>
-
-              <PipelineBoardKeyHint className="hidden lg:inline-flex shrink-0 pl-1" />
-
-              {hasActiveFilters && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={handleResetFilters}
-                  className="text-sm text-ink-secondary hover:text-ink shrink-0"
-                >
-                  Reset
-                </Button>
-              )}
-            </div>
-
-            {focusedStage && (
-              <div className="flex items-center gap-2 text-[13.5px] font-sans pt-0.5">
+            {activeView === "board" && focusedStage && (
+              <div className="flex items-center gap-2 text-[13.5px] font-sans">
                 <span className="text-ink-secondary">Highlighted stage:</span>
                 <span className="font-semibold text-brand capitalize">{focusedStage}</span>
                 <button
@@ -561,7 +530,7 @@ const Applications = () => {
               Add a role manually or save listings from Job Search to build your pipeline.
             </p>
             <div className="flex items-center gap-3 mt-6 flex-wrap justify-center">
-              <Button variant="primary" onClick={() => setIsAddOpen(true)} className="text-[14px]">
+              <Button variant="primary" onClick={() => openAddModal("applied")} className="text-[14px]">
                 Add Application
               </Button>
               <Link
@@ -608,6 +577,7 @@ const Applications = () => {
                 jobs={filteredJobs}
                 onSelectJob={(job) => setSelectedJobId(job?.id ?? null)}
                 onDropCard={handleDropCard}
+                onQuickAdd={openAddModal}
                 selectedStage={focusedStage}
                 className="min-h-[460px] md:min-h-0"
               />
@@ -740,7 +710,7 @@ const Applications = () => {
         isOpen={isAddOpen}
         onClose={() => setIsAddOpen(false)}
         onCreated={handleJobCreated}
-        defaultStatus={statusFilter || "applied"}
+        defaultStatus={addDefaultStatus}
       />
     </>
   );

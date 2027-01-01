@@ -13,6 +13,7 @@ export default function StageQuickSelect({
   disabled = false,
   align = "right",
   compact = false,
+  iconOnly = false,
   size = "md",
   ariaLabel = "Change application stage",
   className,
@@ -104,31 +105,55 @@ export default function StageQuickSelect({
           }
         }}
         className={cn(
-          "group/stage inline-flex items-center gap-2 rounded-lg transition-colors cursor-pointer outline-none whitespace-nowrap",
-          "hover:bg-surface-overlay/70 focus-visible:ring-2 focus-visible:ring-brand/50",
+          "group/stage inline-flex items-center rounded-lg transition-colors cursor-pointer outline-none whitespace-nowrap",
+          "hover:bg-surface-overlay/75 focus-visible:ring-2 focus-visible:ring-brand/50",
           "disabled:opacity-50 disabled:cursor-not-allowed",
-          size === "md" ? "px-2.5 py-1.5 min-h-[36px] text-[14px]" : "px-2 py-1 min-h-[32px] text-[13.5px]",
+          iconOnly
+            ? "justify-center w-8 h-8 text-ink-secondary hover:text-ink"
+            : cn(
+                "gap-2",
+                size === "md" ? "px-2.5 py-1.5 min-h-[36px] text-[14px]" : "px-2 py-1 min-h-[32px] text-[13.5px]"
+              ),
           isOpen && "bg-surface-overlay/85 ring-1 ring-border-primary",
           className
         )}
       >
-        <span className={cn("w-2 h-2 rounded-full shrink-0", dotClass)} aria-hidden="true" />
-        <span className={cn("font-sans font-semibold", textClass)}>
-          {compact ? meta.shortLabel : meta.label}
-        </span>
-        <svg
-          className={cn(
-            "w-3.5 h-3.5 shrink-0 text-ink-secondary/75 transition-all duration-150",
-            "opacity-75 lg:opacity-0 lg:group-hover/stage:opacity-100 lg:group-hover/row:opacity-100 lg:focus-visible:opacity-100",
-            isOpen && "!opacity-100 rotate-180 text-brand"
-          )}
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
-        </svg>
+        {iconOnly ? (
+          <svg
+            className="w-4 h-4 shrink-0"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="1.9"
+              d="M8 7h12m0 0l-3.5-3.5M20 7l-3.5 3.5M16 17H4m0 0l3.5-3.5M4 17l3.5 3.5"
+            />
+          </svg>
+        ) : (
+          <>
+            <span className={cn("w-2 h-2 rounded-full shrink-0", dotClass)} aria-hidden="true" />
+            <span className={cn("font-sans font-semibold", textClass)}>
+              {compact ? meta.shortLabel : meta.label}
+            </span>
+            <svg
+              className={cn(
+                "w-3.5 h-3.5 shrink-0 text-ink-secondary/75 transition-all duration-150",
+                "opacity-75 lg:opacity-0 lg:group-hover/stage:opacity-100 lg:group-hover/row:opacity-100 lg:focus-visible:opacity-100",
+                isOpen && "!opacity-100 rotate-180 text-brand"
+              )}
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </>
+        )}
       </button>
 
       {isOpen &&

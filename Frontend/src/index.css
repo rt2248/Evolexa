@@ -509,6 +509,12 @@
     mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 36px), transparent 100%);
   }
 
+  /* Subtle bottom fade cue for overflowing vertical Kanban columns */
+  .column-scroll-fade-bottom {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 40px), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 40px), transparent 100%);
+  }
+
   /* Subtle 1px surface border utility */
   .border-subtle {
     border-color: hsl(var(--border-subtle));
