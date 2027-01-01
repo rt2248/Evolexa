@@ -1,10 +1,10 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "../../utils/cn";
 
 /**
  * Custom glass popover dropdown (no native <select> triangle doubling,
- * keyboard navigable, portal-rendered so it is never clipped).
+ * full Arrow/Home/End/Enter/Escape keyboard navigation, portal-rendered).
  */
 export default function FilterDropdown({
   label,
@@ -17,11 +17,15 @@ export default function FilterDropdown({
   isActive,
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
   const [coords, setCoords] = useState({ top: 0, left: 0, minWidth: 168 });
   const triggerRef = useRef(null);
   const menuRef = useRef(null);
+  const optionRefs = useRef([]);
+  const listId = useId();
 
-  const selected = options.find((opt) => opt.value === value) || options[0];
+  const selectedIndex = Math.max(0, options.findIndex((opt) => opt.value === value));
+  const selected = options[selectedIndex] || options[0];
 
   const updatePosition = useCallback(() => {
     const btn = triggerRef.current;
@@ -46,7 +50,14 @@ export default function FilterDropdown({
   useLayoutEffect(() => {
     if (!isOpen) return;
     updatePosition();
-  }, [isOpen, updatePosition]);
+    setActiveIndex(selectedIndex);
+  }, [isOpen, selectedIndex, updatePosition]);
+
+  useEffect(() => {
+    if (!isOpen || activeIndex < 0) return;
+    const el = optionRefs.current[activeIndex];
+    el?.scrollIntoView?.({ block: "nearest" });
+  }, [isOpen, activeIndex]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -61,8 +72,31 @@ export default function FilterDropdown({
     };
     const handleKey = (e) => {
       if (e.key === "Escape") {
+        e.preventDefault();
         setIsOpen(false);
         triggerRef.current?.focus();
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setActiveIndex((prev) => (prev + 1) % options.length);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setActiveIndex((prev) => (prev - 1 + options.length) % options.length);
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        setActiveIndex(0);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        setActiveIndex(options.length - 1);
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        const opt = options[activeIndex];
+        if (opt) {
+          onChange?.(opt.value);
+          setIsOpen(false);
+          triggerRef.current?.focus();
+        }
+      } else if (e.key === "Tab") {
+        setIsOpen(false);
       }
     };
     const handleScrollOrResize = () => updatePosition();
@@ -77,9 +111,16 @@ export default function FilterDropdown({
       window.removeEventListener("resize", handleScrollOrResize);
       window.removeEventListener("scroll", handleScrollOrResize, true);
     };
-  }, [isOpen, updatePosition]);
+  }, [isOpen, activeIndex, options, onChange, updatePosition]);
 
   const isFiltered = isActive !== undefined ? isActive : Boolean(value);
+
+  const handleTriggerKeyDown = (e) => {
+    if (!isOpen && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+      e.preventDefault();
+      setIsOpen(true);
+    }
+  };
 
   return (
     <>
@@ -88,8 +129,10 @@ export default function FilterDropdown({
         type="button"
         aria-haspopup="listbox"
         aria-expanded={isOpen}
+        aria-controls={isOpen ? listId : undefined}
         aria-label={ariaLabel || label || "Select option"}
         onClick={() => setIsOpen((prev) => !prev)}
+        onKeyDown={handleTriggerKeyDown}
         className={cn(
           "inline-flex items-center justify-between gap-2 h-11 sm:h-10 px-3.5 rounded-lg border text-[14px] font-sans transition-colors cursor-pointer whitespace-nowrap select-none outline-none",
           "focus-visible:ring-2 focus-visible:ring-brand/50",
@@ -126,8 +169,10 @@ export default function FilterDropdown({
         createPortal(
           <div
             ref={menuRef}
+            id={listId}
             role="listbox"
             aria-label={ariaLabel || label}
+            aria-activedescendant={activeIndex >= 0 ? `${listId}-opt-${activeIndex}` : undefined}
             style={{
               position: "fixed",
               top: `${coords.top}px`,
@@ -138,14 +183,20 @@ export default function FilterDropdown({
             }}
             className="glass-floating rounded-xl p-1.5 max-h-72 overflow-y-auto scrollbar-subtle animate-page-enter"
           >
-            {options.map((opt) => {
+            {options.map((opt, idx) => {
               const active = opt.value === value;
+              const highlighted = idx === activeIndex;
               return (
                 <button
                   key={opt.value || "__empty__"}
+                  id={`${listId}-opt-${idx}`}
+                  ref={(el) => {
+                    optionRefs.current[idx] = el;
+                  }}
                   type="button"
                   role="option"
                   aria-selected={active}
+                  onMouseEnter={() => setActiveIndex(idx)}
                   onClick={() => {
                     onChange?.(opt.value);
                     setIsOpen(false);
@@ -155,6 +206,8 @@ export default function FilterDropdown({
                     "w-full flex items-center justify-between gap-3 px-3 py-2 min-h-[38px] rounded-lg text-left text-[14px] font-sans transition-colors cursor-pointer",
                     active
                       ? "bg-brand/15 text-ink font-semibold"
+                      : highlighted
+                      ? "bg-surface-overlay/75 text-ink font-medium"
                       : "text-ink-secondary hover:bg-surface-overlay/70 hover:text-ink font-medium"
                   )}
                 >

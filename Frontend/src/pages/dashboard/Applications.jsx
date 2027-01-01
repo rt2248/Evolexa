@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import JobCard, { LEDGER_GRID_CLASS } from "../../components/applications_page/JobCard";
 import StageTabs from "../../components/applications_page/StageTabs";
@@ -15,8 +15,8 @@ import { useJobs } from "../../hooks/useJobs";
 import { useMoveJobStatus } from "../../hooks/useMoveJobStatus";
 import { useToast } from "../../hooks/useToast";
 import { STATUS_DOT_CLASS, STATUS_META, STATUS_ORDER } from "../../constants/jobStatus";
-import { parseDateValue } from "../../utils/formatDate";
-import { getComparableCompensation, getStaleMeta } from "../../utils/jobMeta";
+import { parseDateValue, getLocalDateString } from "../../utils/formatDate";
+import { exportJobsToCsv, getComparableCompensation, getDeadlineMeta, getStaleMeta } from "../../utils/jobMeta";
 import { cn } from "../../utils/cn";
 
 const VIEW_TABS = [
@@ -51,6 +51,17 @@ const JOB_TYPE_FILTER_OPTIONS = [
 
 const ACTIVE_STAGES = new Set(["applied", "oa", "interview", "offer"]);
 const STAGE_RANK = Object.fromEntries(STATUS_ORDER.map((s, idx) => [s, idx]));
+const SORT_STORAGE_KEY = "evolexa_apps_sort";
+const VALID_SORT_VALUES = new Set(SORT_OPTIONS.map((o) => o.value));
+
+const readSavedSort = () => {
+  try {
+    const saved = localStorage.getItem(SORT_STORAGE_KEY);
+    return saved && VALID_SORT_VALUES.has(saved) ? saved : "applied_desc";
+  } catch {
+    return "applied_desc";
+  }
+};
 
 const getTime = (value) => {
   const d = parseDateValue(value);
@@ -72,6 +83,7 @@ const Applications = () => {
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [addDefaultStatus, setAddDefaultStatus] = useState("applied");
   const [hasRefetchedForParam, setHasRefetchedForParam] = useState(false);
+  const searchInputRef = useRef(null);
 
   // Derive selectedJob live from jobs so inline stage moves or edits never go stale
   const selectedJob = useMemo(() => {
@@ -131,7 +143,41 @@ const Applications = () => {
   const [typeFilter, setTypeFilter] = useState("");
   const [workModeFilter, setWorkModeFilter] = useState("");
   const [staleOnly, setStaleOnly] = useState(false);
-  const [sortBy, setSortBy] = useState("applied_desc");
+  const [overdueOnly, setOverdueOnly] = useState(false);
+  const [sortBy, setSortBy] = useState(readSavedSort);
+
+  // Persist user's preferred sort order across reloads
+  useEffect(() => {
+    try {
+      localStorage.setItem(SORT_STORAGE_KEY, sortBy);
+    } catch {
+      // Ignore storage quota / privacy mode errors
+    }
+  }, [sortBy]);
+
+  // Power-user keyboard shortcuts: "/" focuses search, "n" opens Add Application
+  useEffect(() => {
+    const handleShortcut = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (isAddOpen || selectedJobId) return;
+      const target = e.target;
+      if (
+        target?.closest?.("input, textarea, select, [contenteditable='true'], [role='dialog']")
+      ) {
+        return;
+      }
+      if (e.key === "/") {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      } else if (e.key === "n" || e.key === "N") {
+        e.preventDefault();
+        setAddDefaultStatus(statusFilter || "applied");
+        setIsAddOpen(true);
+      }
+    };
+    window.addEventListener("keydown", handleShortcut);
+    return () => window.removeEventListener("keydown", handleShortcut);
+  }, [isAddOpen, selectedJobId, statusFilter]);
 
   const handleViewChange = (nextView) => {
     const updated = new URLSearchParams(searchParams);
@@ -155,11 +201,18 @@ const Applications = () => {
     setWorkModeFilter("");
     setTypeFilter("");
     setStaleOnly(false);
+    setOverdueOnly(false);
     if (activeView === "board") {
       if (focusedStage) clearFocusedStage();
     } else {
       setStatusFilter("");
     }
+  };
+
+  const handleExportCsv = () => {
+    if (!filteredJobs.length) return;
+    exportJobsToCsv(filteredJobs, `evolexa-applications-${getLocalDateString()}.csv`);
+    toast.success(`Exported ${filteredJobs.length} ${filteredJobs.length === 1 ? "application" : "applications"} to CSV`);
   };
 
   const handleJobCreated = (newJob) => {
@@ -187,15 +240,17 @@ const Applications = () => {
     let active = 0;
     let offers = 0;
     let stale = 0;
+    let overdue = 0;
 
     for (const job of list) {
       counts[job.status] = (counts[job.status] || 0) + 1;
       if (ACTIVE_STAGES.has(job.status)) active += 1;
       if (job.status === "offer") offers += 1;
       if (getStaleMeta(job).isStale) stale += 1;
+      if (getDeadlineMeta(job)?.tone === "danger") overdue += 1;
     }
 
-    return { total: list.length, counts, active, offers, stale };
+    return { total: list.length, counts, active, offers, stale, overdue };
   }, [jobs]);
 
   // Filter & sort applications deterministically
@@ -214,13 +269,14 @@ const Applications = () => {
       const matchesMode = !workModeFilter || job.workMode === workModeFilter;
       const matchesType = !typeFilter || job.jobType === typeFilter;
       const matchesStale = !staleOnly || getStaleMeta(job).isStale;
+      const matchesOverdue = !overdueOnly || getDeadlineMeta(job)?.tone === "danger";
 
       if (activeView === "board") {
-        return matchesSearch && matchesMode && matchesType && matchesStale;
+        return matchesSearch && matchesMode && matchesType && matchesStale && matchesOverdue;
       }
 
       const matchesStatus = !statusFilter || job.status === statusFilter;
-      return matchesSearch && matchesStatus && matchesMode && matchesType && matchesStale;
+      return matchesSearch && matchesStatus && matchesMode && matchesType && matchesStale && matchesOverdue;
     });
 
     const effectiveSort = activeView === "board" && sortBy === "stage" ? "applied_desc" : sortBy;
@@ -264,7 +320,7 @@ const Applications = () => {
           return 0;
       }
     });
-  }, [jobs, searchQuery, statusFilter, typeFilter, workModeFilter, staleOnly, sortBy, activeView]);
+  }, [jobs, searchQuery, statusFilter, typeFilter, workModeFilter, staleOnly, overdueOnly, sortBy, activeView]);
 
   // Group rows cleanly when Sort = Stage Order
   const groupedSections = useMemo(() => {
@@ -282,8 +338,8 @@ const Applications = () => {
 
   const hasActiveFilters =
     activeView === "board"
-      ? Boolean(searchQuery || workModeFilter || typeFilter || staleOnly || focusedStage)
-      : Boolean(searchQuery || statusFilter || workModeFilter || typeFilter || staleOnly);
+      ? Boolean(searchQuery || workModeFilter || typeFilter || staleOnly || overdueOnly || focusedStage)
+      : Boolean(searchQuery || statusFilter || workModeFilter || typeFilter || staleOnly || overdueOnly);
 
   const visibleSortOptions = useMemo(
     () => (activeView === "board" ? SORT_OPTIONS.filter((o) => o.value !== "stage") : SORT_OPTIONS),
@@ -356,14 +412,41 @@ const Applications = () => {
                 {telemetry.stale > 0 && (
                   <button
                     type="button"
+                    aria-pressed={staleOnly}
                     onClick={() => setStaleOnly((prev) => !prev)}
-                    className={cn(
-                      "inline-flex items-center gap-x-2.5 cursor-pointer transition-colors hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 rounded",
-                      staleOnly ? "text-brand font-semibold underline" : "text-status-oa font-medium"
-                    )}
+                    className="group/tel inline-flex items-center gap-x-2.5 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 rounded"
                   >
                     <span className="hidden sm:inline text-border-primary font-normal" aria-hidden="true">·</span>
-                    <span>{telemetry.stale} follow-up due</span>
+                    <span
+                      className={cn(
+                        "underline-offset-4 group-hover/tel:underline",
+                        staleOnly
+                          ? "text-ink font-semibold underline"
+                          : "text-status-oa font-medium"
+                      )}
+                    >
+                      {telemetry.stale} follow-up due
+                    </span>
+                  </button>
+                )}
+                {telemetry.overdue > 0 && (
+                  <button
+                    type="button"
+                    aria-pressed={overdueOnly}
+                    onClick={() => setOverdueOnly((prev) => !prev)}
+                    className="group/tel inline-flex items-center gap-x-2.5 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 rounded"
+                  >
+                    <span className="hidden sm:inline text-border-primary font-normal" aria-hidden="true">·</span>
+                    <span
+                      className={cn(
+                        "underline-offset-4 group-hover/tel:underline",
+                        overdueOnly
+                          ? "text-ink font-semibold underline"
+                          : "text-status-rejected font-medium"
+                      )}
+                    >
+                      {telemetry.overdue} overdue
+                    </span>
                   </button>
                 )}
               </div>
@@ -408,6 +491,7 @@ const Applications = () => {
             <div className="flex flex-col lg:flex-row lg:items-center gap-2.5 sm:gap-3">
               <div className="flex-1 min-w-0">
                 <Input
+                  ref={searchInputRef}
                   placeholder="Search role, company, resume, or notes..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -429,7 +513,14 @@ const Applications = () => {
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M6 18L18 6M6 6l12 12" />
                         </svg>
                       </button>
-                    ) : null
+                    ) : (
+                      <kbd
+                        aria-hidden="true"
+                        className="hidden lg:inline-flex items-center justify-center w-6 h-6 rounded border border-border-subtle bg-surface-primary/60 text-[13px] font-mono text-ink-secondary pointer-events-none"
+                      >
+                        /
+                      </kbd>
+                    )
                   }
                 />
               </div>
@@ -453,16 +544,31 @@ const Applications = () => {
                   className="flex-1 sm:flex-none min-w-[132px]"
                 />
 
-                <FilterDropdown
-                  label="Sort:"
-                  value={activeSortValue}
-                  options={visibleSortOptions}
-                  onChange={setSortBy}
-                  ariaLabel="Sort applications"
-                  align="right"
-                  isActive={activeSortValue !== "applied_desc"}
-                  className="w-full sm:w-auto min-w-[186px]"
-                />
+                <div className="flex items-center gap-2 w-full sm:w-auto">
+                  <FilterDropdown
+                    label="Sort:"
+                    value={activeSortValue}
+                    options={visibleSortOptions}
+                    onChange={setSortBy}
+                    ariaLabel="Sort applications"
+                    align="right"
+                    isActive={activeSortValue !== "applied_desc"}
+                    className="flex-1 min-w-0 sm:flex-none sm:min-w-[186px]"
+                  />
+
+                  <button
+                    type="button"
+                    onClick={handleExportCsv}
+                    disabled={!filteredJobs.length}
+                    title={`Export ${filteredJobs.length} filtered ${filteredJobs.length === 1 ? "application" : "applications"} as CSV`}
+                    aria-label="Export filtered applications as CSV"
+                    className="inline-flex items-center justify-center w-11 h-11 sm:w-10 sm:h-10 rounded-lg border border-border-primary bg-surface-secondary/65 hover:bg-surface-elevated/80 text-ink-secondary hover:text-ink disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.9" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+                    </svg>
+                  </button>
+                </div>
 
                 {hasActiveFilters && (
                   <Button
@@ -552,7 +658,9 @@ const Applications = () => {
                 : "No Matching Applications"}
             </p>
             <p className="text-ink-secondary text-[15px] mt-1.5 mb-5 max-w-md">
-              {staleOnly
+              {overdueOnly
+                ? "No tracked applications currently have overdue deadlines."
+                : staleOnly
                 ? "None of your applied or assessment roles have gone 14+ days without an update."
                 : "Adjust your stage tab or filters to view more tracked roles."}
             </p>

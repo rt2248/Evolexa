@@ -101,7 +101,7 @@ function KanbanColumn({
             onClick={() => onQuickAdd(status)}
             aria-label={`Add application to ${meta.label}`}
             title={`Add to ${meta.label}`}
-            className="inline-flex items-center justify-center w-7 h-7 rounded-md text-ink-secondary hover:text-ink hover:bg-surface-overlay/80 opacity-85 lg:opacity-0 lg:group-hover/col:opacity-100 focus-visible:opacity-100 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+            className="inline-flex items-center justify-center w-7 h-7 rounded-md text-ink-secondary hover:text-ink hover:bg-surface-overlay/85 opacity-85 lg:opacity-40 lg:group-hover/col:opacity-100 focus-visible:opacity-100 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M12 5v14M5 12h14" />

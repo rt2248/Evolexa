@@ -1,11 +1,11 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { STATUS_DOT_CLASS, STATUS_META, STATUS_ORDER, STATUS_TEXT_CLASS } from "../../constants/jobStatus";
 import { cn } from "../../utils/cn";
 
 /**
- * Inline stage switcher for ledger rows and modal headers.
- * Stops click propagation so rows stay clickable for detail view.
+ * Inline stage switcher for ledger rows, Kanban cards, and modal headers.
+ * Stops click propagation and supports Arrow/Home/End/Enter/Escape navigation.
  */
 export default function StageQuickSelect({
   status,
@@ -19,10 +19,13 @@ export default function StageQuickSelect({
   className,
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
   const [coords, setCoords] = useState({ top: 0, left: 0, openAbove: false });
   const triggerRef = useRef(null);
   const menuRef = useRef(null);
+  const listId = useId();
 
+  const currentIndex = Math.max(0, STATUS_ORDER.indexOf(status));
   const meta = STATUS_META[status] || { label: status };
   const textClass = STATUS_TEXT_CLASS[status] || "text-ink-secondary";
   const dotClass = STATUS_DOT_CLASS[status] || "bg-ink-secondary";
@@ -49,7 +52,8 @@ export default function StageQuickSelect({
   useLayoutEffect(() => {
     if (!isOpen) return;
     updatePosition();
-  }, [isOpen, updatePosition]);
+    setActiveIndex(currentIndex);
+  }, [isOpen, currentIndex, updatePosition]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -64,9 +68,35 @@ export default function StageQuickSelect({
     };
     const handleKey = (e) => {
       if (e.key === "Escape") {
+        e.preventDefault();
         e.stopPropagation();
         setIsOpen(false);
         triggerRef.current?.focus();
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        e.stopPropagation();
+        setActiveIndex((prev) => (prev + 1) % STATUS_ORDER.length);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        e.stopPropagation();
+        setActiveIndex((prev) => (prev - 1 + STATUS_ORDER.length) % STATUS_ORDER.length);
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        e.stopPropagation();
+        setActiveIndex(0);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        e.stopPropagation();
+        setActiveIndex(STATUS_ORDER.length - 1);
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        e.stopPropagation();
+        const nextStage = STATUS_ORDER[activeIndex];
+        setIsOpen(false);
+        if (nextStage && nextStage !== status) onChange?.(nextStage);
+        triggerRef.current?.focus();
+      } else if (e.key === "Tab") {
+        setIsOpen(false);
       }
     };
     const handleScrollOrResize = () => setIsOpen(false);
@@ -81,7 +111,7 @@ export default function StageQuickSelect({
       window.removeEventListener("resize", handleScrollOrResize);
       window.removeEventListener("scroll", handleScrollOrResize, true);
     };
-  }, [isOpen]);
+  }, [isOpen, activeIndex, status, onChange]);
 
   const handleToggle = (e) => {
     e.stopPropagation();
@@ -97,16 +127,21 @@ export default function StageQuickSelect({
         disabled={disabled}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
+        aria-controls={isOpen ? listId : undefined}
         aria-label={`${ariaLabel}: ${meta.label}`}
         onClick={handleToggle}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.stopPropagation();
+          } else if (!isOpen && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (!disabled) setIsOpen(true);
           }
         }}
         className={cn(
           "group/stage inline-flex items-center rounded-lg transition-colors cursor-pointer outline-none whitespace-nowrap",
-          "hover:bg-surface-overlay/75 focus-visible:ring-2 focus-visible:ring-brand/50",
+          "hover:bg-surface-overlay/80 focus-visible:ring-2 focus-visible:ring-brand/50",
           "disabled:opacity-50 disabled:cursor-not-allowed",
           iconOnly
             ? "justify-center w-8 h-8 text-ink-secondary hover:text-ink"
@@ -161,8 +196,10 @@ export default function StageQuickSelect({
         createPortal(
           <div
             ref={menuRef}
+            id={listId}
             role="listbox"
             aria-label="Move application to stage"
+            aria-activedescendant={activeIndex >= 0 ? `${listId}-opt-${activeIndex}` : undefined}
             onClick={(e) => e.stopPropagation()}
             style={{
               position: "fixed",
@@ -174,15 +211,18 @@ export default function StageQuickSelect({
             }}
             className="glass-floating rounded-xl p-1.5 animate-page-enter"
           >
-            {STATUS_ORDER.map((stage) => {
+            {STATUS_ORDER.map((stage, idx) => {
               const stageMeta = STATUS_META[stage];
               const isCurrent = stage === status;
+              const isHighlighted = idx === activeIndex;
               return (
                 <button
                   key={stage}
+                  id={`${listId}-opt-${idx}`}
                   type="button"
                   role="option"
                   aria-selected={isCurrent}
+                  onMouseEnter={() => setActiveIndex(idx)}
                   onClick={(e) => {
                     e.stopPropagation();
                     setIsOpen(false);
@@ -193,6 +233,8 @@ export default function StageQuickSelect({
                     "w-full flex items-center justify-between gap-2.5 px-3 py-2 min-h-[36px] rounded-lg text-left text-[14px] font-sans transition-colors cursor-pointer",
                     isCurrent
                       ? "bg-surface-overlay/85 text-ink font-semibold"
+                      : isHighlighted
+                      ? "bg-surface-overlay/65 text-ink font-medium"
                       : "text-ink-secondary hover:bg-surface-overlay/60 hover:text-ink font-medium"
                   )}
                 >

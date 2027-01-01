@@ -71,6 +71,7 @@ function JobDetailModal({ job, onClose, onStatusChange, onJobUpdated, onJobDelet
   const [history, setHistory] = useState([]);
   const [historyLoading, setHistoryLoading] = useState(false);
   const [historyError, setHistoryError] = useState("");
+  const [copiedLink, setCopiedLink] = useState(false);
 
   const jobId = job?.id ?? null;
   const jobStatus = job?.status ?? null;
@@ -79,6 +80,7 @@ function JobDetailModal({ job, onClose, onStatusChange, onJobUpdated, onJobDelet
     setIsEditing(false);
     setConfirmDelete(false);
     setFormError("");
+    setCopiedLink(false);
     setDraft(buildDraftFromJob(job));
   }, [jobId]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -91,35 +93,35 @@ function JobDetailModal({ job, onClose, onStatusChange, onJobUpdated, onJobDelet
     const token = localStorage.getItem("token");
     if (!token) return;
 
-    let cancelled = false;
+    const controller = new AbortController();
     const fetchHistory = async () => {
       try {
         setHistoryLoading(true);
         setHistoryError("");
         const res = await fetch(getApiUrl(`/api/jobs/${jobId}/history`), {
           headers: { Authorization: `Bearer ${token}` },
+          signal: controller.signal,
         });
         const data = await res.json();
-        if (cancelled) return;
+        if (controller.signal.aborted) return;
         if (!res.ok) {
           setHistoryError(data.message || "Could not load stage history.");
           setHistory([]);
           return;
         }
         setHistory(Array.isArray(data.history) ? data.history : []);
-      } catch {
-        if (!cancelled) {
-          setHistoryError("Network error while loading history.");
-          setHistory([]);
-        }
+      } catch (err) {
+        if (err?.name === "AbortError" || controller.signal.aborted) return;
+        setHistoryError("Network error while loading history.");
+        setHistory([]);
       } finally {
-        if (!cancelled) setHistoryLoading(false);
+        if (!controller.signal.aborted) setHistoryLoading(false);
       }
     };
 
     fetchHistory();
     return () => {
-      cancelled = true;
+      controller.abort();
     };
   }, [jobId, jobStatus]);
 
@@ -242,6 +244,24 @@ function JobDetailModal({ job, onClose, onStatusChange, onJobUpdated, onJobDelet
     }
   };
 
+  const handleCopyLink = async () => {
+    if (!safeUrl || !navigator?.clipboard) return;
+    try {
+      await navigator.clipboard.writeText(safeUrl);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 1800);
+    } catch {
+      toast.error("Could not copy link");
+    }
+  };
+
+  const handleFormKeyDown = (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+      e.preventDefault();
+      handleSaveEdit();
+    }
+  };
+
   return (
     <Modal isOpen={Boolean(job)} onClose={onClose} size={isEditing ? "lg" : "xl"}>
       <ModalHeader onClose={onClose} className="pb-4 mb-5">
@@ -271,7 +291,7 @@ function JobDetailModal({ job, onClose, onStatusChange, onJobUpdated, onJobDelet
 
       <ModalContent className="py-0">
         {isEditing ? (
-          <form id="edit-application-form" onSubmit={handleSaveEdit} className="space-y-4">
+          <form id="edit-application-form" onSubmit={handleSaveEdit} onKeyDown={handleFormKeyDown} className="space-y-4">
             {formError && (
               <div className="px-3.5 py-2.5 rounded-lg bg-red/10 border border-red/40 text-red text-[14px] font-sans">
                 {formError}
@@ -488,17 +508,39 @@ function JobDetailModal({ job, onClose, onStatusChange, onJobUpdated, onJobDelet
                 </DetailRow>
                 <DetailRow label="Job Link">
                   {safeUrl ? (
-                    <a
-                      href={safeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-brand hover:underline inline-flex items-center gap-1.5 font-medium"
-                    >
-                      <span>View posting</span>
-                      <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                      </svg>
-                    </a>
+                    <div className="inline-flex items-center gap-2 flex-wrap">
+                      <a
+                        href={safeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-brand hover:underline inline-flex items-center gap-1.5 font-medium"
+                      >
+                        <span>View posting</span>
+                        <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                        </svg>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={handleCopyLink}
+                        aria-label="Copy job link"
+                        title={copiedLink ? "Copied" : "Copy link"}
+                        className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[13px] font-sans text-ink-secondary hover:text-ink hover:bg-surface-overlay/70 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+                      >
+                        {copiedLink ? (
+                          <>
+                            <svg className="w-3.5 h-3.5 text-status-accepted" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span className="text-status-accepted font-medium">Copied</span>
+                          </>
+                        ) : (
+                          <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.9" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                          </svg>
+                        )}
+                      </button>
+                    </div>
                   ) : (
                     <span className="text-ink-secondary">—</span>
                   )}

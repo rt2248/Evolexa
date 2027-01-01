@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react"
 import { useNavigate, useOutletContext } from "react-router-dom"
-import PipelineBoard, { PipelineBoardKeyHint } from "../../components/shared/PipelineBoard"
+import PipelineBoard from "../../components/shared/PipelineBoard"
 import JobDetailModal from "../../components/shared/JobDetailModal"
 import Input from "../../components/shared/Input"
 import Select from "../../components/shared/Select"
@@ -182,10 +182,6 @@ const Dashboard = () => {
                   ? `${jobsList.length} applications`
                   : `${filteredJobs.length} of ${jobsList.length} shown`}
               </span>
-              <span className="text-muted/60 text-sm hidden sm:inline" aria-hidden="true">
-                ·
-              </span>
-              <PipelineBoardKeyHint />
               <span className="text-muted/60 text-sm hidden sm:inline" aria-hidden="true">
                 ·
               </span>

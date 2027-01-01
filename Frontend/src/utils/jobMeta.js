@@ -148,3 +148,66 @@ export function formatStageDuration(prevIso, nextIso) {
     const diffWeeks = Math.round(diffDays / 7);
     return `${diffWeeks}w`;
 }
+
+// Neutralize spreadsheet formula injection and RFC-4180 quote CSV values
+function escapeCsvCell(raw) {
+    if (raw === null || raw === undefined) return "";
+    let str = String(raw);
+    if (/^[=+\-@\t\r]/.test(str)) {
+        str = `'${str}`;
+    }
+    if (/[",\r\n]/.test(str)) {
+        return `"${str.replace(/"/g, '""')}"`;
+    }
+    return str;
+}
+
+export function exportJobsToCsv(jobs = [], filename = "evolexa-applications.csv") {
+    const headers = [
+        "Company",
+        "Role",
+        "Stage",
+        "Job Type",
+        "Work Mode",
+        "Comp Min",
+        "Comp Max",
+        "Period",
+        "Currency",
+        "Applied Date",
+        "Deadline",
+        "Resume Version",
+        "Job Link",
+        "Notes",
+    ];
+
+    const rows = jobs.map((job) => [
+        job.company || "",
+        job.role || "",
+        job.status || "",
+        job.jobType || "",
+        job.workMode || "",
+        job.compensationMin ?? "",
+        job.compensationMax ?? "",
+        job.compensationPeriod || "",
+        job.compensationCurrency || "",
+        job.appliedDate || "",
+        job.deadline || "",
+        job.resumeUsed || "",
+        isSafeHttpUrl(job.link) ? job.link.trim() : "",
+        job.notes || "",
+    ]);
+
+    const csv = [headers, ...rows]
+        .map((row) => row.map(escapeCsvCell).join(","))
+        .join("\r\n");
+
+    const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

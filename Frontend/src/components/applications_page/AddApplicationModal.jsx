@@ -128,6 +128,13 @@ export default function AddApplicationModal({ isOpen, onClose, onCreated, defaul
     }
   };
 
+  const handleFormKeyDown = (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+      e.preventDefault();
+      handleSubmit(e);
+    }
+  };
+
   return (
     <Modal isOpen={isOpen} onClose={onClose} size="lg">
       <ModalHeader onClose={onClose}>
@@ -135,7 +142,7 @@ export default function AddApplicationModal({ isOpen, onClose, onCreated, defaul
       </ModalHeader>
 
       <ModalContent className="py-0">
-        <form id="add-application-form" onSubmit={handleSubmit} className="space-y-4">
+        <form id="add-application-form" onSubmit={handleSubmit} onKeyDown={handleFormKeyDown} className="space-y-4">
           {error && (
             <div className="px-3.5 py-2.5 rounded-lg bg-red/10 border border-red/40 text-red text-[14px] font-sans">
               {error}
