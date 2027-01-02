@@ -804,21 +804,23 @@
 /* Monumental poster hero display type */
 .lp-poster-title {
   font-family: var(--lp-font-display);
-  font-size: clamp(2.85rem, 8.1vw, 7.2rem);
+  font-size: clamp(2.75rem, 7.6vw, 6.75rem);
   line-height: 0.94;
   letter-spacing: -0.048em;
   font-weight: 700;
+  min-height: 0.94em;
 }
 
 .lp-poster-title-accent {
   font-family: var(--lp-font-accent);
   font-style: italic;
   font-weight: 600;
-  font-size: clamp(3.3rem, 9.4vw, 8.4rem);
+  font-size: clamp(3.15rem, 8.4vw, 7.6rem);
   line-height: 1.08;
   letter-spacing: -0.03em;
   padding-right: 0.14em;
   padding-bottom: 0.08em;
+  min-height: 1.16em;
   background: linear-gradient(100deg, #FDE047 0%, #FEF8DC 46%, #76D9F5 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -826,7 +828,42 @@
   color: transparent;
 }
 
-.landing-page[data-theme='light'] .lp-poster-title-accent {
+/* TextType accent wrapper: keeps font metrics & gradient on text span without making bar cursor transparent */
+.lp-poster-title-accent-wrap {
+  font-family: var(--lp-font-accent);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(3.15rem, 8.4vw, 7.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  min-height: 1.16em;
+  padding-right: 0.18em;
+  padding-bottom: 0.08em;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 320ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 360ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+.lp-poster-title-accent-wrap--exiting {
+  opacity: 0;
+  transform: translateY(-0.08em);
+}
+
+.lp-poster-title-accent-fill {
+  background: linear-gradient(100deg, #FDE047 0%, #FEF8DC 46%, #76D9F5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  padding-right: 0.14em;
+  padding-bottom: 0.08em;
+}
+
+.landing-page[data-theme='light'] .lp-poster-title-accent,
+.landing-page[data-theme='light'] .lp-poster-title-accent-fill {
   background: linear-gradient(100deg, #7D5900 0%, #445333 48%, #066C92 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -834,10 +871,130 @@
   color: transparent;
 }
 
-.lp-hero-node-ring {
-  transition: stroke-opacity 240ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+/* Smooth per-character entrance & exit choreography (preserves kerning and unbroken gradient clip) */
+@keyframes lp-char-enter {
+  0% {
+    opacity: 0;
+    top: 0.14em;
+  }
+  100% {
+    opacity: 1;
+    top: 0;
+  }
+}
+
+@keyframes lp-char-exit {
+  0% {
+    opacity: 1;
+    top: 0;
+  }
+  100% {
+    opacity: 0;
+    top: -0.09em;
+  }
+}
+
+.lp-char {
+  position: relative;
+  display: inline;
+  animation: lp-char-enter 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lp-char-exiting {
+  position: relative;
+  display: inline;
+  animation: lp-char-exit 280ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes lp-node-pulse {
+  0% {
+    opacity: 0.68;
+    transform: scale(1);
+  }
+  75%, 100% {
+    opacity: 0;
+    transform: scale(2.15);
+  }
+}
+
+.lp-hero-node-halo {
+  transition:
+    fill-opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    r 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lp-hero-node-pulse {
   transform-box: fill-box;
   transform-origin: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lp-hero-node-pulse--active {
+  animation: lp-node-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.lp-hero-node-knockout {
+  transition: r 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lp-hero-node-ring {
+  transition:
+    stroke-opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    stroke-width 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    r 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.lp-hero-node-core {
+  transition:
+    r 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    fill-opacity 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lp-hero-node-label {
+  transition:
+    fill-opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    font-weight 200ms ease;
+}
+
+.lp-hero-node-underline {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lp-hero-node-detail {
+  transition:
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lp-hero-bead-dot {
+  transition: fill 560ms ease, opacity 320ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-char,
+  .lp-char-exiting,
+  .lp-hero-node-pulse--active {
+    animation: none !important;
+  }
+
+  .lp-poster-title-accent-wrap,
+  .lp-hero-node-halo,
+  .lp-hero-node-knockout,
+  .lp-hero-node-ring,
+  .lp-hero-node-core,
+  .lp-hero-node-label,
+  .lp-hero-node-underline,
+  .lp-hero-node-detail,
+  .lp-hero-bead-dot {
+    transition: none !important;
+  }
 }
 
 /* Subtle bottom conversion CTA horizon glow */
