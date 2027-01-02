@@ -665,6 +665,123 @@
   animation: lp-arch-stage-in 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
+/* Evolexa branching Pipeline workflow graph */
+@keyframes lp-pipe-orbit-24 {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes lp-pipe-orbit-14 {
+  from {
+    stroke-dashoffset: -10;
+  }
+  to {
+    stroke-dashoffset: -110;
+  }
+}
+
+@keyframes lp-pipe-orbit-6 {
+  from {
+    stroke-dashoffset: -18;
+  }
+  to {
+    stroke-dashoffset: -118;
+  }
+}
+
+@keyframes lp-pipe-orbit-tip {
+  from {
+    stroke-dashoffset: -21.5;
+  }
+  to {
+    stroke-dashoffset: -121.5;
+  }
+}
+
+@keyframes lp-pipe-edge-pulse {
+  0% {
+    stroke-dashoffset: 26;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  84% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -102;
+    opacity: 0;
+  }
+}
+
+.lp-pipe-node {
+  background: rgba(20, 22, 28, 0.90);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 26px -14px rgba(0, 0, 0, 0.72);
+  transition:
+    border-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 420ms ease,
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lp-pipe-node:hover {
+  transform: translateY(-1px);
+}
+
+.landing-page[data-theme='light'] .lp-pipe-node {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(23, 25, 30, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 10px 24px -14px rgba(23, 25, 30, 0.14);
+}
+
+.lp-pipe-border-overlay {
+  transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lp-pipe-comet-24 {
+  animation: lp-pipe-orbit-24 2.1s linear infinite;
+}
+
+.lp-pipe-comet-14 {
+  animation: lp-pipe-orbit-14 2.1s linear infinite;
+}
+
+.lp-pipe-comet-6 {
+  animation: lp-pipe-orbit-6 2.1s linear infinite;
+}
+
+.lp-pipe-comet-tip {
+  animation: lp-pipe-orbit-tip 2.1s linear infinite;
+}
+
+.lp-pipe-edge-fill {
+  transition:
+    stroke-dashoffset 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lp-pipe-edge-spark {
+  opacity: 0;
+  animation: lp-pipe-edge-pulse 640ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.lp-pipe-check {
+  transition:
+    transform 380ms cubic-bezier(0.34, 1.45, 0.64, 1),
+    opacity 280ms ease;
+}
+
+.lp-pipe-resetting .lp-pipe-edge-fill {
+  transition: opacity 540ms ease;
+}
+
 /* Seamless CSS @property conic border — zero rotating square clipping or subpixel seams on any viewport */
 @property --lp-orbit-angle {
   syntax: '<angle>';
