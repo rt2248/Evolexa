@@ -11,17 +11,7 @@ import { cn } from "../../utils/cn";
 export const LEDGER_GRID_CLASS =
   "lg:grid lg:grid-cols-[minmax(0,2fr)_84px_150px_172px_186px_40px] xl:grid-cols-[minmax(0,2.3fr)_96px_176px_196px_192px_44px] lg:items-center lg:gap-5 xl:gap-6";
 
-const ACCENT_STRIPE_CLASS = {
-  saved: "border-l-transparent group-hover/row:border-l-status-wishlist/60",
-  applied: "border-l-transparent group-hover/row:border-l-status-applied/70",
-  oa: "border-l-status-oa/45 group-hover/row:border-l-status-oa",
-  interview: "border-l-status-interview/65 group-hover/row:border-l-status-interview",
-  offer: "border-l-status-offer/80 group-hover/row:border-l-status-offer",
-  accepted: "border-l-status-accepted/75 group-hover/row:border-l-status-accepted",
-  rejected: "border-l-transparent group-hover/row:border-l-status-rejected/60",
-};
-
-function JobCard({ job, onClick, onStatusChange }) {
+function JobCard({ job, onClick, onStatusChange, isActive = false }) {
   const compensation = formatCompensation(job);
   const workModeLabel = job.workMode ? WORK_MODE_META[job.workMode]?.label : null;
   const deadlineMeta = getDeadlineMeta(job);
@@ -57,11 +47,10 @@ function JobCard({ job, onClick, onStatusChange }) {
           onClick?.();
         }
       }}
+      data-active={isActive ? "true" : undefined}
       className={cn(
-        "group/row relative border-l-[3px] px-4 sm:px-5 lg:px-6 py-4 lg:py-3.5 cursor-pointer transition-colors outline-none",
-        "hover:bg-surface-overlay/45 focus-visible:bg-surface-overlay/50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/55",
-        ACCENT_STRIPE_CLASS[job.status] || "border-l-transparent",
-        isRejected && "opacity-75 hover:opacity-100",
+        "group/row ledger-row-tile relative rounded-[10px] px-3.5 sm:px-4 lg:px-3 py-4 lg:py-[18px] cursor-pointer outline-none",
+        isRejected && !isActive && "opacity-75 hover:opacity-100",
         LEDGER_GRID_CLASS
       )}
     >
@@ -71,7 +60,7 @@ function JobCard({ job, onClick, onStatusChange }) {
           <h3 className="font-display text-ink font-semibold text-[16px] sm:text-[17px] leading-snug truncate group-hover/row:text-brand transition-colors">
             {job.role}
           </h3>
-          <div className="mt-1 flex items-center gap-x-2 gap-y-0.5 flex-wrap text-[14px] font-sans">
+          <div className="mt-1.5 flex items-center gap-x-2 gap-y-0.5 flex-wrap text-[14px] font-sans">
             <span className="text-ink-secondary font-medium truncate max-w-[240px]">
               {job.company}
             </span>
@@ -171,7 +160,7 @@ function JobCard({ job, onClick, onStatusChange }) {
             onClick={(e) => e.stopPropagation()}
             aria-label={`Open ${job.company} job posting`}
             title="Open job posting"
-            className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-ink-secondary/75 hover:text-brand hover:bg-surface-overlay/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+            className="inline-flex items-center justify-center w-8 h-8 text-ink-secondary/75 hover:text-brand hover:scale-125 transition-[color,transform] duration-200 ease-out focus-visible:outline-none focus-visible:text-brand focus-visible:scale-125"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.9" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />

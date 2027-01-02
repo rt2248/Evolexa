@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import JobCard, { LEDGER_GRID_CLASS } from "../../components/applications_page/JobCard";
+import AnimatedLedgerList from "../../components/applications_page/AnimatedLedgerList";
 import StageTabs from "../../components/applications_page/StageTabs";
 import FilterDropdown from "../../components/applications_page/FilterDropdown";
 import AddApplicationModal from "../../components/applications_page/AddApplicationModal";
@@ -378,14 +379,12 @@ const Applications = () => {
     <>
       <main
         className={cn(
-          "flex-1 p-4 sm:p-6 lg:p-8 flex flex-col min-w-0 min-h-0 custom-scrollbar",
-          activeView === "board"
-            ? "overflow-y-auto md:overflow-hidden"
-            : "overflow-y-auto"
+          "flex-1 p-5 sm:p-7 lg:p-9 pb-10 sm:pb-12 flex flex-col min-w-0 min-h-0 custom-scrollbar",
+          "overflow-y-auto md:overflow-hidden"
         )}
       >
         {/* Header Section: Direct Title + Primary CTA */}
-        <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 shrink-0">
+        <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 sm:mb-7 shrink-0">
           <h1 className="font-display text-2xl sm:text-[32px] leading-tight text-ink font-bold tracking-tight">
             Applications
           </h1>
@@ -415,7 +414,7 @@ const Applications = () => {
 
         {/* Unified Controls: Open Stage Tabs (List only) + Shared Minimal Utility Strip */}
         {!isLoading && !error && jobs && jobs.length > 0 && (
-          <div className={cn("flex flex-col gap-4 shrink-0", activeView === "board" ? "mb-4" : "mb-5")}>
+          <div className={cn("flex flex-col gap-5 shrink-0", activeView === "board" ? "mb-4" : "mb-7")}>
             {activeView === "list" && (
               <StageTabs
                 value={statusFilter}
@@ -646,12 +645,12 @@ const Applications = () => {
             <section
               key="view-list"
               aria-label="Applications ledger"
-              className="glass-primary rounded-xl overflow-hidden animate-page-enter"
+              className="glass-primary rounded-xl shrink-0 md:shrink md:flex-1 md:min-h-0 md:flex md:flex-col overflow-hidden animate-page-enter"
             >
               {/* Desktop Column Header Row (pixel-aligned with every JobCard row) */}
               <div
                 className={cn(
-                  "hidden px-6 py-3 border-b border-border-subtle/80 bg-surface-secondary/45 text-[13px] font-sans font-semibold tracking-wide text-ink-secondary select-none",
+                  "hidden shrink-0 pl-6 pr-[calc(1.5rem+var(--al-sb-w,0px))] py-3.5 border-b border-border-subtle/80 bg-surface-secondary/45 text-[13px] font-sans font-semibold tracking-wide text-ink-secondary select-none",
                   LEDGER_GRID_CLASS
                 )}
               >
@@ -694,51 +693,40 @@ const Applications = () => {
                 <span className="sr-only">Action</span>
               </div>
 
-              {/* Rows: Either grouped by Stage (when Sort = Stage Order) or flat hairline ledger */}
-              {groupedSections ? (
-                <div key={listTransitionKey} className="divide-y divide-border-subtle/70 animate-state-settle">
-                  {groupedSections.map((group) => (
-                    <div key={group.stage}>
-                      <div className="px-4 sm:px-5 lg:px-6 py-2.5 bg-surface-secondary/55 border-b border-border-subtle/60 flex items-center gap-2">
-                        <span
-                          aria-hidden="true"
-                          className={cn("w-2 h-2 rounded-full shrink-0", STATUS_DOT_CLASS[group.stage])}
-                        />
-                        <span className="font-display text-[14px] font-semibold text-ink">
-                          {STATUS_META[group.stage].label}
-                        </span>
-                        <span className="font-mono text-[13px] text-ink-secondary tabular-nums">
-                          {group.jobs.length}
-                        </span>
-                      </div>
-                      <div className="divide-y divide-border-subtle/45">
-                        {group.jobs.map((job) => (
-                          <JobCard
-                            key={job.id}
-                            job={job}
-                            onClick={() => setSelectedJobId(job.id)}
-                            onStatusChange={handleDropCard}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div key={listTransitionKey} className="divide-y divide-border-subtle/45 animate-state-settle">
-                  {filteredJobs.map((job) => (
-                    <JobCard
-                      key={job.id}
-                      job={job}
-                      onClick={() => setSelectedJobId(job.id)}
-                      onStatusChange={handleDropCard}
+              {/* Rows: Spring-tracked scrollable list with fade masks & per-row scroll reveal */}
+              <AnimatedLedgerList
+                items={groupedSections ? groupedSections.flatMap((g) => g.jobs) : filteredJobs}
+                listKey={listTransitionKey}
+                disabled={isAddOpen || Boolean(selectedJobId)}
+                groups={groupedSections}
+                className="md:flex-1 md:min-h-0"
+                onSelectItem={(job) => setSelectedJobId(job?.id ?? null)}
+                renderGroupHeader={(group) => (
+                  <div className="px-3.5 sm:px-4 lg:px-3 pt-4 pb-1.5 flex items-center gap-2 select-none">
+                    <span
+                      aria-hidden="true"
+                      className={cn("w-2 h-2 rounded-full shrink-0", STATUS_DOT_CLASS[group.stage])}
                     />
-                  ))}
-                </div>
-              )}
+                    <span className="font-display text-[14px] font-semibold text-ink">
+                      {STATUS_META[group.stage].label}
+                    </span>
+                    <span className="font-mono text-[13px] text-ink-secondary tabular-nums">
+                      {group.jobs.length}
+                    </span>
+                  </div>
+                )}
+                renderItem={(job, _idx, isActive) => (
+                  <JobCard
+                    job={job}
+                    isActive={isActive}
+                    onClick={() => setSelectedJobId(job.id)}
+                    onStatusChange={handleDropCard}
+                  />
+                )}
+              />
 
               {/* Subtle Ledger Footer Count */}
-              <div className="px-4 sm:px-5 lg:px-6 py-3 border-t border-border-subtle/70 bg-surface-secondary/30 flex items-center justify-between gap-3 text-[13px] font-mono text-ink-secondary tabular-nums">
+              <div className="shrink-0 px-4 sm:px-5 lg:px-6 py-4 border-t border-border-subtle/70 bg-surface-secondary/30 flex items-center justify-between gap-3 text-[13px] font-mono text-ink-secondary tabular-nums">
                 <span>
                   Showing {filteredJobs.length} of {telemetry.total}{" "}
                   {telemetry.total === 1 ? "application" : "applications"}
